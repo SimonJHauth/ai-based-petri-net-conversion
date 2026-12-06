@@ -1,0 +1,496 @@
+{
+  "id": "56WitIX3fPsDn5sLgZu_1",
+  "name": "Loan Application",
+  "places": [
+    {
+      "id": "p1",
+      "name": "registered",
+      "position": {
+        "x": 160,
+        "y": 290
+      },
+      "tokens": 0,
+      "capacity": -1
+    },
+    {
+      "id": "p2",
+      "name": "p2",
+      "position": {
+        "x": 300,
+        "y": 150
+      },
+      "tokens": 0,
+      "capacity": -1
+    },
+    {
+      "id": "p3",
+      "name": "p3",
+      "position": {
+        "x": 300,
+        "y": 290
+      },
+      "tokens": 0,
+      "capacity": -1
+    },
+    {
+      "id": "p4",
+      "name": "p4",
+      "position": {
+        "x": 290,
+        "y": 430
+      },
+      "tokens": 0,
+      "capacity": -1
+    },
+    {
+      "id": "p5",
+      "name": "p5",
+      "position": {
+        "x": 440,
+        "y": 290
+      },
+      "tokens": 0,
+      "capacity": -1
+    },
+    {
+      "id": "p6",
+      "name": "p6",
+      "position": {
+        "x": 450,
+        "y": 430
+      },
+      "tokens": 0,
+      "capacity": -1
+    },
+    {
+      "id": "p7",
+      "name": "incomplete",
+      "position": {
+        "x": 370,
+        "y": 50
+      },
+      "tokens": 0,
+      "capacity": -1
+    },
+    {
+      "id": "p8",
+      "name": "ok",
+      "position": {
+        "x": 440,
+        "y": 150
+      },
+      "tokens": 0,
+      "capacity": -1
+    },
+    {
+      "id": "p9",
+      "name": "p9",
+      "position": {
+        "x": 210,
+        "y": 50
+      },
+      "tokens": 0,
+      "capacity": -1
+    },
+    {
+      "id": "p12",
+      "name": "p12",
+      "position": {
+        "x": 570,
+        "y": 290
+      },
+      "tokens": 0,
+      "capacity": -1
+    },
+    {
+      "id": "p13",
+      "name": "granted",
+      "position": {
+        "x": 680,
+        "y": 350
+      },
+      "tokens": 0,
+      "capacity": -1
+    },
+    {
+      "id": "p16",
+      "name": "end",
+      "position": {
+        "x": 930,
+        "y": 290
+      },
+      "tokens": 0,
+      "capacity": -1
+    },
+    {
+      "id": "p15",
+      "name": "p15",
+      "position": {
+        "x": 820,
+        "y": 350
+      },
+      "tokens": 0,
+      "capacity": -1
+    },
+    {
+      "id": "p18",
+      "name": "p18",
+      "position": {
+        "x": 820,
+        "y": 230
+      },
+      "tokens": 0,
+      "capacity": -1
+    },
+    {
+      "id": "p17",
+      "name": "rejected",
+      "position": {
+        "x": 680,
+        "y": 230
+      },
+      "tokens": 0,
+      "capacity": -1
+    },
+    {
+      "id": "p19",
+      "name": "start",
+      "position": {
+        "x": 30,
+        "y": 290
+      },
+      "tokens": 1,
+      "capacity": -1
+    }
+  ],
+  "transitions": [
+    {
+      "id": "t4",
+      "name": "check history",
+      "position": {
+        "x": 370,
+        "y": 430
+      }
+    },
+    {
+      "id": "t7",
+      "name": "inform customer",
+      "position": {
+        "x": 280,
+        "y": 50
+      }
+    },
+    {
+      "id": "t8",
+      "name": "wait for reply",
+      "position": {
+        "x": 210,
+        "y": 150
+      }
+    },
+    {
+      "id": "t13",
+      "name": "send approval",
+      "position": {
+        "x": 750,
+        "y": 350
+      }
+    },
+    {
+      "id": "t15",
+      "name": "send rejection",
+      "position": {
+        "x": 750,
+        "y": 230
+      }
+    },
+    {
+      "id": "t17",
+      "name": "register",
+      "position": {
+        "x": 100,
+        "y": 290
+      }
+    },
+    {
+      "id": "t3",
+      "name": "check funds",
+      "position": {
+        "x": 370,
+        "y": 290
+      }
+    }
+  ],
+  "operators": [
+    {
+      "id": "t5",
+      "name": "check form",
+      "position": {
+        "x": 370,
+        "y": 150
+      },
+      "operatorType": "xor-split"
+    },
+    {
+      "id": "t10",
+      "name": "merge",
+      "position": {
+        "x": 500,
+        "y": 290
+      },
+      "operatorType": "and-join"
+    },
+    {
+      "id": "t12",
+      "name": "decide",
+      "position": {
+        "x": 630,
+        "y": 290
+      },
+      "operatorType": "xor-split"
+    },
+    {
+      "id": "t14",
+      "name": "archive",
+      "position": {
+        "x": 870,
+        "y": 290
+      },
+      "operatorType": "xor-join"
+    },
+    {
+      "id": "t1",
+      "name": "clone",
+      "position": {
+        "x": 230,
+        "y": 290
+      },
+      "operatorType": "and-split"
+    }
+  ],
+  "subProcesses": [],
+  "arcs": [
+    {
+      "id": "a11",
+      "sourceId": "p3",
+      "targetId": "t3",
+      "weight": 1,
+      "waypoints": []
+    },
+    {
+      "id": "a10",
+      "sourceId": "t8",
+      "targetId": "p2",
+      "weight": 1,
+      "waypoints": []
+    },
+    {
+      "id": "a13",
+      "sourceId": "t13",
+      "targetId": "p15",
+      "weight": 1,
+      "waypoints": []
+    },
+    {
+      "id": "a12",
+      "sourceId": "p19",
+      "targetId": "t17",
+      "weight": 1,
+      "waypoints": []
+    },
+    {
+      "id": "a14",
+      "sourceId": "t3",
+      "targetId": "p5",
+      "weight": 1,
+      "waypoints": []
+    },
+    {
+      "id": "a1",
+      "sourceId": "p4",
+      "targetId": "t4",
+      "weight": 1,
+      "waypoints": []
+    },
+    {
+      "id": "a2",
+      "sourceId": "p9",
+      "targetId": "t8",
+      "weight": 1,
+      "waypoints": []
+    },
+    {
+      "id": "a3",
+      "sourceId": "p13",
+      "targetId": "t13",
+      "weight": 1,
+      "waypoints": []
+    },
+    {
+      "id": "a4",
+      "sourceId": "t4",
+      "targetId": "p6",
+      "weight": 1,
+      "waypoints": []
+    },
+    {
+      "id": "a5",
+      "sourceId": "t17",
+      "targetId": "p1",
+      "weight": 1,
+      "waypoints": []
+    },
+    {
+      "id": "a6",
+      "sourceId": "p17",
+      "targetId": "t15",
+      "weight": 1,
+      "waypoints": []
+    },
+    {
+      "id": "a7",
+      "sourceId": "t7",
+      "targetId": "p9",
+      "weight": 1,
+      "waypoints": []
+    },
+    {
+      "id": "a8",
+      "sourceId": "p7",
+      "targetId": "t7",
+      "weight": 1,
+      "waypoints": []
+    },
+    {
+      "id": "a9",
+      "sourceId": "t15",
+      "targetId": "p18",
+      "weight": 1,
+      "waypoints": []
+    },
+    {
+      "id": "a49",
+      "sourceId": "t1",
+      "targetId": "p3",
+      "weight": 1,
+      "waypoints": []
+    },
+    {
+      "id": "a47",
+      "sourceId": "p1",
+      "targetId": "t1",
+      "weight": 1,
+      "waypoints": []
+    },
+    {
+      "id": "a43",
+      "sourceId": "t1",
+      "targetId": "p2",
+      "weight": 1,
+      "waypoints": []
+    },
+    {
+      "id": "a45",
+      "sourceId": "t1",
+      "targetId": "p4",
+      "weight": 1,
+      "waypoints": []
+    },
+    {
+      "id": "a18",
+      "sourceId": "t5",
+      "targetId": "p7",
+      "weight": 1,
+      "waypoints": []
+    },
+    {
+      "id": "a16",
+      "sourceId": "p2",
+      "targetId": "t5",
+      "weight": 1,
+      "waypoints": []
+    },
+    {
+      "id": "a20",
+      "sourceId": "t5",
+      "targetId": "p8",
+      "weight": 1,
+      "waypoints": []
+    },
+    {
+      "id": "a32",
+      "sourceId": "t12",
+      "targetId": "p13",
+      "weight": 1,
+      "waypoints": []
+    },
+    {
+      "id": "a33",
+      "sourceId": "p12",
+      "targetId": "t12",
+      "weight": 1,
+      "waypoints": []
+    },
+    {
+      "id": "a30",
+      "sourceId": "t12",
+      "targetId": "p17",
+      "weight": 1,
+      "waypoints": []
+    },
+    {
+      "id": "a53",
+      "sourceId": "p18",
+      "targetId": "t14",
+      "weight": 1,
+      "waypoints": []
+    },
+    {
+      "id": "a58",
+      "sourceId": "t14",
+      "targetId": "p16",
+      "weight": 1,
+      "waypoints": []
+    },
+    {
+      "id": "a57",
+      "sourceId": "p15",
+      "targetId": "t14",
+      "weight": 1,
+      "waypoints": []
+    },
+    {
+      "id": "a39",
+      "sourceId": "p5",
+      "targetId": "t10",
+      "weight": 1,
+      "waypoints": []
+    },
+    {
+      "id": "a35",
+      "sourceId": "p8",
+      "targetId": "t10",
+      "weight": 1,
+      "waypoints": []
+    },
+    {
+      "id": "a37",
+      "sourceId": "p6",
+      "targetId": "t10",
+      "weight": 1,
+      "waypoints": []
+    },
+    {
+      "id": "a41",
+      "sourceId": "t10",
+      "targetId": "p12",
+      "weight": 1,
+      "waypoints": []
+    }
+  ],
+  "metadata": {
+    "exportedAt": "2026-12-06T18:54:34.763Z",
+    "format": "woped-next",
+    "version": "1.0"
+  }
+}
