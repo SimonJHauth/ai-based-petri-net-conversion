@@ -1,0 +1,344 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://woped-next.org/schemas/woped-next.schema.json",
+  "title": "WoPeD Next JSON",
+  "description": "Native WoPeD Next Petri net export plus optional resource and simulation extensions used by the full reference example.",
+  "$ref": "#/$defs/net",
+  "$defs": {
+    "position": {
+      "type": "object",
+      "properties": {
+        "x": { "type": "number" },
+        "y": { "type": "number" }
+      },
+      "required": ["x", "y"],
+      "additionalProperties": false
+    },
+    "trigger": {
+      "oneOf": [
+        { "$ref": "#/$defs/timeTrigger" },
+        { "$ref": "#/$defs/resourceTrigger" },
+        { "$ref": "#/$defs/messageTrigger" }
+      ]
+    },
+    "timeTrigger": {
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "type": { "const": "time" },
+        "delay": { "type": "number", "minimum": 0 },
+        "timeUnit": { "enum": ["seconds", "minutes", "hours", "days"] }
+      },
+      "required": ["id", "type", "delay", "timeUnit"],
+      "additionalProperties": false
+    },
+    "resourceTrigger": {
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "type": { "const": "resource" },
+        "resourceId": { "type": "string" },
+        "quantity": { "type": "integer", "minimum": 1 },
+        "role": { "type": "string" }
+      },
+      "required": ["id", "type", "resourceId", "quantity"],
+      "additionalProperties": false
+    },
+    "messageTrigger": {
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "type": { "const": "message" },
+        "messageType": { "type": "string" },
+        "source": { "type": "string" }
+      },
+      "required": ["id", "type", "messageType"],
+      "additionalProperties": false
+    },
+    "transitionBase": {
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "name": { "type": "string" },
+        "position": { "$ref": "#/$defs/position" },
+        "label": { "type": "string" },
+        "triggers": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/trigger" }
+        }
+      },
+      "required": ["id", "name", "position"]
+    },
+    "transition": {
+      "type": "object",
+      "allOf": [{ "$ref": "#/$defs/transitionBase" }],
+      "unevaluatedProperties": false
+    },
+    "operator": {
+      "type": "object",
+      "allOf": [
+        { "$ref": "#/$defs/transitionBase" },
+        {
+          "type": "object",
+          "properties": {
+            "operatorType": {
+              "enum": [
+                "and-split",
+                "and-join",
+                "xor-split",
+                "xor-join",
+                "and-split-join",
+                "xor-split-join",
+                "and-join-xor-split",
+                "xor-join-and-split"
+              ]
+            }
+          },
+          "required": ["operatorType"]
+        }
+      ],
+      "unevaluatedProperties": false
+    },
+    "subProcess": {
+      "type": "object",
+      "allOf": [
+        { "$ref": "#/$defs/transitionBase" },
+        {
+          "type": "object",
+          "properties": {
+            "subNetId": { "type": "string", "minLength": 1 },
+            "collapsed": { "type": "boolean" }
+          },
+          "required": ["subNetId", "collapsed"]
+        }
+      ],
+      "unevaluatedProperties": false
+    },
+    "place": {
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "name": { "type": "string" },
+        "position": { "$ref": "#/$defs/position" },
+        "tokens": { "type": "integer", "minimum": 0 },
+        "capacity": { "type": "integer" }
+      },
+      "required": ["id", "name", "position", "tokens", "capacity"],
+      "unevaluatedProperties": false
+    },
+    "arc": {
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "sourceId": { "type": "string", "minLength": 1 },
+        "targetId": { "type": "string", "minLength": 1 },
+        "weight": { "type": "integer", "minimum": 1 },
+        "waypoints": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/position" }
+        },
+        "routingMode": {
+          "enum": ["direct", "orthogonal", "bezier", "manual"]
+        }
+      },
+      "required": ["id", "sourceId", "targetId", "weight", "waypoints"],
+      "additionalProperties": false
+    },
+    "resourceDefinition": {
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "name": { "type": "string" },
+        "type": { "enum": ["human", "machine", "system"] },
+        "capacity": { "type": "number" },
+        "costPerTimeUnit": { "type": "number" },
+        "roleId": { "type": "string" },
+        "groupId": { "type": "string" }
+      },
+      "required": ["id", "name", "type", "capacity"],
+      "additionalProperties": false
+    },
+    "role": {
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "name": { "type": "string" },
+        "description": { "type": "string" }
+      },
+      "required": ["id", "name"],
+      "additionalProperties": false
+    },
+    "orgUnit": {
+      "$ref": "#/$defs/role"
+    },
+    "allocation": {
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "resourceId": { "type": "string", "minLength": 1 },
+        "transitionId": { "type": "string", "minLength": 1 },
+        "units": { "type": "number" }
+      },
+      "required": ["id", "resourceId", "transitionId", "units"],
+      "additionalProperties": false
+    },
+    "distribution": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "enum": ["constant", "exponential", "normal", "uniform", "triangular"]
+        },
+        "params": {
+          "type": "array",
+          "items": { "type": "number" }
+        }
+      },
+      "required": ["type", "params"],
+      "additionalProperties": false
+    },
+    "simulationConfig": {
+      "type": "object",
+      "properties": {
+        "arrivalRate": { "type": "number" },
+        "simulationTime": { "type": "number" },
+        "warmupTime": { "type": "number" },
+        "replications": { "type": "integer" },
+        "seed": { "type": "number" },
+        "timeUnit": { "enum": ["seconds", "minutes", "hours"] }
+      },
+      "required": ["arrivalRate", "simulationTime", "warmupTime", "replications", "timeUnit"],
+      "additionalProperties": false
+    },
+    "resourceRequirement": {
+      "type": "object",
+      "properties": {
+        "resourceId": { "type": "string", "minLength": 1 },
+        "units": { "type": "number" }
+      },
+      "required": ["resourceId", "units"],
+      "additionalProperties": false
+    },
+    "simulationResource": {
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "name": { "type": "string" },
+        "capacity": { "type": "number" },
+        "costPerTimeUnit": { "type": "number" }
+      },
+      "required": ["id", "name", "capacity"],
+      "additionalProperties": false
+    },
+    "simulationResourceModel": {
+      "type": "object",
+      "properties": {
+        "resources": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/simulationResource" }
+        },
+        "transitionResources": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "array",
+            "items": { "$ref": "#/$defs/resourceRequirement" }
+          }
+        }
+      },
+      "required": ["resources", "transitionResources"],
+      "additionalProperties": false
+    },
+    "timeModel": {
+      "type": "object",
+      "properties": {
+        "transitionTimes": {
+          "type": "object",
+          "additionalProperties": { "$ref": "#/$defs/distribution" }
+        },
+        "defaultTime": { "$ref": "#/$defs/distribution" }
+      },
+      "required": ["transitionTimes", "defaultTime"],
+      "additionalProperties": false
+    },
+    "simulation": {
+      "type": "object",
+      "properties": {
+        "config": { "$ref": "#/$defs/simulationConfig" },
+        "timeModel": { "$ref": "#/$defs/timeModel" },
+        "resourceModel": { "$ref": "#/$defs/simulationResourceModel" }
+      },
+      "additionalProperties": true
+    },
+    "metadata": {
+      "type": "object",
+      "properties": {
+        "exportedAt": {
+          "type": "string",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})$"
+        },
+        "format": { "const": "woped-next" },
+        "version": { "type": "string" }
+      },
+      "required": ["format", "version"],
+      "additionalProperties": false
+    },
+    "net": {
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "name": { "type": "string" },
+        "parentId": { "type": "string" },
+        "places": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/place" }
+        },
+        "transitions": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/transition" }
+        },
+        "operators": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/operator" }
+        },
+        "subProcesses": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/subProcess" }
+        },
+        "arcs": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/arc" }
+        },
+        "subNets": {
+          "type": "object",
+          "additionalProperties": { "$ref": "#/$defs/net" }
+        },
+        "resources": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/resourceDefinition" }
+        },
+        "roles": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/role" }
+        },
+        "groups": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/orgUnit" }
+        },
+        "orgUnits": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/orgUnit" }
+        },
+        "allocations": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/allocation" }
+        },
+        "resourceModel": { "$ref": "#/$defs/simulationResourceModel" },
+        "timeModel": { "$ref": "#/$defs/timeModel" },
+        "config": { "$ref": "#/$defs/simulationConfig" },
+        "simulation": { "$ref": "#/$defs/simulation" },
+        "metadata": { "$ref": "#/$defs/metadata" }
+      },
+      "required": ["id", "name", "places", "transitions", "arcs"],
+      "additionalProperties": false
+    }
+  }
+}

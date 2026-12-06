@@ -1,0 +1,175 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://woped-next.org/schemas/lean-woped.schema.json",
+  "title": "Lean WoPeD JSON",
+  "description": "Compact process-model representation emitted by scripts/toLeanWoped.ts.",
+  "type": "object",
+  "properties": {
+    "format": { "const": "lean-woped" },
+    "id": { "type": "string", "minLength": 1 },
+    "name": { "type": "string" },
+    "places": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/place" }
+    },
+    "transitions": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/transition" }
+    },
+    "subProcesses": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/subProcess" }
+    },
+    "arcs": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/arc" }
+    },
+    "resources": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/resource" }
+    },
+    "roles": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/namedReference" }
+    },
+    "orgUnits": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/namedReference" }
+    }
+  },
+  "required": ["format", "id", "places", "transitions", "subProcesses", "arcs"],
+  "additionalProperties": false,
+  "$defs": {
+    "place": {
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "name": { "type": "string" },
+        "tokens": { "type": "integer", "minimum": 1 },
+        "capacity": { "type": "integer", "minimum": 1 }
+      },
+      "required": ["id"],
+      "additionalProperties": false
+    },
+    "transition": {
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "name": { "type": "string" },
+        "label": { "type": "string" },
+        "type": {
+          "enum": [
+            "AND_SPLIT",
+            "AND_JOIN",
+            "XOR_SPLIT",
+            "XOR_JOIN",
+            "AND_SPLIT_JOIN",
+            "XOR_SPLIT_JOIN",
+            "AND_JOIN_XOR_SPLIT",
+            "XOR_JOIN_AND_SPLIT"
+          ]
+        },
+        "triggers": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/trigger" }
+        },
+        "resources": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/transitionResource" }
+        }
+      },
+      "required": ["id"],
+      "additionalProperties": false
+    },
+    "trigger": {
+      "oneOf": [
+        { "$ref": "#/$defs/timeTrigger" },
+        { "$ref": "#/$defs/resourceTrigger" },
+        { "$ref": "#/$defs/messageTrigger" }
+      ]
+    },
+    "timeTrigger": {
+      "type": "object",
+      "properties": {
+        "type": { "const": "TIME" },
+        "delay": { "type": "number", "minimum": 0 },
+        "timeUnit": { "enum": ["seconds", "minutes", "hours", "days"] }
+      },
+      "required": ["type", "delay", "timeUnit"],
+      "additionalProperties": false
+    },
+    "resourceTrigger": {
+      "type": "object",
+      "properties": {
+        "type": { "const": "RESOURCE" },
+        "resource": { "type": "string" },
+        "quantity": { "type": "integer", "minimum": 1 },
+        "role": { "type": "string" }
+      },
+      "required": ["type", "resource", "quantity"],
+      "additionalProperties": false
+    },
+    "messageTrigger": {
+      "type": "object",
+      "properties": {
+        "type": { "const": "MESSAGE" },
+        "messageType": { "type": "string" },
+        "source": { "type": "string" }
+      },
+      "required": ["type", "messageType"],
+      "additionalProperties": false
+    },
+    "transitionResource": {
+      "type": "object",
+      "properties": {
+        "resource": { "type": "string", "minLength": 1 },
+        "units": { "type": "number" }
+      },
+      "required": ["resource", "units"],
+      "additionalProperties": false
+    },
+    "arc": {
+      "type": "object",
+      "properties": {
+        "from": { "type": "string", "minLength": 1 },
+        "to": { "type": "string", "minLength": 1 },
+        "weight": { "type": "integer", "minimum": 2 }
+      },
+      "required": ["from", "to"],
+      "additionalProperties": false
+    },
+    "resource": {
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "name": { "type": "string" },
+        "type": { "enum": ["human", "machine", "system"] },
+        "capacity": { "type": "number", "exclusiveMinimum": 0 },
+        "role": { "type": "string" },
+        "orgUnit": { "type": "string" }
+      },
+      "required": ["id"],
+      "additionalProperties": false
+    },
+    "namedReference": {
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "name": { "type": "string" }
+      },
+      "required": ["id"],
+      "additionalProperties": false
+    },
+    "subProcess": {
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "name": { "type": "string" },
+        "subNetId": { "type": "string", "minLength": 1 },
+        "net": { "$ref": "#" }
+      },
+      "required": ["id", "subNetId"],
+      "additionalProperties": false
+    }
+  }
+}

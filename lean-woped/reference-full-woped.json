@@ -1,0 +1,140 @@
+{
+  "id": "net-order-fulfilment",
+  "name": "Order fulfilment",
+  "places": [
+    { "id": "p-start", "name": "Order received", "position": { "x": 80, "y": 180 }, "tokens": 1, "capacity": -1 },
+    { "id": "p-validated", "name": "Order validated", "position": { "x": 240, "y": 180 }, "tokens": 0, "capacity": 10 },
+    { "id": "p-stock", "name": "Stock checked", "position": { "x": 400, "y": 90 }, "tokens": 0, "capacity": -1 },
+    { "id": "p-payment", "name": "Payment checked", "position": { "x": 400, "y": 270 }, "tokens": 0, "capacity": -1 },
+    { "id": "p-packed", "name": "Items packed", "position": { "x": 580, "y": 90 }, "tokens": 0, "capacity": -1 },
+    { "id": "p-paid", "name": "Payment cleared", "position": { "x": 580, "y": 270 }, "tokens": 0, "capacity": -1 },
+    { "id": "p-ready", "name": "Ready to ship", "position": { "x": 760, "y": 180 }, "tokens": 0, "capacity": -1 },
+    { "id": "p-shipped", "name": "Order shipped", "position": { "x": 940, "y": 180 }, "tokens": 0, "capacity": -1 },
+    { "id": "p-cancelled", "name": "Order cancelled", "position": { "x": 580, "y": 430 }, "tokens": 0, "capacity": -1 },
+    { "id": "p-complete", "name": "Order complete", "position": { "x": 1100, "y": 180 }, "tokens": 0, "capacity": -1 },
+    { "id": "p-audit", "name": "Audit logged", "position": { "x": 760, "y": 430 }, "tokens": 0, "capacity": -1 },
+    { "id": "p-review", "name": "Manual review required", "position": { "x": 400, "y": 500 }, "tokens": 0, "capacity": -1 },
+    { "id": "p-reviewed", "name": "Review complete", "position": { "x": 580, "y": 500 }, "tokens": 0, "capacity": -1 },
+    { "id": "p-subprocess-done", "name": "Invoice archived", "position": { "x": 940, "y": 330 }, "tokens": 0, "capacity": -1 }
+  ],
+  "transitions": [
+    {
+      "id": "t-validate",
+      "name": "Validate order",
+      "position": { "x": 160, "y": 180 },
+      "label": "Check customer and order",
+      "triggers": [
+        { "id": "tr-user", "type": "resource", "resourceId": "r-clerk", "quantity": 1, "role": "role-sales" },
+        { "id": "tr-deadline", "type": "time", "delay": 2, "timeUnit": "hours" },
+        { "id": "tr-message", "type": "message", "messageType": "order.approved", "source": "order-service" }
+      ]
+    },
+    { "id": "t-pack", "name": "Pack items", "position": { "x": 490, "y": 90 }, "label": "Pick and pack" },
+    { "id": "t-charge", "name": "Charge payment", "position": { "x": 490, "y": 270 } },
+    { "id": "t-ship", "name": "Dispatch order", "position": { "x": 850, "y": 180 } },
+    { "id": "t-cancel", "name": "Cancel order", "position": { "x": 490, "y": 430 } },
+    { "id": "t-review", "name": "Review order", "position": { "x": 490, "y": 500 }, "label": "Human exception handling" },
+    { "id": "t-invoice-notification", "name": "Notify accounting", "position": { "x": 850, "y": 330 } }
+  ],
+  "operators": [
+    { "id": "op-and-split", "name": "Start parallel work", "position": { "x": 320, "y": 180 }, "operatorType": "and-split" },
+    { "id": "op-and-join", "name": "Join parallel work", "position": { "x": 670, "y": 180 }, "operatorType": "and-join" },
+    { "id": "op-xor-split", "name": "Choose outcome", "position": { "x": 320, "y": 400 }, "operatorType": "xor-split" },
+    { "id": "op-xor-join", "name": "Merge alternatives", "position": { "x": 670, "y": 430 }, "operatorType": "xor-join" },
+    { "id": "op-and-split-join", "name": "Parallel split and join", "position": { "x": 850, "y": 500 }, "operatorType": "and-split-join" },
+    { "id": "op-xor-split-join", "name": "Exclusive split and join", "position": { "x": 940, "y": 500 }, "operatorType": "xor-split-join" },
+    { "id": "op-and-join-xor-split", "name": "AND join then XOR split", "position": { "x": 1030, "y": 500 }, "operatorType": "and-join-xor-split" },
+    { "id": "op-xor-join-and-split", "name": "XOR join then AND split", "position": { "x": 1120, "y": 500 }, "operatorType": "xor-join-and-split" }
+  ],
+  "subProcesses": [
+    { "id": "sp-invoice", "name": "Archive invoice", "position": { "x": 850, "y": 330 }, "subNetId": "net-invoice", "collapsed": true }
+  ],
+  "arcs": [
+    { "id": "a-01", "sourceId": "p-start", "targetId": "t-validate", "weight": 1, "waypoints": [] },
+    { "id": "a-02", "sourceId": "t-validate", "targetId": "p-validated", "weight": 1, "waypoints": [] },
+    { "id": "a-03", "sourceId": "p-validated", "targetId": "op-and-split", "weight": 2, "waypoints": [{ "x": 280, "y": 180 }, { "x": 300, "y": 180 }], "routingMode": "orthogonal" },
+    { "id": "a-04", "sourceId": "op-and-split", "targetId": "p-stock", "weight": 1, "waypoints": [{ "x": 350, "y": 150 }], "routingMode": "manual" },
+    { "id": "a-05", "sourceId": "op-and-split", "targetId": "p-payment", "weight": 1, "waypoints": [{ "x": 350, "y": 210 }], "routingMode": "bezier" },
+    { "id": "a-06", "sourceId": "p-stock", "targetId": "t-pack", "weight": 1, "waypoints": [] },
+    { "id": "a-07", "sourceId": "t-pack", "targetId": "p-packed", "weight": 1, "waypoints": [] },
+    { "id": "a-08", "sourceId": "p-payment", "targetId": "t-charge", "weight": 1, "waypoints": [] },
+    { "id": "a-09", "sourceId": "t-charge", "targetId": "p-paid", "weight": 1, "waypoints": [] },
+    { "id": "a-10", "sourceId": "p-packed", "targetId": "op-and-join", "weight": 1, "waypoints": [] },
+    { "id": "a-11", "sourceId": "p-paid", "targetId": "op-and-join", "weight": 1, "waypoints": [] },
+    { "id": "a-12", "sourceId": "op-and-join", "targetId": "p-ready", "weight": 1, "waypoints": [] },
+    { "id": "a-13", "sourceId": "p-ready", "targetId": "t-ship", "weight": 1, "waypoints": [] },
+    { "id": "a-14", "sourceId": "t-ship", "targetId": "p-shipped", "weight": 1, "waypoints": [] },
+    { "id": "a-15", "sourceId": "p-shipped", "targetId": "p-complete", "weight": 1, "waypoints": [] },
+    { "id": "a-16", "sourceId": "p-validated", "targetId": "op-xor-split", "weight": 1, "waypoints": [] },
+    { "id": "a-17", "sourceId": "op-xor-split", "targetId": "t-cancel", "weight": 1, "waypoints": [] },
+    { "id": "a-18", "sourceId": "op-xor-split", "targetId": "p-review", "weight": 1, "waypoints": [] },
+    { "id": "a-19", "sourceId": "t-cancel", "targetId": "p-cancelled", "weight": 1, "waypoints": [] },
+    { "id": "a-20", "sourceId": "p-cancelled", "targetId": "op-xor-join", "weight": 1, "waypoints": [] },
+    { "id": "a-21", "sourceId": "p-review", "targetId": "t-review", "weight": 1, "waypoints": [] },
+    { "id": "a-22", "sourceId": "t-review", "targetId": "p-reviewed", "weight": 1, "waypoints": [] },
+    { "id": "a-23", "sourceId": "p-reviewed", "targetId": "op-xor-join", "weight": 1, "waypoints": [] },
+    { "id": "a-24", "sourceId": "op-xor-join", "targetId": "p-audit", "weight": 1, "waypoints": [] },
+    { "id": "a-25", "sourceId": "p-audit", "targetId": "op-and-split-join", "weight": 1, "waypoints": [] },
+    { "id": "a-26", "sourceId": "op-and-split-join", "targetId": "op-xor-split-join", "weight": 1, "waypoints": [] },
+    { "id": "a-27", "sourceId": "op-xor-split-join", "targetId": "op-and-join-xor-split", "weight": 1, "waypoints": [] },
+    { "id": "a-28", "sourceId": "op-and-join-xor-split", "targetId": "op-xor-join-and-split", "weight": 1, "waypoints": [] },
+    { "id": "a-29", "sourceId": "p-complete", "targetId": "sp-invoice", "weight": 1, "waypoints": [] },
+    { "id": "a-30", "sourceId": "sp-invoice", "targetId": "p-subprocess-done", "weight": 1, "waypoints": [] }
+  ],
+  "subNets": {
+    "net-invoice": {
+      "id": "net-invoice",
+      "name": "Invoice archival",
+      "parentId": "sp-invoice",
+      "places": [
+        { "id": "p-invoice-start", "name": "Invoice created", "position": { "x": 80, "y": 80 }, "tokens": 0, "capacity": -1 },
+        { "id": "p-invoice-end", "name": "Invoice stored", "position": { "x": 320, "y": 80 }, "tokens": 0, "capacity": -1 }
+      ],
+      "transitions": [
+        { "id": "t-store-invoice", "name": "Store invoice", "position": { "x": 200, "y": 80 }, "label": "Write to archive" }
+      ],
+      "operators": [],
+      "subProcesses": [],
+      "arcs": [
+        { "id": "a-invoice-in", "sourceId": "p-invoice-start", "targetId": "t-store-invoice", "weight": 1, "waypoints": [] },
+        { "id": "a-invoice-out", "sourceId": "t-store-invoice", "targetId": "p-invoice-end", "weight": 1, "waypoints": [] }
+      ]
+    }
+  },
+  "resources": [
+    { "id": "r-clerk", "name": "Sales clerk", "type": "human", "capacity": 3, "costPerTimeUnit": 25, "roleId": "role-sales", "groupId": "org-sales" },
+    { "id": "r-warehouse", "name": "Warehouse station", "type": "machine", "capacity": 2, "roleId": "role-fulfilment", "groupId": "org-warehouse" },
+    { "id": "r-order-service", "name": "Order service", "type": "system", "capacity": 10, "groupId": "org-platform" }
+  ],
+  "roles": [
+    { "id": "role-sales", "name": "Sales", "description": "Validates customer orders" },
+    { "id": "role-fulfilment", "name": "Fulfilment", "description": "Picks and packs orders" }
+  ],
+  "groups": [
+    { "id": "org-sales", "name": "Sales department", "description": "Customer operations" },
+    { "id": "org-warehouse", "name": "Warehouse", "description": "Physical fulfilment" },
+    { "id": "org-platform", "name": "Platform services", "description": "Automated services" }
+  ],
+  "allocations": [
+    { "id": "alloc-pack", "resourceId": "r-warehouse", "transitionId": "t-pack", "units": 1 }
+  ],
+  "simulation": {
+    "config": { "arrivalRate": 10, "simulationTime": 1000, "warmupTime": 100, "replications": 5, "seed": 42, "timeUnit": "minutes" },
+    "timeModel": {
+      "transitionTimes": { "t-pack": { "type": "constant", "params": [8] } },
+      "defaultTime": { "type": "exponential", "params": [5] }
+    },
+    "resourceModel": {
+      "resources": [
+        { "id": "r-clerk", "name": "Sales clerk", "capacity": 3, "costPerTimeUnit": 25 },
+        { "id": "r-warehouse", "name": "Warehouse station", "capacity": 2 }
+      ],
+      "transitionResources": { "t-pack": [{ "resourceId": "r-warehouse", "units": 1 }] }
+    }
+  },
+  "metadata": {
+    "exportedAt": "2026-12-03T14:00:00.000Z",
+    "format": "woped-next",
+    "version": "1.0"
+  }
+}

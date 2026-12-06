@@ -1,0 +1,374 @@
+{
+  "format": "lean-woped",
+  "id": "net-order-fulfilment",
+  "name": "Order fulfilment",
+  "places": [
+    {
+      "id": "p-start",
+      "name": "Order received",
+      "tokens": 1
+    },
+    {
+      "id": "p-validated",
+      "name": "Order validated",
+      "capacity": 10
+    },
+    {
+      "id": "p-stock",
+      "name": "Stock checked"
+    },
+    {
+      "id": "p-payment",
+      "name": "Payment checked"
+    },
+    {
+      "id": "p-packed",
+      "name": "Items packed"
+    },
+    {
+      "id": "p-paid",
+      "name": "Payment cleared"
+    },
+    {
+      "id": "p-ready",
+      "name": "Ready to ship"
+    },
+    {
+      "id": "p-shipped",
+      "name": "Order shipped"
+    },
+    {
+      "id": "p-cancelled",
+      "name": "Order cancelled"
+    },
+    {
+      "id": "p-complete",
+      "name": "Order complete"
+    },
+    {
+      "id": "p-audit",
+      "name": "Audit logged"
+    },
+    {
+      "id": "p-review",
+      "name": "Manual review required"
+    },
+    {
+      "id": "p-reviewed",
+      "name": "Review complete"
+    },
+    {
+      "id": "p-subprocess-done",
+      "name": "Invoice archived"
+    }
+  ],
+  "transitions": [
+    {
+      "id": "t-validate",
+      "name": "Validate order",
+      "label": "Check customer and order",
+      "triggers": [
+        {
+          "type": "RESOURCE",
+          "resource": "r-clerk",
+          "quantity": 1,
+          "role": "role-sales"
+        },
+        {
+          "type": "TIME",
+          "delay": 2,
+          "timeUnit": "hours"
+        },
+        {
+          "type": "MESSAGE",
+          "messageType": "order.approved",
+          "source": "order-service"
+        }
+      ]
+    },
+    {
+      "id": "t-pack",
+      "name": "Pack items",
+      "label": "Pick and pack",
+      "resources": [
+        {
+          "resource": "r-warehouse",
+          "units": 1
+        }
+      ]
+    },
+    {
+      "id": "t-charge",
+      "name": "Charge payment"
+    },
+    {
+      "id": "t-ship",
+      "name": "Dispatch order"
+    },
+    {
+      "id": "t-cancel",
+      "name": "Cancel order"
+    },
+    {
+      "id": "t-review",
+      "name": "Review order",
+      "label": "Human exception handling"
+    },
+    {
+      "id": "t-invoice-notification",
+      "name": "Notify accounting"
+    },
+    {
+      "id": "op-and-split",
+      "name": "Start parallel work",
+      "type": "AND_SPLIT"
+    },
+    {
+      "id": "op-and-join",
+      "name": "Join parallel work",
+      "type": "AND_JOIN"
+    },
+    {
+      "id": "op-xor-split",
+      "name": "Choose outcome",
+      "type": "XOR_SPLIT"
+    },
+    {
+      "id": "op-xor-join",
+      "name": "Merge alternatives",
+      "type": "XOR_JOIN"
+    },
+    {
+      "id": "op-and-split-join",
+      "name": "Parallel split and join",
+      "type": "AND_SPLIT_JOIN"
+    },
+    {
+      "id": "op-xor-split-join",
+      "name": "Exclusive split and join",
+      "type": "XOR_SPLIT_JOIN"
+    },
+    {
+      "id": "op-and-join-xor-split",
+      "name": "AND join then XOR split",
+      "type": "AND_JOIN_XOR_SPLIT"
+    },
+    {
+      "id": "op-xor-join-and-split",
+      "name": "XOR join then AND split",
+      "type": "XOR_JOIN_AND_SPLIT"
+    }
+  ],
+  "subProcesses": [
+    {
+      "id": "sp-invoice",
+      "name": "Archive invoice",
+      "subNetId": "net-invoice",
+      "net": {
+        "format": "lean-woped",
+        "id": "net-invoice",
+        "name": "Invoice archival",
+        "places": [
+          {
+            "id": "p-invoice-start",
+            "name": "Invoice created"
+          },
+          {
+            "id": "p-invoice-end",
+            "name": "Invoice stored"
+          }
+        ],
+        "transitions": [
+          {
+            "id": "t-store-invoice",
+            "name": "Store invoice",
+            "label": "Write to archive"
+          }
+        ],
+        "subProcesses": [],
+        "arcs": [
+          {
+            "from": "p-invoice-start",
+            "to": "t-store-invoice"
+          },
+          {
+            "from": "t-store-invoice",
+            "to": "p-invoice-end"
+          }
+        ]
+      }
+    }
+  ],
+  "arcs": [
+    {
+      "from": "p-start",
+      "to": "t-validate"
+    },
+    {
+      "from": "t-validate",
+      "to": "p-validated"
+    },
+    {
+      "from": "p-validated",
+      "to": "op-and-split",
+      "weight": 2
+    },
+    {
+      "from": "op-and-split",
+      "to": "p-stock"
+    },
+    {
+      "from": "op-and-split",
+      "to": "p-payment"
+    },
+    {
+      "from": "p-stock",
+      "to": "t-pack"
+    },
+    {
+      "from": "t-pack",
+      "to": "p-packed"
+    },
+    {
+      "from": "p-payment",
+      "to": "t-charge"
+    },
+    {
+      "from": "t-charge",
+      "to": "p-paid"
+    },
+    {
+      "from": "p-packed",
+      "to": "op-and-join"
+    },
+    {
+      "from": "p-paid",
+      "to": "op-and-join"
+    },
+    {
+      "from": "op-and-join",
+      "to": "p-ready"
+    },
+    {
+      "from": "p-ready",
+      "to": "t-ship"
+    },
+    {
+      "from": "t-ship",
+      "to": "p-shipped"
+    },
+    {
+      "from": "p-shipped",
+      "to": "p-complete"
+    },
+    {
+      "from": "p-validated",
+      "to": "op-xor-split"
+    },
+    {
+      "from": "op-xor-split",
+      "to": "t-cancel"
+    },
+    {
+      "from": "op-xor-split",
+      "to": "p-review"
+    },
+    {
+      "from": "t-cancel",
+      "to": "p-cancelled"
+    },
+    {
+      "from": "p-cancelled",
+      "to": "op-xor-join"
+    },
+    {
+      "from": "p-review",
+      "to": "t-review"
+    },
+    {
+      "from": "t-review",
+      "to": "p-reviewed"
+    },
+    {
+      "from": "p-reviewed",
+      "to": "op-xor-join"
+    },
+    {
+      "from": "op-xor-join",
+      "to": "p-audit"
+    },
+    {
+      "from": "p-audit",
+      "to": "op-and-split-join"
+    },
+    {
+      "from": "op-and-split-join",
+      "to": "op-xor-split-join"
+    },
+    {
+      "from": "op-xor-split-join",
+      "to": "op-and-join-xor-split"
+    },
+    {
+      "from": "op-and-join-xor-split",
+      "to": "op-xor-join-and-split"
+    },
+    {
+      "from": "p-complete",
+      "to": "sp-invoice"
+    },
+    {
+      "from": "sp-invoice",
+      "to": "p-subprocess-done"
+    }
+  ],
+  "resources": [
+    {
+      "id": "r-clerk",
+      "name": "Sales clerk",
+      "type": "human",
+      "capacity": 3,
+      "role": "Sales",
+      "orgUnit": "Sales department"
+    },
+    {
+      "id": "r-warehouse",
+      "name": "Warehouse station",
+      "type": "machine",
+      "capacity": 2,
+      "role": "Fulfilment",
+      "orgUnit": "Warehouse"
+    },
+    {
+      "id": "r-order-service",
+      "name": "Order service",
+      "type": "system",
+      "capacity": 10,
+      "orgUnit": "Platform services"
+    }
+  ],
+  "roles": [
+    {
+      "id": "role-sales",
+      "name": "Sales"
+    },
+    {
+      "id": "role-fulfilment",
+      "name": "Fulfilment"
+    }
+  ],
+  "orgUnits": [
+    {
+      "id": "org-sales",
+      "name": "Sales department"
+    },
+    {
+      "id": "org-warehouse",
+      "name": "Warehouse"
+    },
+    {
+      "id": "org-platform",
+      "name": "Platform services"
+    }
+  ]
+}
