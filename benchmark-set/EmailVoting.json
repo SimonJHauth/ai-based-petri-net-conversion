@@ -191,6 +191,7 @@
         "x": 820,
         "y": -140
       },
+      "label": "",
       "triggers": [
         {
           "id": "akLVd14ST6C4Q-vg7YV71",
@@ -198,8 +199,7 @@
           "delay": 5,
           "timeUnit": "minutes"
         }
-      ],
-      "label": ""
+      ]
     },
     {
       "id": "VHgrE3ZqKwN-LQAUv1K3k",
@@ -1929,7 +1929,7 @@
     }
   },
   "metadata": {
-    "exportedAt": "2026-12-07T11:59:04.262Z",
+    "exportedAt": "2026-12-07T14:10:39.835Z",
     "format": "woped-next",
     "version": "1.0"
   }

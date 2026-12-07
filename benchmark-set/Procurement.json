@@ -159,11 +159,7 @@
         {
           "id": "tr_10_3",
           "type": "message",
-          "message": "Countersigned PDF",
-          "position": {
-            "x": 1620,
-            "y": 155
-          }
+          "messageType": "Countersigned PDF"
         }
       ]
     },
