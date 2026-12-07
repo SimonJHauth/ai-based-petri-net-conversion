@@ -24,7 +24,7 @@
       "position": { "x": 160, "y": 180 },
       "label": "Check customer and order",
       "triggers": [
-        { "id": "tr-user", "type": "resource", "resourceId": "r-clerk", "quantity": 1, "role": "role-sales" },
+
         { "id": "tr-deadline", "type": "time", "delay": 2, "timeUnit": "hours" },
         { "id": "tr-message", "type": "message", "messageType": "order.approved", "source": "order-service" }
       ]
@@ -101,35 +101,12 @@
       ]
     }
   },
-  "resources": [
-    { "id": "r-clerk", "name": "Sales clerk", "type": "human", "capacity": 3, "costPerTimeUnit": 25, "roleId": "role-sales", "groupId": "org-sales" },
-    { "id": "r-warehouse", "name": "Warehouse station", "type": "machine", "capacity": 2, "roleId": "role-fulfilment", "groupId": "org-warehouse" },
-    { "id": "r-order-service", "name": "Order service", "type": "system", "capacity": 10, "groupId": "org-platform" }
-  ],
-  "roles": [
-    { "id": "role-sales", "name": "Sales", "description": "Validates customer orders" },
-    { "id": "role-fulfilment", "name": "Fulfilment", "description": "Picks and packs orders" }
-  ],
-  "groups": [
-    { "id": "org-sales", "name": "Sales department", "description": "Customer operations" },
-    { "id": "org-warehouse", "name": "Warehouse", "description": "Physical fulfilment" },
-    { "id": "org-platform", "name": "Platform services", "description": "Automated services" }
-  ],
-  "allocations": [
-    { "id": "alloc-pack", "resourceId": "r-warehouse", "transitionId": "t-pack", "units": 1 }
-  ],
+
   "simulation": {
     "config": { "arrivalRate": 10, "simulationTime": 1000, "warmupTime": 100, "replications": 5, "seed": 42, "timeUnit": "minutes" },
     "timeModel": {
       "transitionTimes": { "t-pack": { "type": "constant", "params": [8] } },
       "defaultTime": { "type": "exponential", "params": [5] }
-    },
-    "resourceModel": {
-      "resources": [
-        { "id": "r-clerk", "name": "Sales clerk", "capacity": 3, "costPerTimeUnit": 25 },
-        { "id": "r-warehouse", "name": "Warehouse station", "capacity": 2 }
-      ],
-      "transitionResources": { "t-pack": [{ "resourceId": "r-warehouse", "units": 1 }] }
     }
   },
   "metadata": {

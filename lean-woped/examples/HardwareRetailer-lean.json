@@ -1,0 +1,280 @@
+{
+  "format": "lean-woped",
+  "id": "hardware-retailer",
+  "name": "Hardware Retailer",
+  "places": [
+    {
+      "id": "p_start",
+      "name": "Goods to ship",
+      "tokens": 1
+    },
+    {
+      "id": "p_ship_branch",
+      "name": "P_ship_branch"
+    },
+    {
+      "id": "p_pack_branch",
+      "name": "P_pack_branch"
+    },
+    {
+      "id": "p_mode",
+      "name": "Mode of delivery"
+    },
+    {
+      "id": "p_special_1",
+      "name": "P_special_1"
+    },
+    {
+      "id": "p_special_2",
+      "name": "P_special_2"
+    },
+    {
+      "id": "p_normal_1",
+      "name": "P_normal_1"
+    },
+    {
+      "id": "p_ins_check",
+      "name": "Extra insurance necessary?"
+    },
+    {
+      "id": "p_ins_req",
+      "name": "P_ins_req"
+    },
+    {
+      "id": "p_ins_done",
+      "name": "P_ins_done"
+    },
+    {
+      "id": "p_label_ready",
+      "name": "P_label_ready"
+    },
+    {
+      "id": "p_normal_done",
+      "name": "P_normal_done"
+    },
+    {
+      "id": "p_paperwork_done",
+      "name": "P_paperwork_done"
+    },
+    {
+      "id": "p_goods_packaged",
+      "name": "P_goods_packaged"
+    },
+    {
+      "id": "p_ready_move",
+      "name": "P_ready_move"
+    },
+    {
+      "id": "p_end",
+      "name": "Goods available for pick"
+    }
+  ],
+  "transitions": [
+    {
+      "id": "t_decide_mode",
+      "name": "Decide if normal post or special shipment"
+    },
+    {
+      "id": "t_req_quotes",
+      "name": "Request quotes from carriers",
+      "triggers": [
+        {
+          "type": "MESSAGE",
+          "messageType": "Message"
+        }
+      ]
+    },
+    {
+      "id": "t_assign_carrier",
+      "name": "Assign a carrier & prepare paperwork"
+    },
+    {
+      "id": "t_check_ins",
+      "name": "Check if extra insurance is necessary"
+    },
+    {
+      "id": "t_ins_yes",
+      "name": "Extra insurance required"
+    },
+    {
+      "id": "t_take_ins",
+      "name": "Take out extra insurance"
+    },
+    {
+      "id": "t_ins_no",
+      "name": "No extra insurance"
+    },
+    {
+      "id": "t_fill_label",
+      "name": "Fill in a Post label"
+    },
+    {
+      "id": "t_package_goods",
+      "name": "Package goods"
+    },
+    {
+      "id": "t_move_package",
+      "name": "Add paperwork and move package to pick area"
+    },
+    {
+      "id": "op_and_split",
+      "name": "Split Shipping & Packaging",
+      "type": "AND_SPLIT"
+    },
+    {
+      "id": "op_xor_mode_split",
+      "name": "Mode of delivery",
+      "type": "XOR_SPLIT"
+    },
+    {
+      "id": "op_xor_ins_join",
+      "name": "Join Insurance Choice",
+      "type": "XOR_JOIN"
+    },
+    {
+      "id": "op_xor_mode_join",
+      "name": "Join Delivery Mode",
+      "type": "XOR_JOIN"
+    },
+    {
+      "id": "op_and_join",
+      "name": "Join Shipping & Packaging",
+      "type": "AND_JOIN"
+    }
+  ],
+  "subProcesses": [],
+  "arcs": [
+    {
+      "from": "p_start",
+      "to": "op_and_split"
+    },
+    {
+      "from": "op_and_split",
+      "to": "p_ship_branch"
+    },
+    {
+      "from": "op_and_split",
+      "to": "p_pack_branch"
+    },
+    {
+      "from": "p_ship_branch",
+      "to": "t_decide_mode"
+    },
+    {
+      "from": "t_decide_mode",
+      "to": "p_mode"
+    },
+    {
+      "from": "p_mode",
+      "to": "op_xor_mode_split"
+    },
+    {
+      "from": "op_xor_mode_split",
+      "to": "p_special_1"
+    },
+    {
+      "from": "op_xor_mode_split",
+      "to": "p_normal_1"
+    },
+    {
+      "from": "p_special_1",
+      "to": "t_req_quotes"
+    },
+    {
+      "from": "t_req_quotes",
+      "to": "p_special_2"
+    },
+    {
+      "from": "p_special_2",
+      "to": "t_assign_carrier"
+    },
+    {
+      "from": "t_assign_carrier",
+      "to": "op_xor_mode_join"
+    },
+    {
+      "from": "p_normal_1",
+      "to": "t_check_ins"
+    },
+    {
+      "from": "t_check_ins",
+      "to": "p_ins_check"
+    },
+    {
+      "from": "p_ins_check",
+      "to": "t_ins_yes"
+    },
+    {
+      "from": "p_ins_check",
+      "to": "t_ins_no"
+    },
+    {
+      "from": "t_ins_yes",
+      "to": "p_ins_req"
+    },
+    {
+      "from": "p_ins_req",
+      "to": "t_take_ins"
+    },
+    {
+      "from": "t_take_ins",
+      "to": "p_ins_done"
+    },
+    {
+      "from": "p_ins_done",
+      "to": "op_xor_ins_join"
+    },
+    {
+      "from": "t_ins_no",
+      "to": "op_xor_ins_join"
+    },
+    {
+      "from": "op_xor_ins_join",
+      "to": "p_label_ready"
+    },
+    {
+      "from": "p_label_ready",
+      "to": "t_fill_label"
+    },
+    {
+      "from": "t_fill_label",
+      "to": "p_normal_done"
+    },
+    {
+      "from": "p_normal_done",
+      "to": "op_xor_mode_join"
+    },
+    {
+      "from": "op_xor_mode_join",
+      "to": "p_paperwork_done"
+    },
+    {
+      "from": "p_pack_branch",
+      "to": "t_package_goods"
+    },
+    {
+      "from": "t_package_goods",
+      "to": "p_goods_packaged"
+    },
+    {
+      "from": "p_paperwork_done",
+      "to": "op_and_join"
+    },
+    {
+      "from": "p_goods_packaged",
+      "to": "op_and_join"
+    },
+    {
+      "from": "op_and_join",
+      "to": "p_ready_move"
+    },
+    {
+      "from": "p_ready_move",
+      "to": "t_move_package"
+    },
+    {
+      "from": "t_move_package",
+      "to": "p_end"
+    }
+  ]
+}

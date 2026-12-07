@@ -1,0 +1,1036 @@
+{
+  "format": "lean-woped",
+  "id": "email-voting",
+  "name": "Email Voting",
+  "places": [
+    {
+      "id": "zMkX76gKa0DhQ7Wyydqip",
+      "name": "Start",
+      "tokens": 1
+    },
+    {
+      "id": "KeZBTQ1Hhgpi7SwRd-5QO",
+      "name": "P2"
+    },
+    {
+      "id": "6y5lZ6HdP05zjeVOiObPx",
+      "name": "Issues Ready?"
+    },
+    {
+      "id": "w4UtjhsNUeS4503QzTeF5",
+      "name": "End"
+    },
+    {
+      "id": "zUlfhIJWYHAvY-klq4zpa",
+      "name": "Start Discussion Cycle"
+    },
+    {
+      "id": "Vmbc8i64KEfp0uWCMFU9e",
+      "name": "Ready for Vote Announcement"
+    },
+    {
+      "id": "2hXBvruYm_FV5lP-47GR8",
+      "name": "Start Collect Votes"
+    },
+    {
+      "id": "hcY1BU9JU-eDeW-ho9RW_",
+      "name": "Votes Collected"
+    },
+    {
+      "id": "bTRF5MRY6ZJVwuTOcYrAk",
+      "name": "Results prepared"
+    },
+    {
+      "id": "vvJSFn2xxC4ljIUoHyvFf",
+      "name": "P10"
+    },
+    {
+      "id": "7eAV98hYf_tGM57ieBKam",
+      "name": "P11"
+    },
+    {
+      "id": "JpxeMGFSKQ_UUDh9slpDy",
+      "name": "P12"
+    },
+    {
+      "id": "f7y3or8J3DjlQowuOSgI7",
+      "name": "P13"
+    },
+    {
+      "id": "yDR9EJWbYiCSQR9yZeORS",
+      "name": "Enough Members Voted?"
+    },
+    {
+      "id": "IRqq2_pI1t3iW3QLAOS8N",
+      "name": "Issues with Majority?"
+    },
+    {
+      "id": "Bolg-rxK551_wwYC3vrSm",
+      "name": "Members warned?"
+    },
+    {
+      "id": "yJNqBnFFtNvC5YRdDAYTS",
+      "name": "Second Time?"
+    },
+    {
+      "id": "2KaayS-_iYETEnVV_xp8S",
+      "name": "Reduced"
+    }
+  ],
+  "transitions": [
+    {
+      "id": "GSKGUg0U2vwp9VEyjJlqw",
+      "name": "Friday Timer Trigger",
+      "triggers": [
+        {
+          "type": "TIME",
+          "delay": 5,
+          "timeUnit": "minutes"
+        }
+      ]
+    },
+    {
+      "id": "VHgrE3ZqKwN-LQAUv1K3k",
+      "name": "Review Issue List"
+    },
+    {
+      "id": "kUqILeILHZIOQ5NFdK-R_",
+      "name": "Issues Ready"
+    },
+    {
+      "id": "lszFDns6V5bbZd2YyArQY",
+      "name": "Issues not ready"
+    },
+    {
+      "id": "Z518uFHDxmY57Wuh3twYM",
+      "name": "Announce Issues for Vote",
+      "triggers": [
+        {
+          "type": "MESSAGE",
+          "messageType": "Message"
+        }
+      ]
+    },
+    {
+      "id": "kGYodLW86HTROOj_fjJpP",
+      "name": "Prepare Results"
+    },
+    {
+      "id": "emprm7ItEoduAnb1llUrB",
+      "name": "Post Results on Web Site"
+    },
+    {
+      "id": "i6JtjMIWf_OMJuMBzmmRg",
+      "name": "E-mail Results of Vote"
+    },
+    {
+      "id": "O8d7ZCDt5Qn2r8RG4J_d0",
+      "name": "Enough Votes Yes"
+    },
+    {
+      "id": "GWcccr12aAtnxwVT-rLgv",
+      "name": "Enough Votes No"
+    },
+    {
+      "id": "xLespSGEWlhGz2J7vmT7T",
+      "name": "Re-announce Vote with Warning",
+      "triggers": [
+        {
+          "type": "MESSAGE",
+          "messageType": "message"
+        }
+      ]
+    },
+    {
+      "id": "qnnMSQIlTcqnB-GNXMWhU",
+      "name": "Reduce Voting Members"
+    },
+    {
+      "id": "KBqAcTZlk69R3Z9XL7egF",
+      "name": "All Issues Have Majority"
+    },
+    {
+      "id": "cCLkUeJcCwirZS_bLTwNu",
+      "name": "Issues Without Majority?"
+    },
+    {
+      "id": "R727n__HAGNFbZMzEUxd9",
+      "name": "Reduce to Two Solutions"
+    },
+    {
+      "id": "-4EClWoQePigvHZ8-lRy2",
+      "name": "Second Time Failed"
+    },
+    {
+      "id": "OITB0HSyMTKfYgeTe1pM2",
+      "name": "E-mail Voters to Change Votes"
+    },
+    {
+      "id": "DFsmEX37oWkjuPNi9gFVm",
+      "name": "Split Publish Results",
+      "type": "AND_SPLIT"
+    },
+    {
+      "id": "DjK_dnsBId7OMnJNb_L-Q",
+      "name": "Join Publish Results",
+      "type": "AND_JOIN"
+    }
+  ],
+  "subProcesses": [
+    {
+      "id": "0Cwz5nsfbWeQZjiJgIHqs",
+      "name": "Discussion Cycle",
+      "subNetId": "48YsXm9d3oBFdGrl5U2n9",
+      "net": {
+        "format": "lean-woped",
+        "id": "48YsXm9d3oBFdGrl5U2n9",
+        "name": "Discussion Cycle",
+        "places": [
+          {
+            "id": "waVb_XHFcfwZNYTKcuLEx",
+            "name": "P2"
+          },
+          {
+            "id": "dmaeAh24WSKk8tj_fES6y",
+            "name": "P3"
+          },
+          {
+            "id": "7wNLQaA1CD31-pp0ukhRM",
+            "name": "P4"
+          },
+          {
+            "id": "vHMGM3RvBDaAr11D-KHuG",
+            "name": "P5"
+          },
+          {
+            "id": "wWyFN7HgO8XNNay7MFKsH",
+            "name": "P6"
+          },
+          {
+            "id": "HNxPE95LhPzU-j9-RLW5C",
+            "name": "P7"
+          },
+          {
+            "id": "a9O9pO9DcdnZ40Z4rXKuG",
+            "name": "P9"
+          },
+          {
+            "id": "-FKgU_Q2xenT0DWjG2pj4",
+            "name": "P10"
+          },
+          {
+            "id": "e_WQAuvqvI9eftYP_rFOc",
+            "name": "Join"
+          },
+          {
+            "id": "r2LeDtuluT9eYhPiVjovw",
+            "name": "P11"
+          },
+          {
+            "id": "xwTI0OqUN_3QfC2QNVFHE",
+            "name": "P12"
+          },
+          {
+            "id": "tfEaXGjz1u7HZoT_ylORJ",
+            "name": "Discussion Done"
+          },
+          {
+            "id": "aOi6BpN_2-sxtCskQWBoX",
+            "name": "Start Discussion Cycle",
+            "tokens": 1
+          },
+          {
+            "id": "SmXiPLrBsZ23Uc6yWZlGN",
+            "name": "Ready for Vote Announcement"
+          }
+        ],
+        "transitions": [
+          {
+            "id": "PbsYMytsuxMztnDlffjZt",
+            "name": "Announce Issues for Discussion",
+            "triggers": [
+              {
+                "type": "MESSAGE",
+                "messageType": "Message"
+              }
+            ]
+          },
+          {
+            "id": "TAYNmyuPfMDkq5aDsU6f-",
+            "name": "Moderate E-mail Discussion"
+          },
+          {
+            "id": "5ePMKSF4Vut2FMSbkhTI4",
+            "name": "Delay 6 Days",
+            "triggers": [
+              {
+                "type": "TIME",
+                "delay": 6,
+                "timeUnit": "days"
+              }
+            ]
+          },
+          {
+            "id": "jxa8kgcY7kyoVbOy0eQL4",
+            "name": "7 Days Timer",
+            "triggers": [
+              {
+                "type": "TIME",
+                "delay": 7,
+                "timeUnit": "days"
+              }
+            ]
+          },
+          {
+            "id": "B0XIwcoiajw6LDy0GukX9",
+            "name": "Wait until Thursday 9 am (Disc)",
+            "triggers": [
+              {
+                "type": "TIME",
+                "delay": 1,
+                "timeUnit": "days"
+              }
+            ]
+          },
+          {
+            "id": "jsMgIoxyVQ8qHxdGLvekA",
+            "name": "Moderate Conference Call"
+          },
+          {
+            "id": "Ua0V_prMdAZOs4IJkBxWR",
+            "name": "E-mail Discussion Warning",
+            "triggers": [
+              {
+                "type": "MESSAGE",
+                "messageType": "Message"
+              }
+            ]
+          },
+          {
+            "id": "jZPz5XE5TANWValm_yWMM",
+            "name": "Evaluate Discussion Progress"
+          },
+          {
+            "id": "BFPSt0hnDPAceGh2C9MYT",
+            "name": "Split Discussion",
+            "type": "AND_SPLIT"
+          },
+          {
+            "id": "ld08rJWFQFeY6t-9v1v0N",
+            "name": "Check Calendar (Disc)",
+            "type": "XOR_SPLIT"
+          },
+          {
+            "id": "70_TSMPQvtj7V3Z7VqujT",
+            "name": "Join Discussion",
+            "type": "AND_JOIN"
+          }
+        ],
+        "subProcesses": [],
+        "arcs": [
+          {
+            "from": "ld08rJWFQFeY6t-9v1v0N",
+            "to": "e_WQAuvqvI9eftYP_rFOc"
+          },
+          {
+            "from": "ld08rJWFQFeY6t-9v1v0N",
+            "to": "a9O9pO9DcdnZ40Z4rXKuG"
+          },
+          {
+            "from": "a9O9pO9DcdnZ40Z4rXKuG",
+            "to": "B0XIwcoiajw6LDy0GukX9"
+          },
+          {
+            "from": "B0XIwcoiajw6LDy0GukX9",
+            "to": "-FKgU_Q2xenT0DWjG2pj4"
+          },
+          {
+            "from": "-FKgU_Q2xenT0DWjG2pj4",
+            "to": "jsMgIoxyVQ8qHxdGLvekA"
+          },
+          {
+            "from": "jsMgIoxyVQ8qHxdGLvekA",
+            "to": "e_WQAuvqvI9eftYP_rFOc"
+          },
+          {
+            "from": "dmaeAh24WSKk8tj_fES6y",
+            "to": "TAYNmyuPfMDkq5aDsU6f-"
+          },
+          {
+            "from": "TAYNmyuPfMDkq5aDsU6f-",
+            "to": "wWyFN7HgO8XNNay7MFKsH"
+          },
+          {
+            "from": "wWyFN7HgO8XNNay7MFKsH",
+            "to": "jxa8kgcY7kyoVbOy0eQL4"
+          },
+          {
+            "from": "jxa8kgcY7kyoVbOy0eQL4",
+            "to": "HNxPE95LhPzU-j9-RLW5C"
+          },
+          {
+            "from": "7wNLQaA1CD31-pp0ukhRM",
+            "to": "ld08rJWFQFeY6t-9v1v0N"
+          },
+          {
+            "from": "vHMGM3RvBDaAr11D-KHuG",
+            "to": "5ePMKSF4Vut2FMSbkhTI4"
+          },
+          {
+            "from": "5ePMKSF4Vut2FMSbkhTI4",
+            "to": "r2LeDtuluT9eYhPiVjovw"
+          },
+          {
+            "from": "r2LeDtuluT9eYhPiVjovw",
+            "to": "Ua0V_prMdAZOs4IJkBxWR"
+          },
+          {
+            "from": "Ua0V_prMdAZOs4IJkBxWR",
+            "to": "xwTI0OqUN_3QfC2QNVFHE"
+          },
+          {
+            "from": "BFPSt0hnDPAceGh2C9MYT",
+            "to": "7wNLQaA1CD31-pp0ukhRM"
+          },
+          {
+            "from": "BFPSt0hnDPAceGh2C9MYT",
+            "to": "dmaeAh24WSKk8tj_fES6y"
+          },
+          {
+            "from": "BFPSt0hnDPAceGh2C9MYT",
+            "to": "vHMGM3RvBDaAr11D-KHuG"
+          },
+          {
+            "from": "HNxPE95LhPzU-j9-RLW5C",
+            "to": "70_TSMPQvtj7V3Z7VqujT"
+          },
+          {
+            "from": "e_WQAuvqvI9eftYP_rFOc",
+            "to": "70_TSMPQvtj7V3Z7VqujT"
+          },
+          {
+            "from": "xwTI0OqUN_3QfC2QNVFHE",
+            "to": "70_TSMPQvtj7V3Z7VqujT"
+          },
+          {
+            "from": "70_TSMPQvtj7V3Z7VqujT",
+            "to": "tfEaXGjz1u7HZoT_ylORJ"
+          },
+          {
+            "from": "tfEaXGjz1u7HZoT_ylORJ",
+            "to": "jZPz5XE5TANWValm_yWMM"
+          },
+          {
+            "from": "PbsYMytsuxMztnDlffjZt",
+            "to": "waVb_XHFcfwZNYTKcuLEx"
+          },
+          {
+            "from": "waVb_XHFcfwZNYTKcuLEx",
+            "to": "BFPSt0hnDPAceGh2C9MYT"
+          },
+          {
+            "from": "aOi6BpN_2-sxtCskQWBoX",
+            "to": "PbsYMytsuxMztnDlffjZt"
+          },
+          {
+            "from": "jZPz5XE5TANWValm_yWMM",
+            "to": "SmXiPLrBsZ23Uc6yWZlGN"
+          }
+        ]
+      }
+    },
+    {
+      "id": "86dQXeZeBJYGHDcUuNMpi",
+      "name": "Collect Votes",
+      "subNetId": "b-AysgZkB6czDJu8e-JEE",
+      "net": {
+        "format": "lean-woped",
+        "id": "b-AysgZkB6czDJu8e-JEE",
+        "name": "Collect Votes",
+        "places": [
+          {
+            "id": "1Z6gzqrA5EX899_MjHMot",
+            "name": "Check Conf Call Loop"
+          },
+          {
+            "id": "UimJGUC1YOuf7KzH3r9IN",
+            "name": "No"
+          },
+          {
+            "id": "N-YkkbggOkfpHbJhX_Wcl",
+            "name": "Yes"
+          },
+          {
+            "id": "1YU8dD6PwG5wRlL5immY8",
+            "name": "P5"
+          },
+          {
+            "id": "_u-SOTCUwzm0wuxnwzI2F",
+            "name": "P6"
+          },
+          {
+            "id": "d-8jjUS9A87Neg4jCOClx",
+            "name": "P8"
+          },
+          {
+            "id": "3y9DfsqUw-jGaWquIisM9",
+            "name": "P9"
+          },
+          {
+            "id": "dyuWbG76kNt0r-rhleI3v",
+            "name": "P10"
+          },
+          {
+            "id": "1WG60ucXzT_KpMqkEp_Yd",
+            "name": "P11"
+          },
+          {
+            "id": "FCv9um04OcWC2-yX2gBuN",
+            "name": "P12"
+          },
+          {
+            "id": "DnDZ6vGsjad0egKZ4LI8T",
+            "name": "P13"
+          },
+          {
+            "id": "xeejg0-MOfjTkUC6k6xq8",
+            "name": "P14"
+          },
+          {
+            "id": "N3M5dBlCDa0esxCH8GEDB",
+            "name": "Vote Collection Open"
+          },
+          {
+            "id": "Z1F5HBzPfqAFtzDUPTGBc",
+            "name": "Vote Collection Closed"
+          },
+          {
+            "id": "uiYEtVuYsRZxA25wXH6yx",
+            "name": "Start Collect Votes",
+            "tokens": 1
+          },
+          {
+            "id": "6xHt1pZkoOF1_V3iB1-HS",
+            "name": "Votes Collected"
+          }
+        ],
+        "transitions": [
+          {
+            "id": "siGfzMGFe2KwPxR5wXSGy",
+            "name": "Wait until Monday 9 am",
+            "triggers": [
+              {
+                "type": "TIME",
+                "delay": 7,
+                "timeUnit": "days"
+              }
+            ]
+          },
+          {
+            "id": "CSvF34sPMunwZb0m0yuTm",
+            "name": "Wait until Thursday 9 am (Voting)",
+            "triggers": [
+              {
+                "type": "TIME",
+                "delay": 4,
+                "timeUnit": "days"
+              }
+            ]
+          },
+          {
+            "id": "dQrpfILukulON4HH3y8ge",
+            "name": "Moderate Conference Call (Voting)"
+          },
+          {
+            "id": "l-nbF-aGEYPx4isi37GD0",
+            "name": "Moderate E-mail Discussion (Voting)"
+          },
+          {
+            "id": "9lrMRvvwrQGdnvj8FZ7l1",
+            "name": "14 Days Timer",
+            "triggers": [
+              {
+                "type": "TIME",
+                "delay": 14,
+                "timeUnit": "days"
+              }
+            ]
+          },
+          {
+            "id": "KZjCQLX4Qa6CpVMZ-KqFJ",
+            "name": "Delay 13 Days",
+            "triggers": [
+              {
+                "type": "TIME",
+                "delay": 13,
+                "timeUnit": "days"
+              }
+            ]
+          },
+          {
+            "id": "b774ibuKzUNBSmJdiXgM8",
+            "name": "E-mail Vote Warning",
+            "triggers": [
+              {
+                "type": "MESSAGE",
+                "messageType": "Message"
+              }
+            ]
+          },
+          {
+            "id": "LwSylLpLtkoVNIeSXxOgI",
+            "name": "Delay 1 Day",
+            "triggers": [
+              {
+                "type": "TIME",
+                "delay": 1,
+                "timeUnit": "days"
+              }
+            ]
+          },
+          {
+            "id": "t-R-HBmeyisM00ZNiaMV4",
+            "name": "Split Collect Votes",
+            "type": "AND_SPLIT"
+          },
+          {
+            "id": "n59O85dPjoYgq8kAlXbT4",
+            "name": "Check Calendar (Voting)",
+            "type": "XOR_SPLIT"
+          },
+          {
+            "id": "Y4XpYz_B-n8bGtrYN6qYY",
+            "name": "Join Collect Votes",
+            "type": "AND_JOIN"
+          }
+        ],
+        "subProcesses": [
+          {
+            "id": "f8YdIqYdr8Tom0dzEa8h4",
+            "name": "Process Incoming Votes",
+            "subNetId": "N9bFInUbxyZPj73F9Z0_W",
+            "net": {
+              "format": "lean-woped",
+              "id": "N9bFInUbxyZPj73F9Z0_W",
+              "name": "Process Incoming Votes",
+              "places": [
+                {
+                  "id": "pOmBqiI6k0gUKhhQf64yk",
+                  "name": "Vote Collection Open",
+                  "tokens": 1
+                },
+                {
+                  "id": "jW3WThu4r26mW1VfK6yOL",
+                  "name": "Vote Collection Closed"
+                },
+                {
+                  "id": "1PCYuqtk4YwbCAl1JavuH",
+                  "name": "P3"
+                },
+                {
+                  "id": "m0yHzJ6Gd0N4U2mCVG853",
+                  "name": "P4"
+                },
+                {
+                  "id": "MR0sH5Cf_9rpi9qH6I6fs",
+                  "name": "More Votes?"
+                },
+                {
+                  "id": "xRkUevjqTYYWRvCFXaq1R",
+                  "name": "Ready for Vote"
+                }
+              ],
+              "transitions": [
+                {
+                  "id": "aB31JrIzgWaeOSRuGB65O",
+                  "name": "Receive Vote",
+                  "triggers": [
+                    {
+                      "type": "MESSAGE",
+                      "messageType": "Message"
+                    }
+                  ]
+                },
+                {
+                  "id": "MtcFTnGTnfR7bAJ1Xr3Sw",
+                  "name": "Increment Tally"
+                },
+                {
+                  "id": "oqmu4GlECFJdJx43IPu-Y",
+                  "name": "Post Status on Web Site"
+                },
+                {
+                  "id": "rFT2iIiIzJtJ4DP7anS_8",
+                  "name": "Wait for Next Vote"
+                },
+                {
+                  "id": "MLJeh8ENF9BmH4LL_eBy3",
+                  "name": "Complete Vote Collection"
+                },
+                {
+                  "id": "Nw3NmJYVCbSh6kA3ffBZe",
+                  "name": "T6"
+                }
+              ],
+              "subProcesses": [],
+              "arcs": [
+                {
+                  "from": "aB31JrIzgWaeOSRuGB65O",
+                  "to": "1PCYuqtk4YwbCAl1JavuH"
+                },
+                {
+                  "from": "1PCYuqtk4YwbCAl1JavuH",
+                  "to": "MtcFTnGTnfR7bAJ1Xr3Sw"
+                },
+                {
+                  "from": "MtcFTnGTnfR7bAJ1Xr3Sw",
+                  "to": "m0yHzJ6Gd0N4U2mCVG853"
+                },
+                {
+                  "from": "m0yHzJ6Gd0N4U2mCVG853",
+                  "to": "oqmu4GlECFJdJx43IPu-Y"
+                },
+                {
+                  "from": "oqmu4GlECFJdJx43IPu-Y",
+                  "to": "MR0sH5Cf_9rpi9qH6I6fs"
+                },
+                {
+                  "from": "MR0sH5Cf_9rpi9qH6I6fs",
+                  "to": "rFT2iIiIzJtJ4DP7anS_8"
+                },
+                {
+                  "from": "MR0sH5Cf_9rpi9qH6I6fs",
+                  "to": "MLJeh8ENF9BmH4LL_eBy3"
+                },
+                {
+                  "from": "MLJeh8ENF9BmH4LL_eBy3",
+                  "to": "jW3WThu4r26mW1VfK6yOL"
+                },
+                {
+                  "from": "pOmBqiI6k0gUKhhQf64yk",
+                  "to": "Nw3NmJYVCbSh6kA3ffBZe"
+                },
+                {
+                  "from": "Nw3NmJYVCbSh6kA3ffBZe",
+                  "to": "xRkUevjqTYYWRvCFXaq1R"
+                },
+                {
+                  "from": "rFT2iIiIzJtJ4DP7anS_8",
+                  "to": "xRkUevjqTYYWRvCFXaq1R"
+                },
+                {
+                  "from": "xRkUevjqTYYWRvCFXaq1R",
+                  "to": "aB31JrIzgWaeOSRuGB65O"
+                }
+              ]
+            }
+          }
+        ],
+        "arcs": [
+          {
+            "from": "t-R-HBmeyisM00ZNiaMV4",
+            "to": "1Z6gzqrA5EX899_MjHMot"
+          },
+          {
+            "from": "1Z6gzqrA5EX899_MjHMot",
+            "to": "n59O85dPjoYgq8kAlXbT4"
+          },
+          {
+            "from": "n59O85dPjoYgq8kAlXbT4",
+            "to": "UimJGUC1YOuf7KzH3r9IN"
+          },
+          {
+            "from": "UimJGUC1YOuf7KzH3r9IN",
+            "to": "siGfzMGFe2KwPxR5wXSGy"
+          },
+          {
+            "from": "siGfzMGFe2KwPxR5wXSGy",
+            "to": "1Z6gzqrA5EX899_MjHMot"
+          },
+          {
+            "from": "n59O85dPjoYgq8kAlXbT4",
+            "to": "N-YkkbggOkfpHbJhX_Wcl"
+          },
+          {
+            "from": "N-YkkbggOkfpHbJhX_Wcl",
+            "to": "CSvF34sPMunwZb0m0yuTm"
+          },
+          {
+            "from": "CSvF34sPMunwZb0m0yuTm",
+            "to": "1YU8dD6PwG5wRlL5immY8"
+          },
+          {
+            "from": "1YU8dD6PwG5wRlL5immY8",
+            "to": "dQrpfILukulON4HH3y8ge"
+          },
+          {
+            "from": "dQrpfILukulON4HH3y8ge",
+            "to": "_u-SOTCUwzm0wuxnwzI2F"
+          },
+          {
+            "from": "t-R-HBmeyisM00ZNiaMV4",
+            "to": "d-8jjUS9A87Neg4jCOClx"
+          },
+          {
+            "from": "d-8jjUS9A87Neg4jCOClx",
+            "to": "l-nbF-aGEYPx4isi37GD0"
+          },
+          {
+            "from": "l-nbF-aGEYPx4isi37GD0",
+            "to": "3y9DfsqUw-jGaWquIisM9"
+          },
+          {
+            "from": "3y9DfsqUw-jGaWquIisM9",
+            "to": "9lrMRvvwrQGdnvj8FZ7l1"
+          },
+          {
+            "from": "9lrMRvvwrQGdnvj8FZ7l1",
+            "to": "dyuWbG76kNt0r-rhleI3v"
+          },
+          {
+            "from": "t-R-HBmeyisM00ZNiaMV4",
+            "to": "1WG60ucXzT_KpMqkEp_Yd"
+          },
+          {
+            "from": "1WG60ucXzT_KpMqkEp_Yd",
+            "to": "KZjCQLX4Qa6CpVMZ-KqFJ"
+          },
+          {
+            "from": "KZjCQLX4Qa6CpVMZ-KqFJ",
+            "to": "FCv9um04OcWC2-yX2gBuN"
+          },
+          {
+            "from": "FCv9um04OcWC2-yX2gBuN",
+            "to": "b774ibuKzUNBSmJdiXgM8"
+          },
+          {
+            "from": "b774ibuKzUNBSmJdiXgM8",
+            "to": "DnDZ6vGsjad0egKZ4LI8T"
+          },
+          {
+            "from": "DnDZ6vGsjad0egKZ4LI8T",
+            "to": "LwSylLpLtkoVNIeSXxOgI"
+          },
+          {
+            "from": "LwSylLpLtkoVNIeSXxOgI",
+            "to": "xeejg0-MOfjTkUC6k6xq8"
+          },
+          {
+            "from": "t-R-HBmeyisM00ZNiaMV4",
+            "to": "N3M5dBlCDa0esxCH8GEDB"
+          },
+          {
+            "from": "N3M5dBlCDa0esxCH8GEDB",
+            "to": "f8YdIqYdr8Tom0dzEa8h4"
+          },
+          {
+            "from": "f8YdIqYdr8Tom0dzEa8h4",
+            "to": "Z1F5HBzPfqAFtzDUPTGBc"
+          },
+          {
+            "from": "_u-SOTCUwzm0wuxnwzI2F",
+            "to": "Y4XpYz_B-n8bGtrYN6qYY"
+          },
+          {
+            "from": "dyuWbG76kNt0r-rhleI3v",
+            "to": "Y4XpYz_B-n8bGtrYN6qYY"
+          },
+          {
+            "from": "xeejg0-MOfjTkUC6k6xq8",
+            "to": "Y4XpYz_B-n8bGtrYN6qYY"
+          },
+          {
+            "from": "Z1F5HBzPfqAFtzDUPTGBc",
+            "to": "Y4XpYz_B-n8bGtrYN6qYY"
+          },
+          {
+            "from": "uiYEtVuYsRZxA25wXH6yx",
+            "to": "t-R-HBmeyisM00ZNiaMV4"
+          },
+          {
+            "from": "Y4XpYz_B-n8bGtrYN6qYY",
+            "to": "6xHt1pZkoOF1_V3iB1-HS"
+          }
+        ]
+      }
+    }
+  ],
+  "arcs": [
+    {
+      "from": "zMkX76gKa0DhQ7Wyydqip",
+      "to": "GSKGUg0U2vwp9VEyjJlqw"
+    },
+    {
+      "from": "GSKGUg0U2vwp9VEyjJlqw",
+      "to": "KeZBTQ1Hhgpi7SwRd-5QO"
+    },
+    {
+      "from": "KeZBTQ1Hhgpi7SwRd-5QO",
+      "to": "VHgrE3ZqKwN-LQAUv1K3k"
+    },
+    {
+      "from": "VHgrE3ZqKwN-LQAUv1K3k",
+      "to": "6y5lZ6HdP05zjeVOiObPx"
+    },
+    {
+      "from": "6y5lZ6HdP05zjeVOiObPx",
+      "to": "lszFDns6V5bbZd2YyArQY"
+    },
+    {
+      "from": "6y5lZ6HdP05zjeVOiObPx",
+      "to": "kUqILeILHZIOQ5NFdK-R_"
+    },
+    {
+      "from": "lszFDns6V5bbZd2YyArQY",
+      "to": "w4UtjhsNUeS4503QzTeF5"
+    },
+    {
+      "from": "kUqILeILHZIOQ5NFdK-R_",
+      "to": "zUlfhIJWYHAvY-klq4zpa"
+    },
+    {
+      "from": "zUlfhIJWYHAvY-klq4zpa",
+      "to": "0Cwz5nsfbWeQZjiJgIHqs"
+    },
+    {
+      "from": "0Cwz5nsfbWeQZjiJgIHqs",
+      "to": "Vmbc8i64KEfp0uWCMFU9e"
+    },
+    {
+      "from": "Vmbc8i64KEfp0uWCMFU9e",
+      "to": "Z518uFHDxmY57Wuh3twYM"
+    },
+    {
+      "from": "Z518uFHDxmY57Wuh3twYM",
+      "to": "2hXBvruYm_FV5lP-47GR8"
+    },
+    {
+      "from": "2hXBvruYm_FV5lP-47GR8",
+      "to": "86dQXeZeBJYGHDcUuNMpi"
+    },
+    {
+      "from": "86dQXeZeBJYGHDcUuNMpi",
+      "to": "hcY1BU9JU-eDeW-ho9RW_"
+    },
+    {
+      "from": "hcY1BU9JU-eDeW-ho9RW_",
+      "to": "kGYodLW86HTROOj_fjJpP"
+    },
+    {
+      "from": "kGYodLW86HTROOj_fjJpP",
+      "to": "bTRF5MRY6ZJVwuTOcYrAk"
+    },
+    {
+      "from": "bTRF5MRY6ZJVwuTOcYrAk",
+      "to": "DFsmEX37oWkjuPNi9gFVm"
+    },
+    {
+      "from": "DFsmEX37oWkjuPNi9gFVm",
+      "to": "vvJSFn2xxC4ljIUoHyvFf"
+    },
+    {
+      "from": "vvJSFn2xxC4ljIUoHyvFf",
+      "to": "emprm7ItEoduAnb1llUrB"
+    },
+    {
+      "from": "emprm7ItEoduAnb1llUrB",
+      "to": "JpxeMGFSKQ_UUDh9slpDy"
+    },
+    {
+      "from": "JpxeMGFSKQ_UUDh9slpDy",
+      "to": "DjK_dnsBId7OMnJNb_L-Q"
+    },
+    {
+      "from": "DFsmEX37oWkjuPNi9gFVm",
+      "to": "7eAV98hYf_tGM57ieBKam"
+    },
+    {
+      "from": "7eAV98hYf_tGM57ieBKam",
+      "to": "i6JtjMIWf_OMJuMBzmmRg"
+    },
+    {
+      "from": "i6JtjMIWf_OMJuMBzmmRg",
+      "to": "f7y3or8J3DjlQowuOSgI7"
+    },
+    {
+      "from": "f7y3or8J3DjlQowuOSgI7",
+      "to": "DjK_dnsBId7OMnJNb_L-Q"
+    },
+    {
+      "from": "DjK_dnsBId7OMnJNb_L-Q",
+      "to": "yDR9EJWbYiCSQR9yZeORS"
+    },
+    {
+      "from": "yDR9EJWbYiCSQR9yZeORS",
+      "to": "O8d7ZCDt5Qn2r8RG4J_d0"
+    },
+    {
+      "from": "yDR9EJWbYiCSQR9yZeORS",
+      "to": "GWcccr12aAtnxwVT-rLgv"
+    },
+    {
+      "from": "O8d7ZCDt5Qn2r8RG4J_d0",
+      "to": "IRqq2_pI1t3iW3QLAOS8N"
+    },
+    {
+      "from": "GWcccr12aAtnxwVT-rLgv",
+      "to": "Bolg-rxK551_wwYC3vrSm"
+    },
+    {
+      "from": "Bolg-rxK551_wwYC3vrSm",
+      "to": "xLespSGEWlhGz2J7vmT7T"
+    },
+    {
+      "from": "Bolg-rxK551_wwYC3vrSm",
+      "to": "qnnMSQIlTcqnB-GNXMWhU"
+    },
+    {
+      "from": "xLespSGEWlhGz2J7vmT7T",
+      "to": "2hXBvruYm_FV5lP-47GR8"
+    },
+    {
+      "from": "qnnMSQIlTcqnB-GNXMWhU",
+      "to": "IRqq2_pI1t3iW3QLAOS8N"
+    },
+    {
+      "from": "IRqq2_pI1t3iW3QLAOS8N",
+      "to": "KBqAcTZlk69R3Z9XL7egF"
+    },
+    {
+      "from": "KBqAcTZlk69R3Z9XL7egF",
+      "to": "w4UtjhsNUeS4503QzTeF5"
+    },
+    {
+      "from": "IRqq2_pI1t3iW3QLAOS8N",
+      "to": "cCLkUeJcCwirZS_bLTwNu"
+    },
+    {
+      "from": "cCLkUeJcCwirZS_bLTwNu",
+      "to": "yJNqBnFFtNvC5YRdDAYTS"
+    },
+    {
+      "from": "yJNqBnFFtNvC5YRdDAYTS",
+      "to": "R727n__HAGNFbZMzEUxd9"
+    },
+    {
+      "from": "yJNqBnFFtNvC5YRdDAYTS",
+      "to": "-4EClWoQePigvHZ8-lRy2"
+    },
+    {
+      "from": "R727n__HAGNFbZMzEUxd9",
+      "to": "2KaayS-_iYETEnVV_xp8S"
+    },
+    {
+      "from": "2KaayS-_iYETEnVV_xp8S",
+      "to": "OITB0HSyMTKfYgeTe1pM2"
+    },
+    {
+      "from": "OITB0HSyMTKfYgeTe1pM2",
+      "to": "Vmbc8i64KEfp0uWCMFU9e"
+    },
+    {
+      "from": "-4EClWoQePigvHZ8-lRy2",
+      "to": "zUlfhIJWYHAvY-klq4zpa"
+    }
+  ]
+}

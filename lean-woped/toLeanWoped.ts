@@ -2,8 +2,7 @@ import { readFile, writeFile } from 'node:fs/promises'
 import { resolve } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import type { Arc, OperatorTransition, PetriNet, Place, SubProcess, Transition } from '../src/types/petri-net.ts'
-import type { ResourceAllocation, ResourceDefinition, ResourceGroup, ResourceRole } from '../src/stores/resources.ts'
-import type { ResourceModel, ResourceRequirement, SimulationConfig, TimeModel } from '../src/types/simulation.ts'
+import type { SimulationConfig, TimeModel } from '../src/types/simulation.ts'
 import type { Trigger } from '../src/types/triggers.ts'
 
 type JsonRecord = Record<string, unknown>
@@ -11,16 +10,9 @@ type JsonRecord = Record<string, unknown>
 export interface WoPeDJson extends PetriNet {
   metadata?: JsonRecord
   subNets?: Record<string, PetriNet>
-  resources?: ResourceDefinition[]
-  roles?: ResourceRole[]
-  groups?: ResourceGroup[]
-  orgUnits?: ResourceGroup[]
-  allocations?: ResourceAllocation[]
-  resourceModel?: ResourceModel
   simulation?: {
     config?: SimulationConfig
     timeModel?: TimeModel
-    resourceModel?: ResourceModel
     [key: string]: unknown
   }
   timeModel?: TimeModel
@@ -51,22 +43,12 @@ export interface LeanTransition {
   label?: string
   type?: LeanOperatorType
   triggers?: Array<Record<string, string | number>>
-  resources?: Array<{ resource: string; units: number }>
 }
 
 export interface LeanArc {
   from: string
   to: string
   weight?: number
-}
-
-export interface LeanResource {
-  id: string
-  name?: string
-  type?: ResourceDefinition['type']
-  capacity?: number
-  role?: string
-  orgUnit?: string
 }
 
 export interface LeanSubProcess {
@@ -84,9 +66,6 @@ export interface LeanWopedNet {
   transitions: LeanTransition[]
   subProcesses: LeanSubProcess[]
   arcs: LeanArc[]
-  resources?: LeanResource[]
-  roles?: Array<{ id: string; name?: string }>
-  orgUnits?: Array<{ id: string; name?: string }>
 }
 
 const OPERATOR_TYPES: Record<OperatorTransition['operatorType'], LeanOperatorType> = {
@@ -112,7 +91,7 @@ const normalizeOperatorType = (type: OperatorTransition['operatorType']): LeanOp
   return normalized
 }
 
-function leanTrigger(trigger: Trigger): Record<string, string | number> {
+function leanTrigger(trigger: Trigger): Record<string, string | number> | undefined {
   switch (trigger.type) {
     case 'time':
       return {
@@ -120,19 +99,14 @@ function leanTrigger(trigger: Trigger): Record<string, string | number> {
         delay: trigger.delay,
         timeUnit: trigger.timeUnit,
       }
-    case 'resource':
-      return {
-        type: 'RESOURCE',
-        resource: trigger.resourceId,
-        quantity: trigger.quantity,
-        ...(trigger.role ? { role: trigger.role } : {}),
-      }
     case 'message':
       return {
         type: 'MESSAGE',
         messageType: trigger.messageType,
         ...(trigger.source ? { source: trigger.source } : {}),
       }
+    default:
+      return undefined
   }
 }
 
@@ -148,23 +122,17 @@ function toLeanPlace(place: Place): LeanPlace {
 function toLeanTransition(
   transition: Transition,
   operatorType?: OperatorTransition['operatorType'],
-  requirements: ResourceRequirement[] = [],
 ): LeanTransition {
+  const triggers = transition.triggers
+    ?.map(leanTrigger)
+    .filter((trigger): trigger is Record<string, string | number> => trigger !== undefined)
   return {
     id: transition.id,
     ...(optionalName(transition.name, transition.id) ? { name: optionalName(transition.name, transition.id) } : {}),
     ...(transition.label?.trim() ? { label: transition.label } : {}),
     ...(operatorType ? { type: normalizeOperatorType(operatorType) } : {}),
-    ...(transition.triggers?.length
-      ? { triggers: transition.triggers.map(leanTrigger) }
-      : {}),
-    ...(requirements.length
-      ? {
-          resources: requirements.map((requirement) => ({
-            resource: requirement.resourceId,
-            units: requirement.units,
-          })),
-        }
+    ...(triggers?.length
+      ? { triggers }
       : {}),
   }
 }
@@ -177,70 +145,16 @@ function toLeanArc(arc: Arc): LeanArc {
   }
 }
 
-function resourceRequirements(input: WoPeDJson, resourceModel: ResourceModel | undefined): Map<string, ResourceRequirement[]> {
-  const requirements = new Map<string, ResourceRequirement[]>()
-  const add = (transitionId: string, requirement: ResourceRequirement) => {
-    const current = requirements.get(transitionId) ?? []
-    if (!current.some((item) =>
-      item.resourceId === requirement.resourceId && item.units === requirement.units
-    )) {
-      current.push(requirement)
-    }
-    requirements.set(transitionId, current)
-  }
-
-  for (const [transitionId, items] of Object.entries(resourceModel?.transitionResources ?? {})) {
-    for (const requirement of items) add(transitionId, requirement)
-  }
-  for (const allocation of input.allocations ?? []) {
-    add(allocation.transitionId, { resourceId: allocation.resourceId, units: allocation.units })
-  }
-  return requirements
-}
-
-function toLeanResources(input: WoPeDJson, resourceModel: ResourceModel | undefined): LeanResource[] {
-  const roles = new Map((input.roles ?? []).map((role) => [role.id, role.name]))
-  const groups = input.orgUnits ?? input.groups ?? []
-  const orgUnits = new Map(groups.map((group) => [group.id, group.name]))
-  const resourcesById = new Map<string, ResourceDefinition | ResourceModel['resources'][number]>()
-
-  for (const resource of input.resources ?? []) resourcesById.set(resource.id, resource)
-  for (const resource of resourceModel?.resources ?? []) {
-    const existing = resourcesById.get(resource.id)
-    resourcesById.set(resource.id, existing ? { ...resource, ...existing } : resource)
-  }
-
-  return Array.from(resourcesById.values(), (resource) => {
-    const extended = resource as ResourceDefinition
-    const role = extended.roleId ? roles.get(extended.roleId) ?? extended.roleId : undefined
-    const orgUnitId = extended.groupId ?? ('orgUnitId' in extended ? String(extended.orgUnitId) : undefined)
-    const orgUnit = orgUnitId ? orgUnits.get(orgUnitId) ?? orgUnitId : undefined
-    return {
-      id: resource.id,
-      ...(optionalName(resource.name, resource.id) ? { name: optionalName(resource.name, resource.id) } : {}),
-      ...('type' in resource ? { type: resource.type } : {}),
-      ...(resource.capacity > 0 ? { capacity: resource.capacity } : {}),
-      ...(role ? { role } : {}),
-      ...(orgUnit ? { orgUnit } : {}),
-    }
-  })
-}
-
 function convertNet(
   input: WoPeDJson,
   subNets: Record<string, PetriNet>,
-  parentRequirements: Map<string, ResourceRequirement[]>,
   resolving: Set<string>,
 ): LeanWopedNet {
   const operators = input.operators ?? []
   const subprocesses = input.subProcesses ?? []
   const transitions = [
-    ...input.transitions.map((transition) =>
-      toLeanTransition(transition, undefined, parentRequirements.get(transition.id)),
-    ),
-    ...operators.map((operator) =>
-      toLeanTransition(operator, operator.operatorType, parentRequirements.get(operator.id)),
-    ),
+    ...input.transitions.map((transition) => toLeanTransition(transition)),
+    ...operators.map((operator) => toLeanTransition(operator, operator.operatorType)),
   ]
 
   const leanSubProcesses: LeanSubProcess[] = subprocesses.map((subProcess: SubProcess) => {
@@ -253,12 +167,7 @@ function convertNet(
     if (subNet && !resolving.has(subProcess.subNetId)) {
       const nextResolving = new Set(resolving)
       nextResolving.add(subProcess.subNetId)
-      result.net = convertNet(
-        subNet as WoPeDJson,
-        subNets,
-        resourceRequirements(subNet as WoPeDJson, undefined),
-        nextResolving,
-      )
+      result.net = convertNet(subNet as WoPeDJson, subNets, nextResolving)
     }
     return result
   })
@@ -273,28 +182,13 @@ function convertNet(
     arcs: input.arcs.map(toLeanArc),
   }
 
-  const resources = toLeanResources(input, isRecord(input.simulation) ? input.simulation.resourceModel as ResourceModel | undefined : input.resourceModel)
-  if (resources.length) net.resources = resources
-  if (input.roles?.length) {
-    net.roles = input.roles.map((role) => ({
-      id: role.id,
-      ...(optionalName(role.name, role.id) ? { name: optionalName(role.name, role.id) } : {}),
-    }))
-  }
-  const orgUnits = input.orgUnits ?? input.groups
-  if (orgUnits?.length) {
-    net.orgUnits = orgUnits.map((group) => ({
-      id: group.id,
-      ...(optionalName(group.name, group.id) ? { name: optionalName(group.name, group.id) } : {}),
-    }))
-  }
   return net
 }
 
 /**
  * Convert a WoPeD-Next JSON model to the compact Lean WoPeD representation.
- * The native model and optional resource extensions are read; UI and simulation
- * configuration are intentionally projected out.
+ * The native process model is retained; UI and simulation configuration are
+ * intentionally projected out.
  */
 export function convertToLeanWoped(input: WoPeDJson): LeanWopedNet {
   if (!input || typeof input !== 'object') throw new Error('Expected a WoPeD-Next JSON object')
@@ -302,9 +196,7 @@ export function convertToLeanWoped(input: WoPeDJson): LeanWopedNet {
     throw new Error('Input must include places, transitions, and arcs arrays')
   }
   const subNets = input.subNets ?? {}
-  const simulation = isRecord(input.simulation) ? input.simulation : undefined
-  const resourceModel = (simulation?.resourceModel as ResourceModel | undefined) ?? input.resourceModel
-  return convertNet(input, subNets, resourceRequirements(input, resourceModel), new Set())
+  return convertNet(input, subNets, new Set())
 }
 
 function estimateTokens(characters: number): number {

@@ -1,0 +1,543 @@
+{
+  "format": "lean-woped",
+  "id": "travel-booking",
+  "name": "Travel Booking",
+  "places": [
+    {
+      "id": "p_start",
+      "name": "Start",
+      "tokens": 1
+    },
+    {
+      "id": "p1"
+    },
+    {
+      "id": "p2"
+    },
+    {
+      "id": "p3"
+    },
+    {
+      "id": "p4"
+    },
+    {
+      "id": "p5"
+    },
+    {
+      "id": "p6"
+    },
+    {
+      "id": "p7"
+    },
+    {
+      "id": "p8"
+    },
+    {
+      "id": "p9"
+    },
+    {
+      "id": "p_event_gw",
+      "name": "Wait for Customer"
+    },
+    {
+      "id": "p10"
+    },
+    {
+      "id": "p_cancel_join",
+      "name": "p_cancel"
+    },
+    {
+      "id": "p_cc_loop",
+      "name": "Ready for CC"
+    },
+    {
+      "id": "p_cc_check",
+      "name": "CC Requested"
+    },
+    {
+      "id": "p_book_loop",
+      "name": "Ready to Book"
+    },
+    {
+      "id": "p11"
+    },
+    {
+      "id": "p12"
+    },
+    {
+      "id": "p13"
+    },
+    {
+      "id": "p14"
+    },
+    {
+      "id": "p_book_eval",
+      "name": "Booking Result"
+    },
+    {
+      "id": "p_be1"
+    },
+    {
+      "id": "p_be2"
+    },
+    {
+      "id": "p_be_retry",
+      "name": "Retry Booking?"
+    },
+    {
+      "id": "p_pay_ready",
+      "name": "Ready to Charge"
+    },
+    {
+      "id": "p_pay_eval",
+      "name": "Payment Result"
+    },
+    {
+      "id": "p_pe1"
+    },
+    {
+      "id": "p_pe2"
+    },
+    {
+      "id": "p_pe_retry",
+      "name": "Retry Payment?"
+    },
+    {
+      "id": "p_end",
+      "name": "End"
+    }
+  ],
+  "transitions": [
+    {
+      "id": "t_start",
+      "name": "Receive Customer Flight and Hotel Request"
+    },
+    {
+      "id": "t_search_flight",
+      "name": "Search Flights"
+    },
+    {
+      "id": "t_eval_flight",
+      "name": "Evaluate Flights"
+    },
+    {
+      "id": "t_search_hotel",
+      "name": "Search Hotel Rooms"
+    },
+    {
+      "id": "t_eval_hotel",
+      "name": "Evaluate Hotel Rooms"
+    },
+    {
+      "id": "t_package",
+      "name": "Package Alternatives"
+    },
+    {
+      "id": "t_present",
+      "name": "Present Alternatives to Customer"
+    },
+    {
+      "id": "t_timeout_24h",
+      "name": "24 Hours Timeout"
+    },
+    {
+      "id": "t_notify_restart",
+      "name": "Notify Customer to Start Again"
+    },
+    {
+      "id": "t_cancel_req",
+      "name": "Receive Cancel Request"
+    },
+    {
+      "id": "t_update_cancel",
+      "name": "Update Customer Record (Cancelled)"
+    },
+    {
+      "id": "t_select",
+      "name": "Customer Makes Selection"
+    },
+    {
+      "id": "t_req_cc",
+      "name": "Request Credit Card Info"
+    },
+    {
+      "id": "t_cc_timeout",
+      "name": "CC 24 Hours Timeout"
+    },
+    {
+      "id": "t_cc_received",
+      "name": "Credit Card Info Received"
+    },
+    {
+      "id": "t_book_flight",
+      "name": "Book Flight"
+    },
+    {
+      "id": "t_book_hotel",
+      "name": "Book Hotel"
+    },
+    {
+      "id": "t_book_ok",
+      "name": "Booking Succeeded"
+    },
+    {
+      "id": "t_book_err",
+      "name": "Booking Error"
+    },
+    {
+      "id": "t_be_cancel_f",
+      "name": "Cancel Flight (Booking Error)"
+    },
+    {
+      "id": "t_be_cancel_h",
+      "name": "Cancel Hotel (Booking Error)"
+    },
+    {
+      "id": "t_be_retry_no",
+      "name": "Retry Booking (Limit Not Exceeded)"
+    },
+    {
+      "id": "t_be_retry_yes",
+      "name": "Notify Customer Failed Booking"
+    },
+    {
+      "id": "t_charge_cc",
+      "name": "Charge Credit Card"
+    },
+    {
+      "id": "t_pay_ok",
+      "name": "Payment Succeeded"
+    },
+    {
+      "id": "t_pay_err",
+      "name": "Credit Card Error"
+    },
+    {
+      "id": "t_pe_cancel_f",
+      "name": "Cancel Flight (Payment Error)"
+    },
+    {
+      "id": "t_pe_cancel_h",
+      "name": "Cancel Hotel (Payment Error)"
+    },
+    {
+      "id": "t_pe_retry_no",
+      "name": "Retry CC (Limit Not Exceeded)"
+    },
+    {
+      "id": "t_pe_retry_yes",
+      "name": "Notify Customer Invalid Credit Card"
+    },
+    {
+      "id": "t_split_search",
+      "name": "Split Search",
+      "type": "AND_SPLIT"
+    },
+    {
+      "id": "t_join_search",
+      "name": "Join Search",
+      "type": "AND_JOIN"
+    },
+    {
+      "id": "t_split_book",
+      "name": "Split Booking",
+      "type": "AND_SPLIT"
+    },
+    {
+      "id": "t_join_book",
+      "name": "Join Booking",
+      "type": "AND_JOIN"
+    }
+  ],
+  "subProcesses": [],
+  "arcs": [
+    {
+      "from": "p_start",
+      "to": "t_start"
+    },
+    {
+      "from": "t_start",
+      "to": "p1"
+    },
+    {
+      "from": "p1",
+      "to": "t_split_search"
+    },
+    {
+      "from": "t_split_search",
+      "to": "p2"
+    },
+    {
+      "from": "p2",
+      "to": "t_search_flight"
+    },
+    {
+      "from": "t_search_flight",
+      "to": "p3"
+    },
+    {
+      "from": "p3",
+      "to": "t_eval_flight"
+    },
+    {
+      "from": "t_eval_flight",
+      "to": "p4"
+    },
+    {
+      "from": "p4",
+      "to": "t_join_search"
+    },
+    {
+      "from": "t_split_search",
+      "to": "p5"
+    },
+    {
+      "from": "p5",
+      "to": "t_search_hotel"
+    },
+    {
+      "from": "t_search_hotel",
+      "to": "p6"
+    },
+    {
+      "from": "p6",
+      "to": "t_eval_hotel"
+    },
+    {
+      "from": "t_eval_hotel",
+      "to": "p7"
+    },
+    {
+      "from": "p7",
+      "to": "t_join_search"
+    },
+    {
+      "from": "t_join_search",
+      "to": "p8"
+    },
+    {
+      "from": "p8",
+      "to": "t_package"
+    },
+    {
+      "from": "t_package",
+      "to": "p9"
+    },
+    {
+      "from": "p9",
+      "to": "t_present"
+    },
+    {
+      "from": "t_present",
+      "to": "p_event_gw"
+    },
+    {
+      "from": "p_event_gw",
+      "to": "t_timeout_24h"
+    },
+    {
+      "from": "t_timeout_24h",
+      "to": "p10"
+    },
+    {
+      "from": "p10",
+      "to": "t_notify_restart"
+    },
+    {
+      "from": "t_notify_restart",
+      "to": "p_cancel_join"
+    },
+    {
+      "from": "p_event_gw",
+      "to": "t_cancel_req"
+    },
+    {
+      "from": "t_cancel_req",
+      "to": "p_cancel_join"
+    },
+    {
+      "from": "p_cancel_join",
+      "to": "t_update_cancel"
+    },
+    {
+      "from": "t_update_cancel",
+      "to": "p_end"
+    },
+    {
+      "from": "p_event_gw",
+      "to": "t_select"
+    },
+    {
+      "from": "t_select",
+      "to": "p_cc_loop"
+    },
+    {
+      "from": "p_cc_loop",
+      "to": "t_req_cc"
+    },
+    {
+      "from": "t_req_cc",
+      "to": "p_cc_check"
+    },
+    {
+      "from": "p_cc_check",
+      "to": "t_cc_timeout"
+    },
+    {
+      "from": "t_cc_timeout",
+      "to": "p10"
+    },
+    {
+      "from": "p_cc_check",
+      "to": "t_cc_received"
+    },
+    {
+      "from": "t_cc_received",
+      "to": "p_book_loop"
+    },
+    {
+      "from": "p_book_loop",
+      "to": "t_split_book"
+    },
+    {
+      "from": "t_split_book",
+      "to": "p11"
+    },
+    {
+      "from": "p11",
+      "to": "t_book_flight"
+    },
+    {
+      "from": "t_book_flight",
+      "to": "p12"
+    },
+    {
+      "from": "p12",
+      "to": "t_join_book"
+    },
+    {
+      "from": "t_split_book",
+      "to": "p13"
+    },
+    {
+      "from": "p13",
+      "to": "t_book_hotel"
+    },
+    {
+      "from": "t_book_hotel",
+      "to": "p14"
+    },
+    {
+      "from": "p14",
+      "to": "t_join_book"
+    },
+    {
+      "from": "t_join_book",
+      "to": "p_book_eval"
+    },
+    {
+      "from": "p_book_eval",
+      "to": "t_book_ok"
+    },
+    {
+      "from": "t_book_ok",
+      "to": "p_pay_ready"
+    },
+    {
+      "from": "p_book_eval",
+      "to": "t_book_err"
+    },
+    {
+      "from": "t_book_err",
+      "to": "p_be1"
+    },
+    {
+      "from": "p_be1",
+      "to": "t_be_cancel_f"
+    },
+    {
+      "from": "t_be_cancel_f",
+      "to": "p_be2"
+    },
+    {
+      "from": "p_be2",
+      "to": "t_be_cancel_h"
+    },
+    {
+      "from": "t_be_cancel_h",
+      "to": "p_be_retry"
+    },
+    {
+      "from": "p_be_retry",
+      "to": "t_be_retry_no"
+    },
+    {
+      "from": "t_be_retry_no",
+      "to": "p_book_loop"
+    },
+    {
+      "from": "p_be_retry",
+      "to": "t_be_retry_yes"
+    },
+    {
+      "from": "t_be_retry_yes",
+      "to": "p_end"
+    },
+    {
+      "from": "p_pay_ready",
+      "to": "t_charge_cc"
+    },
+    {
+      "from": "t_charge_cc",
+      "to": "p_pay_eval"
+    },
+    {
+      "from": "p_pay_eval",
+      "to": "t_pay_ok"
+    },
+    {
+      "from": "t_pay_ok",
+      "to": "p_end"
+    },
+    {
+      "from": "p_pay_eval",
+      "to": "t_pay_err"
+    },
+    {
+      "from": "t_pay_err",
+      "to": "p_pe1"
+    },
+    {
+      "from": "p_pe1",
+      "to": "t_pe_cancel_f"
+    },
+    {
+      "from": "t_pe_cancel_f",
+      "to": "p_pe2"
+    },
+    {
+      "from": "p_pe2",
+      "to": "t_pe_cancel_h"
+    },
+    {
+      "from": "t_pe_cancel_h",
+      "to": "p_pe_retry"
+    },
+    {
+      "from": "p_pe_retry",
+      "to": "t_pe_retry_no"
+    },
+    {
+      "from": "t_pe_retry_no",
+      "to": "p_cc_loop"
+    },
+    {
+      "from": "p_pe_retry",
+      "to": "t_pe_retry_yes"
+    },
+    {
+      "from": "t_pe_retry_yes",
+      "to": "p_end"
+    }
+  ]
+}

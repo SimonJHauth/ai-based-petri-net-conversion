@@ -125,11 +125,7 @@
           "id": "tr_1",
           "type": "user"
         }
-      ],
-      "resource": {
-        "role": "Clerk",
-        "orgUnit": "Hardware Retailer"
-      }
+      ]
     },
     {
       "id": "t_req_quotes",
@@ -142,29 +138,17 @@
           "messageType": "Message",
           "source": ""
         }
-      ],
-      "resource": {
-        "role": "Clerk",
-        "orgUnit": "Hardware Retailer"
-      }
+      ]
     },
     {
       "id": "t_assign_carrier",
       "name": "Assign a carrier & prepare paperwork",
-      "position": { "x": 1350, "y": 280 },
-      "resource": {
-        "role": "Clerk",
-        "orgUnit": "Hardware Retailer"
-      }
+      "position": { "x": 1350, "y": 280 }
     },
     {
       "id": "t_check_ins",
       "name": "Check if extra insurance is necessary",
-      "position": { "x": 910, "y": 120 },
-      "resource": {
-        "role": "Clerk",
-        "orgUnit": "Hardware Retailer"
-      }
+      "position": { "x": 910, "y": 120 }
     },
     {
       "id": "t_ins_yes",
@@ -174,11 +158,7 @@
     {
       "id": "t_take_ins",
       "name": "Take out extra insurance",
-      "position": { "x": 1430, "y": 60 },
-      "resource": {
-        "role": "Logistics Manager",
-        "orgUnit": "Hardware Retailer"
-      }
+      "position": { "x": 1430, "y": 60 }
     },
     {
       "id": "t_ins_no",
@@ -188,29 +168,17 @@
     {
       "id": "t_fill_label",
       "name": "Fill in a Post label",
-      "position": { "x": 1870, "y": 120 },
-      "resource": {
-        "role": "Clerk",
-        "orgUnit": "Hardware Retailer"
-      }
+      "position": { "x": 1870, "y": 120 }
     },
     {
       "id": "t_package_goods",
       "name": "Package goods",
-      "position": { "x": 1150, "y": 420 },
-      "resource": {
-        "role": "Warehouse Worker",
-        "orgUnit": "Hardware Retailer"
-      }
+      "position": { "x": 1150, "y": 420 }
     },
     {
       "id": "t_move_package",
       "name": "Add paperwork and move package to pick area",
-      "position": { "x": 2590, "y": 280 },
-      "resource": {
-        "role": "Warehouse Worker",
-        "orgUnit": "Hardware Retailer"
-      }
+      "position": { "x": 2590, "y": 280 }
     }
   ],
   "operators": [
@@ -245,16 +213,7 @@
       "operatorType": "and-join"
     }
   ],
-  "resources": {
-    "roles": [
-      { "name": "Clerk" },
-      { "name": "Logistics Manager" },
-      { "name": "Warehouse Worker" }
-    ],
-    "organizationUnits": [
-      { "name": "Hardware Retailer" }
-    ]
-  },
+
   "subProcesses": [],
   "arcs": [
     { "id": "a1", "sourceId": "p_start", "targetId": "op_and_split", "weight": 1, "waypoints": [] },

@@ -1,0 +1,152 @@
+{
+  "format": "lean-woped",
+  "id": "onboarding-access",
+  "name": "Onboarding Access",
+  "places": [
+    {
+      "id": "p_start",
+      "name": "Contract Signed",
+      "tokens": 1
+    },
+    {
+      "id": "p_hr_ready",
+      "name": "HR Profile Ready"
+    },
+    {
+      "id": "p_it_ready",
+      "name": "IT Request Ready"
+    },
+    {
+      "id": "p_await_docs",
+      "name": "Awaiting Employee Docs"
+    },
+    {
+      "id": "p_hr_done",
+      "name": "HR Onboarding Complete"
+    },
+    {
+      "id": "p_it_done",
+      "name": "Accounts Provisioned"
+    },
+    {
+      "id": "p_approved",
+      "name": "Access Approved"
+    },
+    {
+      "id": "p_end",
+      "name": "Onboarding Completed"
+    }
+  ],
+  "transitions": [
+    {
+      "id": "t_create_hr_file",
+      "name": "Create Personnel File"
+    },
+    {
+      "id": "t_receive_tax_form",
+      "name": "Receive Signed Tax Form",
+      "triggers": [
+        {
+          "type": "MESSAGE",
+          "messageType": "Signed Tax Form"
+        }
+      ]
+    },
+    {
+      "id": "t_doc_timeout",
+      "name": "Escalate Missing Documents",
+      "triggers": [
+        {
+          "type": "TIME",
+          "delay": 2,
+          "timeUnit": "days"
+        }
+      ]
+    },
+    {
+      "id": "t_provision_iam",
+      "name": "Provision IAM and Laptop"
+    },
+    {
+      "id": "t_handover",
+      "name": "Confirm Day-1 Handover"
+    },
+    {
+      "id": "op_kickoff",
+      "name": "Initiate Parallel Onboarding",
+      "type": "AND_SPLIT"
+    },
+    {
+      "id": "op_security_signoff",
+      "name": "Approve Security Clearance",
+      "type": "AND_JOIN"
+    }
+  ],
+  "subProcesses": [],
+  "arcs": [
+    {
+      "from": "p_start",
+      "to": "op_kickoff"
+    },
+    {
+      "from": "op_kickoff",
+      "to": "p_hr_ready"
+    },
+    {
+      "from": "op_kickoff",
+      "to": "p_it_ready"
+    },
+    {
+      "from": "p_hr_ready",
+      "to": "t_create_hr_file"
+    },
+    {
+      "from": "t_create_hr_file",
+      "to": "p_await_docs"
+    },
+    {
+      "from": "p_await_docs",
+      "to": "t_receive_tax_form"
+    },
+    {
+      "from": "p_await_docs",
+      "to": "t_doc_timeout"
+    },
+    {
+      "from": "t_receive_tax_form",
+      "to": "p_hr_done"
+    },
+    {
+      "from": "t_doc_timeout",
+      "to": "p_hr_done"
+    },
+    {
+      "from": "p_it_ready",
+      "to": "t_provision_iam"
+    },
+    {
+      "from": "t_provision_iam",
+      "to": "p_it_done"
+    },
+    {
+      "from": "p_hr_done",
+      "to": "op_security_signoff"
+    },
+    {
+      "from": "p_it_done",
+      "to": "op_security_signoff"
+    },
+    {
+      "from": "op_security_signoff",
+      "to": "p_approved"
+    },
+    {
+      "from": "p_approved",
+      "to": "t_handover"
+    },
+    {
+      "from": "t_handover",
+      "to": "p_end"
+    }
+  ]
+}

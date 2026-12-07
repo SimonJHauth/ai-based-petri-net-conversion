@@ -1,0 +1,253 @@
+{
+  "format": "lean-woped",
+  "id": "procurement",
+  "name": "Procurement",
+  "places": [
+    {
+      "id": "p_start",
+      "name": "Purchase Request Submitted",
+      "tokens": 1
+    },
+    {
+      "id": "p_intake_verified",
+      "name": "Request Verified"
+    },
+    {
+      "id": "p_budget_path",
+      "name": "Budget Check Pending"
+    },
+    {
+      "id": "p_vendor_path",
+      "name": "Vendor Audit Pending"
+    },
+    {
+      "id": "p_budget_ok"
+    },
+    {
+      "id": "p_vendor_ok"
+    },
+    {
+      "id": "p_rework_loop",
+      "name": "Revision Requested"
+    },
+    {
+      "id": "p_contract_draft",
+      "name": "Ready for Legal Review"
+    },
+    {
+      "id": "p_await_counter_sign",
+      "name": "Sent to Vendor"
+    },
+    {
+      "id": "p_signed",
+      "name": "Contract Executed"
+    },
+    {
+      "id": "p_end",
+      "name": "Procurement Completed"
+    }
+  ],
+  "transitions": [
+    {
+      "id": "t_validate_req",
+      "name": "Validate Purchase Requisition"
+    },
+    {
+      "id": "t_check_budget",
+      "name": "Approve Cost Center Budget"
+    },
+    {
+      "id": "t_vendor_due_diligence",
+      "name": "Perform Vendor Compliance Check"
+    },
+    {
+      "id": "t_silent_rework",
+      "name": "T4"
+    },
+    {
+      "id": "t_vendor_countersign",
+      "name": "Receive Countersigned Contract",
+      "triggers": [
+        {
+          "type": "MESSAGE",
+          "messageType": "Countersigned PDF"
+        }
+      ]
+    },
+    {
+      "id": "t_sla_reminder",
+      "name": "Send Vendor SLA Reminder",
+      "triggers": [
+        {
+          "type": "TIME",
+          "delay": 5,
+          "timeUnit": "days"
+        }
+      ]
+    },
+    {
+      "id": "t_create_po",
+      "name": "Issue Purchase Order in ERP"
+    },
+    {
+      "id": "op_rework_merge",
+      "name": "Merge Requisition Flow",
+      "type": "XOR_JOIN_AND_SPLIT"
+    },
+    {
+      "id": "op_gate_decision",
+      "name": "Evaluate Approval Gate",
+      "type": "AND_JOIN_XOR_SPLIT"
+    }
+  ],
+  "subProcesses": [
+    {
+      "id": "sub_legal_review",
+      "name": "Legal & Compliance Contract Review",
+      "subNetId": "subnet_legal_01",
+      "net": {
+        "format": "lean-woped",
+        "id": "subnet_legal_01",
+        "name": "Legal & Compliance Contract Review",
+        "places": [
+          {
+            "id": "sp_start",
+            "name": "Draft Received",
+            "tokens": 1
+          },
+          {
+            "id": "sp_clause_checked",
+            "name": "Clauses Reviewed"
+          },
+          {
+            "id": "sp_end",
+            "name": "Legal Sign-Off Complete"
+          }
+        ],
+        "transitions": [
+          {
+            "id": "st_review_clauses",
+            "name": "Review Liability Clauses"
+          },
+          {
+            "id": "st_approve_draft",
+            "name": "Approve Final Contract Text"
+          }
+        ],
+        "subProcesses": [],
+        "arcs": [
+          {
+            "from": "sp_start",
+            "to": "st_review_clauses"
+          },
+          {
+            "from": "st_review_clauses",
+            "to": "sp_clause_checked"
+          },
+          {
+            "from": "sp_clause_checked",
+            "to": "st_approve_draft"
+          },
+          {
+            "from": "st_approve_draft",
+            "to": "sp_end"
+          }
+        ]
+      }
+    }
+  ],
+  "arcs": [
+    {
+      "from": "p_start",
+      "to": "t_validate_req"
+    },
+    {
+      "from": "t_validate_req",
+      "to": "p_intake_verified"
+    },
+    {
+      "from": "p_intake_verified",
+      "to": "op_rework_merge"
+    },
+    {
+      "from": "p_rework_loop",
+      "to": "t_silent_rework"
+    },
+    {
+      "from": "t_silent_rework",
+      "to": "p_intake_verified"
+    },
+    {
+      "from": "op_rework_merge",
+      "to": "p_budget_path"
+    },
+    {
+      "from": "op_rework_merge",
+      "to": "p_vendor_path"
+    },
+    {
+      "from": "p_budget_path",
+      "to": "t_check_budget"
+    },
+    {
+      "from": "t_check_budget",
+      "to": "p_budget_ok"
+    },
+    {
+      "from": "p_vendor_path",
+      "to": "t_vendor_due_diligence"
+    },
+    {
+      "from": "t_vendor_due_diligence",
+      "to": "p_vendor_ok"
+    },
+    {
+      "from": "p_budget_ok",
+      "to": "op_gate_decision"
+    },
+    {
+      "from": "p_vendor_ok",
+      "to": "op_gate_decision"
+    },
+    {
+      "from": "op_gate_decision",
+      "to": "p_rework_loop"
+    },
+    {
+      "from": "op_gate_decision",
+      "to": "p_contract_draft"
+    },
+    {
+      "from": "p_contract_draft",
+      "to": "sub_legal_review"
+    },
+    {
+      "from": "sub_legal_review",
+      "to": "p_await_counter_sign"
+    },
+    {
+      "from": "p_await_counter_sign",
+      "to": "t_vendor_countersign"
+    },
+    {
+      "from": "p_await_counter_sign",
+      "to": "t_sla_reminder"
+    },
+    {
+      "from": "t_vendor_countersign",
+      "to": "p_signed"
+    },
+    {
+      "from": "t_sla_reminder",
+      "to": "p_await_counter_sign"
+    },
+    {
+      "from": "p_signed",
+      "to": "t_create_po"
+    },
+    {
+      "from": "t_create_po",
+      "to": "p_end"
+    }
+  ]
+}

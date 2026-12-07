@@ -1,0 +1,109 @@
+{
+  "format": "lean-woped",
+  "id": "IT-incident-triage",
+  "name": "IT Incident Triage",
+  "places": [
+    {
+      "id": "p_start",
+      "name": "Ticket Received",
+      "tokens": 1
+    },
+    {
+      "id": "p_loop_entry",
+      "name": "Ready for Diagnosis"
+    },
+    {
+      "id": "p_diagnosed",
+      "name": "Diagnosis Complete"
+    },
+    {
+      "id": "p_retry_wait"
+    },
+    {
+      "id": "p_resolved",
+      "name": "Root Cause Identified"
+    },
+    {
+      "id": "p_end",
+      "name": "Ticket Closed"
+    }
+  ],
+  "transitions": [
+    {
+      "id": "t_log_ticket",
+      "name": "Log Incident"
+    },
+    {
+      "id": "t_run_diag",
+      "name": "Run System Diagnostics"
+    },
+    {
+      "id": "t_silent_repeat",
+      "name": "T3"
+    },
+    {
+      "id": "t_silent_exit",
+      "name": "T4"
+    },
+    {
+      "id": "t_close_ticket",
+      "name": "Apply Fix and Close"
+    },
+    {
+      "id": "op_loop_join",
+      "name": "Merge Diagnosis Attempt",
+      "type": "XOR_JOIN"
+    }
+  ],
+  "subProcesses": [],
+  "arcs": [
+    {
+      "from": "p_start",
+      "to": "t_log_ticket"
+    },
+    {
+      "from": "t_log_ticket",
+      "to": "p_loop_entry"
+    },
+    {
+      "from": "p_loop_entry",
+      "to": "t_run_diag"
+    },
+    {
+      "from": "t_run_diag",
+      "to": "p_diagnosed"
+    },
+    {
+      "from": "p_diagnosed",
+      "to": "t_silent_exit"
+    },
+    {
+      "from": "t_silent_exit",
+      "to": "p_resolved"
+    },
+    {
+      "from": "p_resolved",
+      "to": "t_close_ticket"
+    },
+    {
+      "from": "t_close_ticket",
+      "to": "p_end"
+    },
+    {
+      "from": "p_diagnosed",
+      "to": "t_silent_repeat"
+    },
+    {
+      "from": "t_silent_repeat",
+      "to": "p_retry_wait"
+    },
+    {
+      "from": "p_retry_wait",
+      "to": "op_loop_join"
+    },
+    {
+      "from": "op_loop_join",
+      "to": "p_loop_entry"
+    }
+  ]
+}

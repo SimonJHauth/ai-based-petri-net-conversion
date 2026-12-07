@@ -1,0 +1,336 @@
+{
+  "format": "lean-woped",
+  "id": "insurance-claim",
+  "name": "Insurance Claim",
+  "places": [
+    {
+      "id": "p_start",
+      "name": "Claim Submitted",
+      "tokens": 1
+    },
+    {
+      "id": "p_online_in",
+      "name": "Online Channel"
+    },
+    {
+      "id": "p_phone_in",
+      "name": "Phone Channel"
+    },
+    {
+      "id": "p_damage_check",
+      "name": "Damage Ready"
+    },
+    {
+      "id": "p_policy_check",
+      "name": "Policy Ready"
+    },
+    {
+      "id": "p_damage_done"
+    },
+    {
+      "id": "p_policy_done"
+    },
+    {
+      "id": "p_rejected",
+      "name": "Claim Rejected"
+    },
+    {
+      "id": "p_approved",
+      "name": "Claim Approved"
+    },
+    {
+      "id": "p_app_calc",
+      "name": "Payout Calculation Ready"
+    },
+    {
+      "id": "p_app_fraud",
+      "name": "Compliance Clearance Ready"
+    },
+    {
+      "id": "p_calc_done"
+    },
+    {
+      "id": "p_fraud_done"
+    },
+    {
+      "id": "p_pay_prep",
+      "name": "Payment Prepared"
+    },
+    {
+      "id": "p_notify_prep",
+      "name": "Letter Prepared"
+    },
+    {
+      "id": "p_pay_done"
+    },
+    {
+      "id": "p_notify_done"
+    },
+    {
+      "id": "p_rej_closed"
+    },
+    {
+      "id": "p_app_closed"
+    },
+    {
+      "id": "p_std_archive",
+      "name": "Standard Archive"
+    },
+    {
+      "id": "p_audit_archive",
+      "name": "Audit Archive"
+    },
+    {
+      "id": "p_end",
+      "name": "Case Closed"
+    }
+  ],
+  "transitions": [
+    {
+      "id": "t_assess_damage",
+      "name": "Assess Damage Report"
+    },
+    {
+      "id": "t_verify_policy",
+      "name": "Verify Policy Coverage"
+    },
+    {
+      "id": "t_send_rejection",
+      "name": "Send Rejection Notice"
+    },
+    {
+      "id": "t_calc_payout",
+      "name": "Calculate Settlement Amount"
+    },
+    {
+      "id": "t_check_compliance",
+      "name": "Clear Anti-Fraud Check"
+    },
+    {
+      "id": "t_transfer_payout",
+      "name": "Execute Bank Transfer"
+    },
+    {
+      "id": "t_send_approval",
+      "name": "Send Settlement Letter"
+    },
+    {
+      "id": "t_archive_std",
+      "name": "Archive Standard Case"
+    },
+    {
+      "id": "t_archive_audit",
+      "name": "Archive With Audit Log"
+    },
+    {
+      "id": "op_channel_split",
+      "name": "Route Intake Channel",
+      "type": "XOR_SPLIT"
+    },
+    {
+      "id": "op_xor_join_and_split",
+      "name": "Register & Dispatch Checks",
+      "type": "XOR_JOIN_AND_SPLIT"
+    },
+    {
+      "id": "op_and_join_xor_split",
+      "name": "Evaluate Claim Decision",
+      "type": "AND_JOIN_XOR_SPLIT"
+    },
+    {
+      "id": "op_app_split",
+      "name": "Start Settlement Prep",
+      "type": "AND_SPLIT"
+    },
+    {
+      "id": "op_and_split_join",
+      "name": "Authorize Payout & Notice",
+      "type": "AND_SPLIT_JOIN"
+    },
+    {
+      "id": "op_app_join",
+      "name": "Confirm Payout & Letter",
+      "type": "AND_JOIN"
+    },
+    {
+      "id": "op_xor_split_join",
+      "name": "Select Archiving Mode",
+      "type": "XOR_SPLIT_JOIN"
+    }
+  ],
+  "subProcesses": [],
+  "arcs": [
+    {
+      "from": "p_start",
+      "to": "op_channel_split"
+    },
+    {
+      "from": "op_channel_split",
+      "to": "p_online_in"
+    },
+    {
+      "from": "op_channel_split",
+      "to": "p_phone_in"
+    },
+    {
+      "from": "p_online_in",
+      "to": "op_xor_join_and_split"
+    },
+    {
+      "from": "p_phone_in",
+      "to": "op_xor_join_and_split"
+    },
+    {
+      "from": "op_xor_join_and_split",
+      "to": "p_damage_check"
+    },
+    {
+      "from": "op_xor_join_and_split",
+      "to": "p_policy_check"
+    },
+    {
+      "from": "p_damage_check",
+      "to": "t_assess_damage"
+    },
+    {
+      "from": "p_policy_check",
+      "to": "t_verify_policy"
+    },
+    {
+      "from": "t_assess_damage",
+      "to": "p_damage_done"
+    },
+    {
+      "from": "t_verify_policy",
+      "to": "p_policy_done"
+    },
+    {
+      "from": "p_damage_done",
+      "to": "op_and_join_xor_split"
+    },
+    {
+      "from": "p_policy_done",
+      "to": "op_and_join_xor_split"
+    },
+    {
+      "from": "op_and_join_xor_split",
+      "to": "p_rejected"
+    },
+    {
+      "from": "op_and_join_xor_split",
+      "to": "p_approved"
+    },
+    {
+      "from": "p_rejected",
+      "to": "t_send_rejection"
+    },
+    {
+      "from": "t_send_rejection",
+      "to": "p_rej_closed"
+    },
+    {
+      "from": "p_approved",
+      "to": "op_app_split"
+    },
+    {
+      "from": "op_app_split",
+      "to": "p_app_calc"
+    },
+    {
+      "from": "op_app_split",
+      "to": "p_app_fraud"
+    },
+    {
+      "from": "p_app_calc",
+      "to": "t_calc_payout"
+    },
+    {
+      "from": "p_app_fraud",
+      "to": "t_check_compliance"
+    },
+    {
+      "from": "t_calc_payout",
+      "to": "p_calc_done"
+    },
+    {
+      "from": "t_check_compliance",
+      "to": "p_fraud_done"
+    },
+    {
+      "from": "p_calc_done",
+      "to": "op_and_split_join"
+    },
+    {
+      "from": "p_fraud_done",
+      "to": "op_and_split_join"
+    },
+    {
+      "from": "op_and_split_join",
+      "to": "p_pay_prep"
+    },
+    {
+      "from": "op_and_split_join",
+      "to": "p_notify_prep"
+    },
+    {
+      "from": "p_pay_prep",
+      "to": "t_transfer_payout"
+    },
+    {
+      "from": "p_notify_prep",
+      "to": "t_send_approval"
+    },
+    {
+      "from": "t_transfer_payout",
+      "to": "p_pay_done"
+    },
+    {
+      "from": "t_send_approval",
+      "to": "p_notify_done"
+    },
+    {
+      "from": "p_pay_done",
+      "to": "op_app_join"
+    },
+    {
+      "from": "p_notify_done",
+      "to": "op_app_join"
+    },
+    {
+      "from": "op_app_join",
+      "to": "p_app_closed"
+    },
+    {
+      "from": "p_rej_closed",
+      "to": "op_xor_split_join"
+    },
+    {
+      "from": "p_app_closed",
+      "to": "op_xor_split_join"
+    },
+    {
+      "from": "op_xor_split_join",
+      "to": "p_std_archive"
+    },
+    {
+      "from": "op_xor_split_join",
+      "to": "p_audit_archive"
+    },
+    {
+      "from": "p_std_archive",
+      "to": "t_archive_std"
+    },
+    {
+      "from": "p_audit_archive",
+      "to": "t_archive_audit"
+    },
+    {
+      "from": "t_archive_std",
+      "to": "p_end"
+    },
+    {
+      "from": "t_archive_audit",
+      "to": "p_end"
+    }
+  ]
+}

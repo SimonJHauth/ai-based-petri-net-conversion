@@ -55,26 +55,15 @@
           "id": "tr_user_1",
           "type": "user"
         }
-      ],
-      "resource": {
-        "role": "1st Level Support",
-        "orgUnit": "IT Service Desk"
-      }
+      ]
     },
     {
       "id": "t_run_diag",
       "name": "Run System Diagnostics",
       "position": { "x": 500, "y": 200 },
       "triggers": [
-        {
-          "id": "tr_res_1",
-          "type": "resource"
-        }
-      ],
-      "resource": {
-        "role": "2nd Level Specialist",
-        "orgUnit": "IT Service Desk"
-      }
+
+      ]
     },
     {
       "id": "t_silent_repeat",
@@ -95,11 +84,7 @@
           "id": "tr_user_2",
           "type": "user"
         }
-      ],
-      "resource": {
-        "role": "2nd Level Specialist",
-        "orgUnit": "IT Service Desk"
-      }
+      ]
     }
   ],
   "operators": [
@@ -110,15 +95,7 @@
       "operatorType": "xor-join"
     }
   ],
-  "resources": {
-    "roles": [
-      { "name": "1st Level Support" },
-      { "name": "2nd Level Specialist" }
-    ],
-    "organizationUnits": [
-      { "name": "IT Service Desk" }
-    ]
-  },
+
   "subProcesses": [],
   "arcs": [
     { "id": "a1", "sourceId": "p_start", "targetId": "t_log_ticket", "weight": 1, "waypoints": [] },

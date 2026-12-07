@@ -68,12 +68,7 @@
       "name": "Validate order",
       "label": "Check customer and order",
       "triggers": [
-        {
-          "type": "RESOURCE",
-          "resource": "r-clerk",
-          "quantity": 1,
-          "role": "role-sales"
-        },
+
         {
           "type": "TIME",
           "delay": 2,
@@ -89,13 +84,7 @@
     {
       "id": "t-pack",
       "name": "Pack items",
-      "label": "Pick and pack",
-      "resources": [
-        {
-          "resource": "r-warehouse",
-          "units": 1
-        }
-      ]
+      "label": "Pick and pack"
     },
     {
       "id": "t-charge",
@@ -320,55 +309,6 @@
     {
       "from": "sp-invoice",
       "to": "p-subprocess-done"
-    }
-  ],
-  "resources": [
-    {
-      "id": "r-clerk",
-      "name": "Sales clerk",
-      "type": "human",
-      "capacity": 3,
-      "role": "Sales",
-      "orgUnit": "Sales department"
-    },
-    {
-      "id": "r-warehouse",
-      "name": "Warehouse station",
-      "type": "machine",
-      "capacity": 2,
-      "role": "Fulfilment",
-      "orgUnit": "Warehouse"
-    },
-    {
-      "id": "r-order-service",
-      "name": "Order service",
-      "type": "system",
-      "capacity": 10,
-      "orgUnit": "Platform services"
-    }
-  ],
-  "roles": [
-    {
-      "id": "role-sales",
-      "name": "Sales"
-    },
-    {
-      "id": "role-fulfilment",
-      "name": "Fulfilment"
-    }
-  ],
-  "orgUnits": [
-    {
-      "id": "org-sales",
-      "name": "Sales department"
-    },
-    {
-      "id": "org-warehouse",
-      "name": "Warehouse"
-    },
-    {
-      "id": "org-platform",
-      "name": "Platform services"
     }
   ]
 }

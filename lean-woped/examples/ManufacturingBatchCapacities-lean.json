@@ -1,0 +1,150 @@
+{
+  "format": "lean-woped",
+  "id": "manufacturing-batch-capacities",
+  "name": "Manufacturing Batch Capacities",
+  "places": [
+    {
+      "id": "p_start",
+      "name": "Production Order Released",
+      "tokens": 1
+    },
+    {
+      "id": "p_raw_buffer",
+      "name": "Oven Staging Buffer (Max 3)",
+      "capacity": 3
+    },
+    {
+      "id": "p_oven_running",
+      "name": "Batch in Heat Treatment",
+      "capacity": 1
+    },
+    {
+      "id": "p_tested_units",
+      "name": "Main Lot Queue",
+      "capacity": 3
+    },
+    {
+      "id": "p_sample_tray",
+      "name": "QA Sample Tray",
+      "capacity": 2
+    },
+    {
+      "id": "p_lot_packed",
+      "name": "Main Lot Packed"
+    },
+    {
+      "id": "p_sample_cleared",
+      "name": "QA Certificate Issued"
+    },
+    {
+      "id": "p_ready_ship",
+      "name": "Batch Ready for Dispatch"
+    },
+    {
+      "id": "p_end",
+      "name": "Batch Shipped"
+    }
+  ],
+  "transitions": [
+    {
+      "id": "t_cut_blanks",
+      "name": "Cut 3 Metal Blanks"
+    },
+    {
+      "id": "t_load_oven",
+      "name": "Load Batch of 3 into Furnace"
+    },
+    {
+      "id": "t_unload_split",
+      "name": "Unload Furnace & Split Sample"
+    },
+    {
+      "id": "t_pack_lot",
+      "name": "Pack 2 Production Units"
+    },
+    {
+      "id": "t_test_sample",
+      "name": "Destructive Hardness Test"
+    },
+    {
+      "id": "t_ship_batch",
+      "name": "Release Batch Delivery"
+    },
+    {
+      "id": "op_batch_sync",
+      "name": "Synchronize Lot and QA Clearance",
+      "type": "AND_JOIN"
+    }
+  ],
+  "subProcesses": [],
+  "arcs": [
+    {
+      "from": "p_start",
+      "to": "t_cut_blanks"
+    },
+    {
+      "from": "t_cut_blanks",
+      "to": "p_raw_buffer",
+      "weight": 3
+    },
+    {
+      "from": "p_raw_buffer",
+      "to": "t_load_oven",
+      "weight": 3
+    },
+    {
+      "from": "t_load_oven",
+      "to": "p_oven_running"
+    },
+    {
+      "from": "p_oven_running",
+      "to": "t_unload_split"
+    },
+    {
+      "from": "t_unload_split",
+      "to": "p_tested_units",
+      "weight": 2
+    },
+    {
+      "from": "t_unload_split",
+      "to": "p_sample_tray"
+    },
+    {
+      "from": "p_tested_units",
+      "to": "t_pack_lot",
+      "weight": 2
+    },
+    {
+      "from": "t_pack_lot",
+      "to": "p_lot_packed"
+    },
+    {
+      "from": "p_sample_tray",
+      "to": "t_test_sample"
+    },
+    {
+      "from": "t_test_sample",
+      "to": "p_sample_cleared"
+    },
+    {
+      "from": "p_lot_packed",
+      "to": "op_batch_sync"
+    },
+    {
+      "from": "p_sample_cleared",
+      "to": "op_batch_sync"
+    },
+    {
+      "from": "op_batch_sync",
+      "to": "p_ready_ship"
+    },
+    {
+      "from": "p_ready_ship",
+      "to": "t_ship_batch"
+    },
+    {
+      "from": "t_ship_batch",
+      "to": "p_end"
+    }
+  ]
+}
