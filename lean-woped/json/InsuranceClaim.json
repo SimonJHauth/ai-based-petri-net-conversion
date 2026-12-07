@@ -1,0 +1,239 @@
+{
+  "id": "proc_07_insurance_claim_combined",
+  "name": "Insurance Claim Assessment with Combined Operators",
+  "places": [
+    {
+      "id": "p_start",
+      "name": "Claim Submitted",
+      "position": { "x": 80, "y": 240 },
+      "tokens": 1,
+      "capacity": -1
+    },
+    {
+      "id": "p_intake_choice",
+      "name": "p_intake_choice",
+      "position": { "x": 340, "y": 240 },
+      "tokens": 0,
+      "capacity": -1
+    },
+    {
+      "id": "p_online_in",
+      "name": "Online Channel",
+      "position": { "x": 580, "y": 140 },
+      "tokens": 0,
+      "capacity": -1
+    },
+    {
+      "id": "p_phone_in",
+      "name": "Phone Channel",
+      "position": { "x": 580, "y": 340 },
+      "tokens": 0,
+      "capacity": -1
+    },
+    {
+      "id": "p_damage_check",
+      "name": "Damage Ready",
+      "position": { "x": 840, "y": 140 },
+      "tokens": 0,
+      "capacity": -1
+    },
+    {
+      "id": "p_policy_check",
+      "name": "Policy Ready",
+      "position": { "x": 840, "y": 340 },
+      "tokens": 0,
+      "capacity": -1
+    },
+    {
+      "id": "p_damage_done",
+      "name": "p_damage_done",
+      "position": { "x": 1100, "y": 140 },
+      "tokens": 0,
+      "capacity": -1
+    },
+    {
+      "id": "p_policy_done",
+      "name": "p_policy_done",
+      "position": { "x": 1100, "y": 340 },
+      "tokens": 0,
+      "capacity": -1
+    },
+    {
+      "id": "p_rejected",
+      "name": "Claim Rejected",
+      "position": { "x": 1380, "y": 120 },
+      "tokens": 0,
+      "capacity": -1
+    },
+    {
+      "id": "p_approved",
+      "name": "Claim Approved",
+      "position": { "x": 1380, "y": 360 },
+      "tokens": 0,
+      "capacity": -1
+    },
+    {
+      "id": "p_pay_prep",
+      "name": "Payment Prepared",
+      "position": { "x": 1660, "y": 260 },
+      "tokens": 0,
+      "capacity": -1
+    },
+    {
+      "id": "p_notify_prep",
+      "name": "Letter Prepared",
+      "position": { "x": 1660, "y": 460 },
+      "tokens": 0,
+      "capacity": -1
+    },
+    {
+      "id": "p_pay_done",
+      "name": "p_pay_done",
+      "position": { "x": 1920, "y": 260 },
+      "tokens": 0,
+      "capacity": -1
+    },
+    {
+      "id": "p_notify_done",
+      "name": "p_notify_done",
+      "position": { "x": 1920, "y": 460 },
+      "tokens": 0,
+      "capacity": -1
+    },
+    {
+      "id": "p_closed",
+      "name": "Ready to Archive",
+      "position": { "x": 2180, "y": 240 },
+      "tokens": 0,
+      "capacity": -1
+    },
+    {
+      "id": "p_end",
+      "name": "Case Archived",
+      "position": { "x": 2440, "y": 240 },
+      "tokens": 0,
+      "capacity": -1
+    }
+  ],
+  "transitions": [
+    {
+      "id": "t_capture_online",
+      "name": "Capture Online Form",
+      "position": { "x": 460, "y": 140 }
+    },
+    {
+      "id": "t_capture_phone",
+      "name": "Transcribe Phone Report",
+      "position": { "x": 460, "y": 340 }
+    },
+    {
+      "id": "t_assess_damage",
+      "name": "Assess Damage Report",
+      "position": { "x": 970, "y": 140 }
+    },
+    {
+      "id": "t_verify_policy",
+      "name": "Verify Policy Coverage",
+      "position": { "x": 970, "y": 340 }
+    },
+    {
+      "id": "t_send_rejection",
+      "name": "Send Rejection Notice",
+      "position": { "x": 1790, "y": 120 }
+    },
+    {
+      "id": "t_transfer_payout",
+      "name": "Execute Bank Transfer",
+      "position": { "x": 1790, "y": 260 }
+    },
+    {
+      "id": "t_send_approval",
+      "name": "Send Settlement Letter",
+      "position": { "x": 1790, "y": 460 }
+    },
+    {
+      "id": "t_archive",
+      "name": "Archive Claim File",
+      "position": { "x": 2310, "y": 240 }
+    }
+  ],
+  "operators": [
+    {
+      "id": "op_channel_split",
+      "name": "Select Intake Channel",
+      "position": { "x": 210, "y": 240 },
+      "operatorType": "xor-split"
+    },
+    {
+      "id": "op_xor_join_and_split",
+      "name": "Register & Dispatch Checks",
+      "position": { "x": 710, "y": 240 },
+      "operatorType": "xor-join-and-split"
+    },
+    {
+      "id": "op_and_join_xor_split",
+      "name": "Evaluate Claim Decision",
+      "position": { "x": 1240, "y": 240 },
+      "operatorType": "and-join-xor-split"
+    },
+    {
+      "id": "op_and_split_join",
+      "name": "Authorize Payout & Notice",
+      "position": { "x": 1520, "y": 360 },
+      "operatorType": "and-split-join"
+    },
+    {
+      "id": "op_xor_split_join",
+      "name": "Finalize Settlement Closure",
+      "position": { "x": 2050, "y": 240 },
+      "operatorType": "xor-split-join"
+    }
+  ],
+  "subProcesses": [],
+  "arcs": [
+    { "id": "a1", "sourceId": "p_start", "targetId": "op_channel_split", "weight": 1, "waypoints": [] },
+    { "id": "a2", "sourceId": "op_channel_split", "targetId": "p_intake_choice", "weight": 1, "waypoints": [] },
+    { "id": "a3", "sourceId": "p_intake_choice", "targetId": "t_capture_online", "weight": 1, "waypoints": [] },
+    { "id": "a4", "sourceId": "p_intake_choice", "targetId": "t_capture_phone", "weight": 1, "waypoints": [] },
+    { "id": "a5", "sourceId": "t_capture_online", "targetId": "p_online_in", "weight": 1, "waypoints": [] },
+    { "id": "a6", "sourceId": "t_capture_phone", "targetId": "p_phone_in", "weight": 1, "waypoints": [] },
+
+    { "id": "a7", "sourceId": "p_online_in", "targetId": "op_xor_join_and_split", "weight": 1, "waypoints": [] },
+    { "id": "a8", "sourceId": "p_phone_in", "targetId": "op_xor_join_and_split", "weight": 1, "waypoints": [] },
+    { "id": "a9", "sourceId": "op_xor_join_and_split", "targetId": "p_damage_check", "weight": 1, "waypoints": [] },
+    { "id": "a10", "sourceId": "op_xor_join_and_split", "targetId": "p_policy_check", "weight": 1, "waypoints": [] },
+
+    { "id": "a11", "sourceId": "p_damage_check", "targetId": "t_assess_damage", "weight": 1, "waypoints": [] },
+    { "id": "a12", "sourceId": "p_policy_check", "targetId": "t_verify_policy", "weight": 1, "waypoints": [] },
+    { "id": "a13", "sourceId": "t_assess_damage", "targetId": "p_damage_done", "weight": 1, "waypoints": [] },
+    { "id": "a14", "sourceId": "t_verify_policy", "targetId": "p_policy_done", "weight": 1, "waypoints": [] },
+
+    { "id": "a15", "sourceId": "p_damage_done", "targetId": "op_and_join_xor_split", "weight": 1, "waypoints": [] },
+    { "id": "a16", "sourceId": "p_policy_done", "targetId": "op_and_join_xor_split", "weight": 1, "waypoints": [] },
+    { "id": "a17", "sourceId": "op_and_join_xor_split", "targetId": "p_rejected", "weight": 1, "waypoints": [] },
+    { "id": "a18", "sourceId": "op_and_join_xor_split", "targetId": "p_approved", "weight": 1, "waypoints": [] },
+
+    { "id": "a19", "sourceId": "p_rejected", "targetId": "t_send_rejection", "weight": 1, "waypoints": [] },
+    { "id": "a20", "sourceId": "t_send_rejection", "targetId": "p_closed", "weight": 1, "waypoints": [] },
+
+    { "id": "a21", "sourceId": "p_approved", "targetId": "op_and_split_join", "weight": 1, "waypoints": [] },
+    { "id": "a22", "sourceId": "op_and_split_join", "targetId": "p_pay_prep", "weight": 1, "waypoints": [] },
+    { "id": "a23", "sourceId": "op_and_split_join", "targetId": "p_notify_prep", "weight": 1, "waypoints": [] },
+    { "id": "a24", "sourceId": "p_pay_prep", "targetId": "t_transfer_payout", "weight": 1, "waypoints": [] },
+    { "id": "a25", "sourceId": "p_notify_prep", "targetId": "t_send_approval", "weight": 1, "waypoints": [] },
+    { "id": "a26", "sourceId": "t_transfer_payout", "targetId": "p_pay_done", "weight": 1, "waypoints": [] },
+    { "id": "a27", "sourceId": "t_send_approval", "targetId": "p_notify_done", "weight": 1, "waypoints": [] },
+    { "id": "a28", "sourceId": "p_pay_done", "targetId": "op_and_split_join", "weight": 1, "waypoints": [] },
+    { "id": "a29", "sourceId": "p_notify_done", "targetId": "op_and_split_join", "weight": 1, "waypoints": [] },
+    { "id": "a30", "sourceId": "op_and_split_join", "targetId": "p_closed", "weight": 1, "waypoints": [] },
+
+    { "id": "a31", "sourceId": "p_closed", "targetId": "op_xor_split_join", "weight": 1, "waypoints": [] },
+    { "id": "a32", "sourceId": "op_xor_split_join", "targetId": "p_end", "weight": 1, "waypoints": [] },
+    { "id": "a33", "sourceId": "p_end", "targetId": "t_archive", "weight": 1, "waypoints": [] }
+  ],
+  "metadata": {
+    "exportedAt": "2026-12-07T15:00:00.000Z",
+    "format": "woped-next",
+    "version": "1.0"
+  }
+}

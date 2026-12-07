@@ -1,0 +1,1936 @@
+{
+  "id": "9QjrzkNhp2ixEIBU0zZ-0",
+  "name": "Main",
+  "places": [
+    {
+      "id": "zMkX76gKa0DhQ7Wyydqip",
+      "name": "Start",
+      "position": {
+        "x": 720,
+        "y": -140
+      },
+      "tokens": 1,
+      "capacity": -1
+    },
+    {
+      "id": "KeZBTQ1Hhgpi7SwRd-5QO",
+      "name": "P2",
+      "position": {
+        "x": 900,
+        "y": -140
+      },
+      "tokens": 0,
+      "capacity": -1
+    },
+    {
+      "id": "6y5lZ6HdP05zjeVOiObPx",
+      "name": "Issues Ready?",
+      "position": {
+        "x": 1080,
+        "y": -140
+      },
+      "tokens": 0,
+      "capacity": -1
+    },
+    {
+      "id": "w4UtjhsNUeS4503QzTeF5",
+      "name": "End",
+      "position": {
+        "x": 2820,
+        "y": -720
+      },
+      "tokens": 0,
+      "capacity": -1
+    },
+    {
+      "id": "zUlfhIJWYHAvY-klq4zpa",
+      "name": "Start Discussion Cycle",
+      "position": {
+        "x": 1240,
+        "y": 140
+      },
+      "tokens": 0,
+      "capacity": -1
+    },
+    {
+      "id": "Vmbc8i64KEfp0uWCMFU9e",
+      "name": "Ready for Vote Announcement",
+      "position": {
+        "x": 1360,
+        "y": -80
+      },
+      "tokens": 0,
+      "capacity": -1
+    },
+    {
+      "id": "2hXBvruYm_FV5lP-47GR8",
+      "name": "Start Collect Votes",
+      "position": {
+        "x": 1520,
+        "y": -280
+      },
+      "tokens": 0,
+      "capacity": -1
+    },
+    {
+      "id": "hcY1BU9JU-eDeW-ho9RW_",
+      "name": "Votes Collected",
+      "position": {
+        "x": 1640,
+        "y": -180
+      },
+      "tokens": 0,
+      "capacity": -1
+    },
+    {
+      "id": "bTRF5MRY6ZJVwuTOcYrAk",
+      "name": "Results prepared",
+      "position": {
+        "x": 1760,
+        "y": -280
+      },
+      "tokens": 0,
+      "capacity": -1
+    },
+    {
+      "id": "vvJSFn2xxC4ljIUoHyvFf",
+      "name": "P10",
+      "position": {
+        "x": 1960,
+        "y": -360
+      },
+      "tokens": 0,
+      "capacity": -1
+    },
+    {
+      "id": "7eAV98hYf_tGM57ieBKam",
+      "name": "P11",
+      "position": {
+        "x": 1960,
+        "y": -220
+      },
+      "tokens": 0,
+      "capacity": -1
+    },
+    {
+      "id": "JpxeMGFSKQ_UUDh9slpDy",
+      "name": "P12",
+      "position": {
+        "x": 2160,
+        "y": -360
+      },
+      "tokens": 0,
+      "capacity": -1
+    },
+    {
+      "id": "f7y3or8J3DjlQowuOSgI7",
+      "name": "P13",
+      "position": {
+        "x": 2140,
+        "y": -220
+      },
+      "tokens": 0,
+      "capacity": -1
+    },
+    {
+      "id": "yDR9EJWbYiCSQR9yZeORS",
+      "name": "Enough Members Voted?",
+      "position": {
+        "x": 2380,
+        "y": -280
+      },
+      "tokens": 0,
+      "capacity": -1
+    },
+    {
+      "id": "IRqq2_pI1t3iW3QLAOS8N",
+      "name": "Issues with Majority?",
+      "position": {
+        "x": 2680,
+        "y": -160
+      },
+      "tokens": 0,
+      "capacity": -1
+    },
+    {
+      "id": "Bolg-rxK551_wwYC3vrSm",
+      "name": "Members warned?",
+      "position": {
+        "x": 2600,
+        "y": -440
+      },
+      "tokens": 0,
+      "capacity": -1
+    },
+    {
+      "id": "yJNqBnFFtNvC5YRdDAYTS",
+      "name": "Second Time?",
+      "position": {
+        "x": 2520,
+        "y": -20
+      },
+      "tokens": 0,
+      "capacity": -1
+    },
+    {
+      "id": "2KaayS-_iYETEnVV_xp8S",
+      "name": "Reduced",
+      "position": {
+        "x": 2240,
+        "y": -60
+      },
+      "tokens": 0,
+      "capacity": -1
+    }
+  ],
+  "transitions": [
+    {
+      "id": "GSKGUg0U2vwp9VEyjJlqw",
+      "name": "Friday Timer Trigger",
+      "position": {
+        "x": 820,
+        "y": -140
+      },
+      "triggers": [
+        {
+          "id": "akLVd14ST6C4Q-vg7YV71",
+          "type": "time",
+          "delay": 5,
+          "timeUnit": "minutes"
+        }
+      ],
+      "label": ""
+    },
+    {
+      "id": "VHgrE3ZqKwN-LQAUv1K3k",
+      "name": "Review Issue List",
+      "position": {
+        "x": 980,
+        "y": -140
+      }
+    },
+    {
+      "id": "kUqILeILHZIOQ5NFdK-R_",
+      "name": "Issues Ready",
+      "position": {
+        "x": 1160,
+        "y": -60
+      }
+    },
+    {
+      "id": "lszFDns6V5bbZd2YyArQY",
+      "name": "Issues not ready",
+      "position": {
+        "x": 1120,
+        "y": -660
+      }
+    },
+    {
+      "id": "Z518uFHDxmY57Wuh3twYM",
+      "name": "Announce Issues for Vote",
+      "position": {
+        "x": 1500,
+        "y": -160
+      },
+      "triggers": [
+        {
+          "id": "HjSgem6jF6H3u9RaSeIcc",
+          "type": "message",
+          "messageType": "Message",
+          "source": ""
+        }
+      ]
+    },
+    {
+      "id": "kGYodLW86HTROOj_fjJpP",
+      "name": "Prepare Results",
+      "position": {
+        "x": 1760,
+        "y": -180
+      }
+    },
+    {
+      "id": "emprm7ItEoduAnb1llUrB",
+      "name": "Post Results on Web Site",
+      "position": {
+        "x": 2060,
+        "y": -360
+      }
+    },
+    {
+      "id": "i6JtjMIWf_OMJuMBzmmRg",
+      "name": "E-mail Results of Vote",
+      "position": {
+        "x": 2060,
+        "y": -220
+      }
+    },
+    {
+      "id": "O8d7ZCDt5Qn2r8RG4J_d0",
+      "name": "Enough Votes Yes",
+      "position": {
+        "x": 2460,
+        "y": -160
+      }
+    },
+    {
+      "id": "GWcccr12aAtnxwVT-rLgv",
+      "name": "Enough Votes No",
+      "position": {
+        "x": 2480,
+        "y": -460
+      }
+    },
+    {
+      "id": "xLespSGEWlhGz2J7vmT7T",
+      "name": "Re-announce Vote with Warning",
+      "position": {
+        "x": 2540,
+        "y": -580
+      },
+      "triggers": [
+        {
+          "id": "gplbdTV_EWQR_lLcjKwtF",
+          "type": "message",
+          "messageType": "message",
+          "source": ""
+        }
+      ]
+    },
+    {
+      "id": "qnnMSQIlTcqnB-GNXMWhU",
+      "name": "Reduce Voting Members",
+      "position": {
+        "x": 2720,
+        "y": -440
+      }
+    },
+    {
+      "id": "KBqAcTZlk69R3Z9XL7egF",
+      "name": "All Issues Have Majority",
+      "position": {
+        "x": 2820,
+        "y": -240
+      }
+    },
+    {
+      "id": "cCLkUeJcCwirZS_bLTwNu",
+      "name": "Issues Without Majority?",
+      "position": {
+        "x": 2680,
+        "y": -20
+      }
+    },
+    {
+      "id": "R727n__HAGNFbZMzEUxd9",
+      "name": "Reduce to Two Solutions",
+      "position": {
+        "x": 2380,
+        "y": -60
+      }
+    },
+    {
+      "id": "-4EClWoQePigvHZ8-lRy2",
+      "name": "Second Time Failed",
+      "position": {
+        "x": 2380,
+        "y": 120
+      }
+    },
+    {
+      "id": "OITB0HSyMTKfYgeTe1pM2",
+      "name": "E-mail Voters to Change Votes",
+      "position": {
+        "x": 2080,
+        "y": -60
+      }
+    }
+  ],
+  "operators": [
+    {
+      "id": "DFsmEX37oWkjuPNi9gFVm",
+      "name": "Split Publish Results",
+      "position": {
+        "x": 1880,
+        "y": -280
+      },
+      "operatorType": "and-split"
+    },
+    {
+      "id": "DjK_dnsBId7OMnJNb_L-Q",
+      "name": "Join Publish Results",
+      "position": {
+        "x": 2260,
+        "y": -280
+      },
+      "operatorType": "and-join"
+    }
+  ],
+  "subProcesses": [
+    {
+      "id": "0Cwz5nsfbWeQZjiJgIHqs",
+      "name": "Discussion Cycle",
+      "position": {
+        "x": 1380,
+        "y": 40
+      },
+      "subNetId": "48YsXm9d3oBFdGrl5U2n9",
+      "collapsed": true
+    },
+    {
+      "id": "86dQXeZeBJYGHDcUuNMpi",
+      "name": "Collect Votes",
+      "position": {
+        "x": 1640,
+        "y": -280
+      },
+      "subNetId": "b-AysgZkB6czDJu8e-JEE",
+      "collapsed": true
+    }
+  ],
+  "arcs": [
+    {
+      "id": "9NDJ38pFZsHQj0jO9IfrZ",
+      "sourceId": "zMkX76gKa0DhQ7Wyydqip",
+      "targetId": "GSKGUg0U2vwp9VEyjJlqw",
+      "weight": 1,
+      "waypoints": []
+    },
+    {
+      "id": "qlLieigTJFDgL_RY3mgR0",
+      "sourceId": "GSKGUg0U2vwp9VEyjJlqw",
+      "targetId": "KeZBTQ1Hhgpi7SwRd-5QO",
+      "weight": 1,
+      "waypoints": []
+    },
+    {
+      "id": "jv6AlEWDYCKkScwKUS2XR",
+      "sourceId": "KeZBTQ1Hhgpi7SwRd-5QO",
+      "targetId": "VHgrE3ZqKwN-LQAUv1K3k",
+      "weight": 1,
+      "waypoints": []
+    },
+    {
+      "id": "cj1Q_n_gCi4tStYA1BvTe",
+      "sourceId": "VHgrE3ZqKwN-LQAUv1K3k",
+      "targetId": "6y5lZ6HdP05zjeVOiObPx",
+      "weight": 1,
+      "waypoints": []
+    },
+    {
+      "id": "ULspbKDxk085rEcmQF_Xe",
+      "sourceId": "6y5lZ6HdP05zjeVOiObPx",
+      "targetId": "lszFDns6V5bbZd2YyArQY",
+      "weight": 1,
+      "waypoints": []
+    },
+    {
+      "id": "vai_pPpNtGOwmz3IFMrh5",
+      "sourceId": "6y5lZ6HdP05zjeVOiObPx",
+      "targetId": "kUqILeILHZIOQ5NFdK-R_",
+      "weight": 1,
+      "waypoints": []
+    },
+    {
+      "id": "2uONoBf6rU_NErtGpak0z",
+      "sourceId": "lszFDns6V5bbZd2YyArQY",
+      "targetId": "w4UtjhsNUeS4503QzTeF5",
+      "weight": 1,
+      "waypoints": []
+    },
+    {
+      "id": "IGWDrzJd0eAyJ-YAWKaw2",
+      "sourceId": "kUqILeILHZIOQ5NFdK-R_",
+      "targetId": "zUlfhIJWYHAvY-klq4zpa",
+      "weight": 1,
+      "waypoints": []
+    },
+    {
+      "id": "jCv--V4dTII-1S_J0jchA",
+      "sourceId": "zUlfhIJWYHAvY-klq4zpa",
+      "targetId": "0Cwz5nsfbWeQZjiJgIHqs",
+      "weight": 1,
+      "waypoints": []
+    },
+    {
+      "id": "JtxvGvkfywqclxDNLcsDC",
+      "sourceId": "0Cwz5nsfbWeQZjiJgIHqs",
+      "targetId": "Vmbc8i64KEfp0uWCMFU9e",
+      "weight": 1,
+      "waypoints": []
+    },
+    {
+      "id": "sDeJ9oLCppQ7pLNZl1i7G",
+      "sourceId": "Vmbc8i64KEfp0uWCMFU9e",
+      "targetId": "Z518uFHDxmY57Wuh3twYM",
+      "weight": 1,
+      "waypoints": []
+    },
+    {
+      "id": "MVvcM5RPV223YF67LxFpP",
+      "sourceId": "Z518uFHDxmY57Wuh3twYM",
+      "targetId": "2hXBvruYm_FV5lP-47GR8",
+      "weight": 1,
+      "waypoints": []
+    },
+    {
+      "id": "nIxcOi3xFnP0isP9tkB4e",
+      "sourceId": "2hXBvruYm_FV5lP-47GR8",
+      "targetId": "86dQXeZeBJYGHDcUuNMpi",
+      "weight": 1,
+      "waypoints": []
+    },
+    {
+      "id": "A3ShotQYXXdpP21PBR_DN",
+      "sourceId": "86dQXeZeBJYGHDcUuNMpi",
+      "targetId": "hcY1BU9JU-eDeW-ho9RW_",
+      "weight": 1,
+      "waypoints": []
+    },
+    {
+      "id": "wNrEsSMomvtBUHJ-M5Alq",
+      "sourceId": "hcY1BU9JU-eDeW-ho9RW_",
+      "targetId": "kGYodLW86HTROOj_fjJpP",
+      "weight": 1,
+      "waypoints": []
+    },
+    {
+      "id": "X6eCmmM9t2xPHzWPszw_B",
+      "sourceId": "kGYodLW86HTROOj_fjJpP",
+      "targetId": "bTRF5MRY6ZJVwuTOcYrAk",
+      "weight": 1,
+      "waypoints": []
+    },
+    {
+      "id": "cgKVWNgYXkaxPKonkBc8M",
+      "sourceId": "bTRF5MRY6ZJVwuTOcYrAk",
+      "targetId": "DFsmEX37oWkjuPNi9gFVm",
+      "weight": 1,
+      "waypoints": []
+    },
+    {
+      "id": "MhNbRB02eLWseim-PqKrm",
+      "sourceId": "DFsmEX37oWkjuPNi9gFVm",
+      "targetId": "vvJSFn2xxC4ljIUoHyvFf",
+      "weight": 1,
+      "waypoints": []
+    },
+    {
+      "id": "X-nY8vHKj082YiCtowP6O",
+      "sourceId": "vvJSFn2xxC4ljIUoHyvFf",
+      "targetId": "emprm7ItEoduAnb1llUrB",
+      "weight": 1,
+      "waypoints": []
+    },
+    {
+      "id": "X-5-E5h63_Js6ZnZI1-gn",
+      "sourceId": "emprm7ItEoduAnb1llUrB",
+      "targetId": "JpxeMGFSKQ_UUDh9slpDy",
+      "weight": 1,
+      "waypoints": []
+    },
+    {
+      "id": "oRLDqap7lcIp6_hzvyqHh",
+      "sourceId": "JpxeMGFSKQ_UUDh9slpDy",
+      "targetId": "DjK_dnsBId7OMnJNb_L-Q",
+      "weight": 1,
+      "waypoints": []
+    },
+    {
+      "id": "zSrrGw0j3_vgV4ReqPsh1",
+      "sourceId": "DFsmEX37oWkjuPNi9gFVm",
+      "targetId": "7eAV98hYf_tGM57ieBKam",
+      "weight": 1,
+      "waypoints": []
+    },
+    {
+      "id": "a6RhCgapSK0Zm40u6hq4B",
+      "sourceId": "7eAV98hYf_tGM57ieBKam",
+      "targetId": "i6JtjMIWf_OMJuMBzmmRg",
+      "weight": 1,
+      "waypoints": []
+    },
+    {
+      "id": "I-hKWUcjPa3kZoVPXoI6h",
+      "sourceId": "i6JtjMIWf_OMJuMBzmmRg",
+      "targetId": "f7y3or8J3DjlQowuOSgI7",
+      "weight": 1,
+      "waypoints": []
+    },
+    {
+      "id": "n_qu1BRVcsWASveQsahjb",
+      "sourceId": "f7y3or8J3DjlQowuOSgI7",
+      "targetId": "DjK_dnsBId7OMnJNb_L-Q",
+      "weight": 1,
+      "waypoints": []
+    },
+    {
+      "id": "sPXgnUBaMPexBV4duJuHg",
+      "sourceId": "DjK_dnsBId7OMnJNb_L-Q",
+      "targetId": "yDR9EJWbYiCSQR9yZeORS",
+      "weight": 1,
+      "waypoints": []
+    },
+    {
+      "id": "sbQSU3pHGwUBqPyypjTru",
+      "sourceId": "yDR9EJWbYiCSQR9yZeORS",
+      "targetId": "O8d7ZCDt5Qn2r8RG4J_d0",
+      "weight": 1,
+      "waypoints": []
+    },
+    {
+      "id": "pmS8UeoPVptJ1BvhWlF5p",
+      "sourceId": "yDR9EJWbYiCSQR9yZeORS",
+      "targetId": "GWcccr12aAtnxwVT-rLgv",
+      "weight": 1,
+      "waypoints": []
+    },
+    {
+      "id": "RjOQ63wDD6bxJCBF4Wa_l",
+      "sourceId": "O8d7ZCDt5Qn2r8RG4J_d0",
+      "targetId": "IRqq2_pI1t3iW3QLAOS8N",
+      "weight": 1,
+      "waypoints": []
+    },
+    {
+      "id": "rWwPLLw4fBhoBLp6U9xzV",
+      "sourceId": "GWcccr12aAtnxwVT-rLgv",
+      "targetId": "Bolg-rxK551_wwYC3vrSm",
+      "weight": 1,
+      "waypoints": []
+    },
+    {
+      "id": "OpROxQtrEuejTytcgi9-Y",
+      "sourceId": "Bolg-rxK551_wwYC3vrSm",
+      "targetId": "xLespSGEWlhGz2J7vmT7T",
+      "weight": 1,
+      "waypoints": []
+    },
+    {
+      "id": "ZRy_hBayk4qm8PiB56Psp",
+      "sourceId": "Bolg-rxK551_wwYC3vrSm",
+      "targetId": "qnnMSQIlTcqnB-GNXMWhU",
+      "weight": 1,
+      "waypoints": []
+    },
+    {
+      "id": "MYtK9mB0D-5v8djfMeNhF",
+      "sourceId": "xLespSGEWlhGz2J7vmT7T",
+      "targetId": "2hXBvruYm_FV5lP-47GR8",
+      "weight": 1,
+      "waypoints": []
+    },
+    {
+      "id": "8wNJc7xama5cjnb6Jzyaf",
+      "sourceId": "qnnMSQIlTcqnB-GNXMWhU",
+      "targetId": "IRqq2_pI1t3iW3QLAOS8N",
+      "weight": 1,
+      "waypoints": []
+    },
+    {
+      "id": "9GiVqq7DZaZ0QQfkDwWb6",
+      "sourceId": "IRqq2_pI1t3iW3QLAOS8N",
+      "targetId": "KBqAcTZlk69R3Z9XL7egF",
+      "weight": 1,
+      "waypoints": []
+    },
+    {
+      "id": "i1F9Y9HYQVXCaZghmr1a8",
+      "sourceId": "KBqAcTZlk69R3Z9XL7egF",
+      "targetId": "w4UtjhsNUeS4503QzTeF5",
+      "weight": 1,
+      "waypoints": []
+    },
+    {
+      "id": "FHPjNSlvx1ZR0BctpPlpq",
+      "sourceId": "IRqq2_pI1t3iW3QLAOS8N",
+      "targetId": "cCLkUeJcCwirZS_bLTwNu",
+      "weight": 1,
+      "waypoints": []
+    },
+    {
+      "id": "cjtN5vV5wqE3De5VLugd2",
+      "sourceId": "cCLkUeJcCwirZS_bLTwNu",
+      "targetId": "yJNqBnFFtNvC5YRdDAYTS",
+      "weight": 1,
+      "waypoints": []
+    },
+    {
+      "id": "lpPLrmNR9sFByJdbEHUS4",
+      "sourceId": "yJNqBnFFtNvC5YRdDAYTS",
+      "targetId": "R727n__HAGNFbZMzEUxd9",
+      "weight": 1,
+      "waypoints": []
+    },
+    {
+      "id": "UKSVZ_Z7RYQiwZjEDVdiu",
+      "sourceId": "yJNqBnFFtNvC5YRdDAYTS",
+      "targetId": "-4EClWoQePigvHZ8-lRy2",
+      "weight": 1,
+      "waypoints": []
+    },
+    {
+      "id": "4ZznqQlOeZK3UgV6dUt-_",
+      "sourceId": "R727n__HAGNFbZMzEUxd9",
+      "targetId": "2KaayS-_iYETEnVV_xp8S",
+      "weight": 1,
+      "waypoints": []
+    },
+    {
+      "id": "GCFEqUhBafOEdGDO_B0O3",
+      "sourceId": "2KaayS-_iYETEnVV_xp8S",
+      "targetId": "OITB0HSyMTKfYgeTe1pM2",
+      "weight": 1,
+      "waypoints": []
+    },
+    {
+      "id": "vNoZ03CEgqzmvzSnip7PJ",
+      "sourceId": "OITB0HSyMTKfYgeTe1pM2",
+      "targetId": "Vmbc8i64KEfp0uWCMFU9e",
+      "weight": 1,
+      "waypoints": []
+    },
+    {
+      "id": "ZZvFUHiygaG7XF-pGrltw",
+      "sourceId": "-4EClWoQePigvHZ8-lRy2",
+      "targetId": "zUlfhIJWYHAvY-klq4zpa",
+      "weight": 1,
+      "waypoints": []
+    }
+  ],
+  "subNets": {
+    "48YsXm9d3oBFdGrl5U2n9": {
+      "id": "48YsXm9d3oBFdGrl5U2n9",
+      "name": "Discussion Cycle",
+      "parentId": "9QjrzkNhp2ixEIBU0zZ-0",
+      "places": [
+        {
+          "id": "waVb_XHFcfwZNYTKcuLEx",
+          "name": "P2",
+          "position": {
+            "x": 500,
+            "y": 240
+          },
+          "tokens": 0,
+          "capacity": -1
+        },
+        {
+          "id": "dmaeAh24WSKk8tj_fES6y",
+          "name": "P3",
+          "position": {
+            "x": 740,
+            "y": 80
+          },
+          "tokens": 0,
+          "capacity": -1
+        },
+        {
+          "id": "7wNLQaA1CD31-pp0ukhRM",
+          "name": "P4",
+          "position": {
+            "x": 740,
+            "y": 240
+          },
+          "tokens": 0,
+          "capacity": -1
+        },
+        {
+          "id": "vHMGM3RvBDaAr11D-KHuG",
+          "name": "P5",
+          "position": {
+            "x": 740,
+            "y": 400
+          },
+          "tokens": 0,
+          "capacity": -1
+        },
+        {
+          "id": "wWyFN7HgO8XNNay7MFKsH",
+          "name": "P6",
+          "position": {
+            "x": 1000,
+            "y": 80
+          },
+          "tokens": 0,
+          "capacity": -1
+        },
+        {
+          "id": "HNxPE95LhPzU-j9-RLW5C",
+          "name": "P7",
+          "position": {
+            "x": 1380,
+            "y": 80
+          },
+          "tokens": 0,
+          "capacity": -1
+        },
+        {
+          "id": "a9O9pO9DcdnZ40Z4rXKuG",
+          "name": "P9",
+          "position": {
+            "x": 980,
+            "y": 300
+          },
+          "tokens": 0,
+          "capacity": -1
+        },
+        {
+          "id": "-FKgU_Q2xenT0DWjG2pj4",
+          "name": "P10",
+          "position": {
+            "x": 1220,
+            "y": 300
+          },
+          "tokens": 0,
+          "capacity": -1
+        },
+        {
+          "id": "e_WQAuvqvI9eftYP_rFOc",
+          "name": "Join",
+          "position": {
+            "x": 1380,
+            "y": 180
+          },
+          "tokens": 0,
+          "capacity": -1
+        },
+        {
+          "id": "r2LeDtuluT9eYhPiVjovw",
+          "name": "P11",
+          "position": {
+            "x": 1020,
+            "y": 400
+          },
+          "tokens": 0,
+          "capacity": -1
+        },
+        {
+          "id": "xwTI0OqUN_3QfC2QNVFHE",
+          "name": "P12",
+          "position": {
+            "x": 1360,
+            "y": 400
+          },
+          "tokens": 0,
+          "capacity": -1
+        },
+        {
+          "id": "tfEaXGjz1u7HZoT_ylORJ",
+          "name": "Discussion Done",
+          "position": {
+            "x": 1640,
+            "y": 240
+          },
+          "tokens": 0,
+          "capacity": -1
+        },
+        {
+          "id": "aOi6BpN_2-sxtCskQWBoX",
+          "name": "Start Discussion Cycle",
+          "position": {
+            "x": 180,
+            "y": 240
+          },
+          "tokens": 1,
+          "capacity": -1
+        },
+        {
+          "id": "SmXiPLrBsZ23Uc6yWZlGN",
+          "name": "Ready for Vote Announcement",
+          "position": {
+            "x": 1940,
+            "y": 220
+          },
+          "tokens": 0,
+          "capacity": -1
+        }
+      ],
+      "transitions": [
+        {
+          "id": "PbsYMytsuxMztnDlffjZt",
+          "name": "Announce Issues for Discussion",
+          "position": {
+            "x": 360,
+            "y": 240
+          },
+          "triggers": [
+            {
+              "id": "sVc5M2CIRPSCmYCkkdZnL",
+              "type": "message",
+              "messageType": "Message",
+              "source": ""
+            }
+          ]
+        },
+        {
+          "id": "TAYNmyuPfMDkq5aDsU6f-",
+          "name": "Moderate E-mail Discussion",
+          "position": {
+            "x": 880,
+            "y": 80
+          }
+        },
+        {
+          "id": "5ePMKSF4Vut2FMSbkhTI4",
+          "name": "Delay 6 Days",
+          "position": {
+            "x": 880,
+            "y": 400
+          },
+          "triggers": [
+            {
+              "id": "5qWOu_59tOAVtHoi4sNA-",
+              "type": "time",
+              "delay": 6,
+              "timeUnit": "days"
+            }
+          ]
+        },
+        {
+          "id": "jxa8kgcY7kyoVbOy0eQL4",
+          "name": "7 Days Timer",
+          "position": {
+            "x": 1120,
+            "y": 80
+          },
+          "triggers": [
+            {
+              "id": "DWn7SNbx1rZXC9bOSkwcU",
+              "type": "time",
+              "delay": 7,
+              "timeUnit": "days"
+            }
+          ]
+        },
+        {
+          "id": "B0XIwcoiajw6LDy0GukX9",
+          "name": "Wait until Thursday 9 am (Disc)",
+          "position": {
+            "x": 1100,
+            "y": 300
+          },
+          "triggers": [
+            {
+              "id": "vNQ8_t4ocnH8HwMrQepfW",
+              "type": "time",
+              "delay": 1,
+              "timeUnit": "days"
+            }
+          ]
+        },
+        {
+          "id": "jsMgIoxyVQ8qHxdGLvekA",
+          "name": "Moderate Conference Call",
+          "position": {
+            "x": 1340,
+            "y": 300
+          }
+        },
+        {
+          "id": "Ua0V_prMdAZOs4IJkBxWR",
+          "name": "E-mail Discussion Warning",
+          "position": {
+            "x": 1140,
+            "y": 400
+          },
+          "triggers": [
+            {
+              "id": "r3UVg_8MLIJ8VDusUCrI9",
+              "type": "message",
+              "messageType": "Message",
+              "source": ""
+            }
+          ]
+        },
+        {
+          "id": "jZPz5XE5TANWValm_yWMM",
+          "name": "Evaluate Discussion Progress",
+          "position": {
+            "x": 1780,
+            "y": 220
+          }
+        }
+      ],
+      "operators": [
+        {
+          "id": "BFPSt0hnDPAceGh2C9MYT",
+          "name": "Split Discussion",
+          "position": {
+            "x": 620,
+            "y": 240
+          },
+          "operatorType": "and-split"
+        },
+        {
+          "id": "ld08rJWFQFeY6t-9v1v0N",
+          "name": "Check Calendar (Disc)",
+          "position": {
+            "x": 880,
+            "y": 240
+          },
+          "operatorType": "xor-split"
+        },
+        {
+          "id": "70_TSMPQvtj7V3Z7VqujT",
+          "name": "Join Discussion",
+          "position": {
+            "x": 1520,
+            "y": 240
+          },
+          "operatorType": "and-join"
+        }
+      ],
+      "subProcesses": [],
+      "arcs": [
+        {
+          "id": "MTrR2PhZnb00ZVhPnHARa",
+          "sourceId": "ld08rJWFQFeY6t-9v1v0N",
+          "targetId": "e_WQAuvqvI9eftYP_rFOc",
+          "weight": 1,
+          "waypoints": []
+        },
+        {
+          "id": "HdNrVW45pc1Hbv7rkNMtv",
+          "sourceId": "ld08rJWFQFeY6t-9v1v0N",
+          "targetId": "a9O9pO9DcdnZ40Z4rXKuG",
+          "weight": 1,
+          "waypoints": []
+        },
+        {
+          "id": "zjtYnF21IMkBdJUaqnS47",
+          "sourceId": "a9O9pO9DcdnZ40Z4rXKuG",
+          "targetId": "B0XIwcoiajw6LDy0GukX9",
+          "weight": 1,
+          "waypoints": []
+        },
+        {
+          "id": "d2PSXtVN2bxim0mTCN0CM",
+          "sourceId": "B0XIwcoiajw6LDy0GukX9",
+          "targetId": "-FKgU_Q2xenT0DWjG2pj4",
+          "weight": 1,
+          "waypoints": []
+        },
+        {
+          "id": "f_aaikF92ZgUJt2_XY1Lm",
+          "sourceId": "-FKgU_Q2xenT0DWjG2pj4",
+          "targetId": "jsMgIoxyVQ8qHxdGLvekA",
+          "weight": 1,
+          "waypoints": []
+        },
+        {
+          "id": "Y6yAl9LpZhklbnPPhlrxS",
+          "sourceId": "jsMgIoxyVQ8qHxdGLvekA",
+          "targetId": "e_WQAuvqvI9eftYP_rFOc",
+          "weight": 1,
+          "waypoints": []
+        },
+        {
+          "id": "Sgkuk6Kr9Iy49Bv5MDfW2",
+          "sourceId": "dmaeAh24WSKk8tj_fES6y",
+          "targetId": "TAYNmyuPfMDkq5aDsU6f-",
+          "weight": 1,
+          "waypoints": []
+        },
+        {
+          "id": "yxjXt92QvXCy9Nz2gHdPn",
+          "sourceId": "TAYNmyuPfMDkq5aDsU6f-",
+          "targetId": "wWyFN7HgO8XNNay7MFKsH",
+          "weight": 1,
+          "waypoints": []
+        },
+        {
+          "id": "ZBhK8vVKu6z7xub949oNQ",
+          "sourceId": "wWyFN7HgO8XNNay7MFKsH",
+          "targetId": "jxa8kgcY7kyoVbOy0eQL4",
+          "weight": 1,
+          "waypoints": []
+        },
+        {
+          "id": "h9gTxPos_P7o8eizLzAC4",
+          "sourceId": "jxa8kgcY7kyoVbOy0eQL4",
+          "targetId": "HNxPE95LhPzU-j9-RLW5C",
+          "weight": 1,
+          "waypoints": []
+        },
+        {
+          "id": "ULlbhE5prESxGohq5iVCF",
+          "sourceId": "7wNLQaA1CD31-pp0ukhRM",
+          "targetId": "ld08rJWFQFeY6t-9v1v0N",
+          "weight": 1,
+          "waypoints": []
+        },
+        {
+          "id": "gghgrwoO-XQoioRi_ZJMK",
+          "sourceId": "vHMGM3RvBDaAr11D-KHuG",
+          "targetId": "5ePMKSF4Vut2FMSbkhTI4",
+          "weight": 1,
+          "waypoints": []
+        },
+        {
+          "id": "clid0rUT1TYUHkAt0Ikjz",
+          "sourceId": "5ePMKSF4Vut2FMSbkhTI4",
+          "targetId": "r2LeDtuluT9eYhPiVjovw",
+          "weight": 1,
+          "waypoints": []
+        },
+        {
+          "id": "045B1jBimbUr-1ikjeGJp",
+          "sourceId": "r2LeDtuluT9eYhPiVjovw",
+          "targetId": "Ua0V_prMdAZOs4IJkBxWR",
+          "weight": 1,
+          "waypoints": []
+        },
+        {
+          "id": "1I6WCHM9bpdFiwnc3YG4K",
+          "sourceId": "Ua0V_prMdAZOs4IJkBxWR",
+          "targetId": "xwTI0OqUN_3QfC2QNVFHE",
+          "weight": 1,
+          "waypoints": []
+        },
+        {
+          "id": "elikL4W2SLxH5G3Rmr4y2",
+          "sourceId": "BFPSt0hnDPAceGh2C9MYT",
+          "targetId": "7wNLQaA1CD31-pp0ukhRM",
+          "weight": 1,
+          "waypoints": []
+        },
+        {
+          "id": "NhIYPHB3eaHT9Brf20JYa",
+          "sourceId": "BFPSt0hnDPAceGh2C9MYT",
+          "targetId": "dmaeAh24WSKk8tj_fES6y",
+          "weight": 1,
+          "waypoints": []
+        },
+        {
+          "id": "LzcwziwvovapautWweCWp",
+          "sourceId": "BFPSt0hnDPAceGh2C9MYT",
+          "targetId": "vHMGM3RvBDaAr11D-KHuG",
+          "weight": 1,
+          "waypoints": []
+        },
+        {
+          "id": "wbcamAAxWIYcCLHZX9c2T",
+          "sourceId": "HNxPE95LhPzU-j9-RLW5C",
+          "targetId": "70_TSMPQvtj7V3Z7VqujT",
+          "weight": 1,
+          "waypoints": []
+        },
+        {
+          "id": "Lf21zIW2TVXXc1AW71YZw",
+          "sourceId": "e_WQAuvqvI9eftYP_rFOc",
+          "targetId": "70_TSMPQvtj7V3Z7VqujT",
+          "weight": 1,
+          "waypoints": []
+        },
+        {
+          "id": "5kmrsV-KXSDxiJ4I88S2Z",
+          "sourceId": "xwTI0OqUN_3QfC2QNVFHE",
+          "targetId": "70_TSMPQvtj7V3Z7VqujT",
+          "weight": 1,
+          "waypoints": []
+        },
+        {
+          "id": "kTGLvYO5122f3FYMJFIfH",
+          "sourceId": "70_TSMPQvtj7V3Z7VqujT",
+          "targetId": "tfEaXGjz1u7HZoT_ylORJ",
+          "weight": 1,
+          "waypoints": []
+        },
+        {
+          "id": "Y4rtrrRbFdV85TSUjqG_o",
+          "sourceId": "tfEaXGjz1u7HZoT_ylORJ",
+          "targetId": "jZPz5XE5TANWValm_yWMM",
+          "weight": 1,
+          "waypoints": []
+        },
+        {
+          "id": "sMKgd2HlpBoED1K7dlWrM",
+          "sourceId": "PbsYMytsuxMztnDlffjZt",
+          "targetId": "waVb_XHFcfwZNYTKcuLEx",
+          "weight": 1,
+          "waypoints": []
+        },
+        {
+          "id": "fNdWz1nZRIxzPidxDxjb8",
+          "sourceId": "waVb_XHFcfwZNYTKcuLEx",
+          "targetId": "BFPSt0hnDPAceGh2C9MYT",
+          "weight": 1,
+          "waypoints": []
+        },
+        {
+          "id": "4x2ZDN8CZFbtFIEB1qzdg",
+          "sourceId": "aOi6BpN_2-sxtCskQWBoX",
+          "targetId": "PbsYMytsuxMztnDlffjZt",
+          "weight": 1,
+          "waypoints": []
+        },
+        {
+          "id": "on4_AovYmTR-dRNIx8XQg",
+          "sourceId": "jZPz5XE5TANWValm_yWMM",
+          "targetId": "SmXiPLrBsZ23Uc6yWZlGN",
+          "weight": 1,
+          "waypoints": []
+        }
+      ]
+    },
+    "b-AysgZkB6czDJu8e-JEE": {
+      "id": "b-AysgZkB6czDJu8e-JEE",
+      "name": "Collect Votes",
+      "parentId": "9QjrzkNhp2ixEIBU0zZ-0",
+      "places": [
+        {
+          "id": "1Z6gzqrA5EX899_MjHMot",
+          "name": "Check Conf Call Loop",
+          "position": {
+            "x": 320,
+            "y": 0
+          },
+          "tokens": 0,
+          "capacity": -1
+        },
+        {
+          "id": "UimJGUC1YOuf7KzH3r9IN",
+          "name": "No",
+          "position": {
+            "x": 700,
+            "y": 0
+          },
+          "tokens": 0,
+          "capacity": -1
+        },
+        {
+          "id": "N-YkkbggOkfpHbJhX_Wcl",
+          "name": "Yes",
+          "position": {
+            "x": 560,
+            "y": 100
+          },
+          "tokens": 0,
+          "capacity": -1
+        },
+        {
+          "id": "1YU8dD6PwG5wRlL5immY8",
+          "name": "P5",
+          "position": {
+            "x": 720,
+            "y": 100
+          },
+          "tokens": 0,
+          "capacity": -1
+        },
+        {
+          "id": "_u-SOTCUwzm0wuxnwzI2F",
+          "name": "P6",
+          "position": {
+            "x": 940,
+            "y": 120
+          },
+          "tokens": 0,
+          "capacity": -1
+        },
+        {
+          "id": "d-8jjUS9A87Neg4jCOClx",
+          "name": "P8",
+          "position": {
+            "x": 340,
+            "y": 220
+          },
+          "tokens": 0,
+          "capacity": -1
+        },
+        {
+          "id": "3y9DfsqUw-jGaWquIisM9",
+          "name": "P9",
+          "position": {
+            "x": 540,
+            "y": 220
+          },
+          "tokens": 0,
+          "capacity": -1
+        },
+        {
+          "id": "dyuWbG76kNt0r-rhleI3v",
+          "name": "P10",
+          "position": {
+            "x": 940,
+            "y": 220
+          },
+          "tokens": 0,
+          "capacity": -1
+        },
+        {
+          "id": "1WG60ucXzT_KpMqkEp_Yd",
+          "name": "P11",
+          "position": {
+            "x": 340,
+            "y": 360
+          },
+          "tokens": 0,
+          "capacity": -1
+        },
+        {
+          "id": "FCv9um04OcWC2-yX2gBuN",
+          "name": "P12",
+          "position": {
+            "x": 540,
+            "y": 360
+          },
+          "tokens": 0,
+          "capacity": -1
+        },
+        {
+          "id": "DnDZ6vGsjad0egKZ4LI8T",
+          "name": "P13",
+          "position": {
+            "x": 740,
+            "y": 360
+          },
+          "tokens": 0,
+          "capacity": -1
+        },
+        {
+          "id": "xeejg0-MOfjTkUC6k6xq8",
+          "name": "P14",
+          "position": {
+            "x": 940,
+            "y": 360
+          },
+          "tokens": 0,
+          "capacity": -1
+        },
+        {
+          "id": "N3M5dBlCDa0esxCH8GEDB",
+          "name": "Vote Collection Open",
+          "position": {
+            "x": 340,
+            "y": 460
+          },
+          "tokens": 0,
+          "capacity": -1
+        },
+        {
+          "id": "Z1F5HBzPfqAFtzDUPTGBc",
+          "name": "Vote Collection Closed",
+          "position": {
+            "x": 940,
+            "y": 460
+          },
+          "tokens": 0,
+          "capacity": -1
+        },
+        {
+          "id": "uiYEtVuYsRZxA25wXH6yx",
+          "name": "Start Collect Votes",
+          "position": {
+            "x": 100,
+            "y": 240
+          },
+          "tokens": 1,
+          "capacity": -1
+        },
+        {
+          "id": "6xHt1pZkoOF1_V3iB1-HS",
+          "name": "Votes Collected",
+          "position": {
+            "x": 1220,
+            "y": 300
+          },
+          "tokens": 0,
+          "capacity": -1
+        }
+      ],
+      "transitions": [
+        {
+          "id": "siGfzMGFe2KwPxR5wXSGy",
+          "name": "Wait until Monday 9 am",
+          "position": {
+            "x": 580,
+            "y": -60
+          },
+          "triggers": [
+            {
+              "id": "5Ju_sZ6knR_ytw9jp80ZP",
+              "type": "time",
+              "delay": 7,
+              "timeUnit": "days"
+            }
+          ]
+        },
+        {
+          "id": "CSvF34sPMunwZb0m0yuTm",
+          "name": "Wait until Thursday 9 am (Voting)",
+          "position": {
+            "x": 640,
+            "y": 120
+          },
+          "triggers": [
+            {
+              "id": "_Lmx4AkvjObangg5kdP0d",
+              "type": "time",
+              "delay": 4,
+              "timeUnit": "days"
+            }
+          ]
+        },
+        {
+          "id": "dQrpfILukulON4HH3y8ge",
+          "name": "Moderate Conference Call (Voting)",
+          "position": {
+            "x": 820,
+            "y": 120
+          }
+        },
+        {
+          "id": "l-nbF-aGEYPx4isi37GD0",
+          "name": "Moderate E-mail Discussion (Voting)",
+          "position": {
+            "x": 460,
+            "y": 240
+          }
+        },
+        {
+          "id": "9lrMRvvwrQGdnvj8FZ7l1",
+          "name": "14 Days Timer",
+          "position": {
+            "x": 680,
+            "y": 220
+          },
+          "triggers": [
+            {
+              "id": "regCt9ooCh9-hUW-WzusY",
+              "type": "time",
+              "delay": 14,
+              "timeUnit": "days"
+            }
+          ]
+        },
+        {
+          "id": "KZjCQLX4Qa6CpVMZ-KqFJ",
+          "name": "Delay 13 Days",
+          "position": {
+            "x": 440,
+            "y": 360
+          },
+          "triggers": [
+            {
+              "id": "AO98NmdsuoD3ByLOt6pba",
+              "type": "time",
+              "delay": 13,
+              "timeUnit": "days"
+            }
+          ]
+        },
+        {
+          "id": "b774ibuKzUNBSmJdiXgM8",
+          "name": "E-mail Vote Warning",
+          "position": {
+            "x": 640,
+            "y": 360
+          },
+          "triggers": [
+            {
+              "id": "t6T1YgY5Mjc1UWM1bMY_X",
+              "type": "message",
+              "messageType": "Message",
+              "source": ""
+            }
+          ]
+        },
+        {
+          "id": "LwSylLpLtkoVNIeSXxOgI",
+          "name": "Delay 1 Day",
+          "position": {
+            "x": 840,
+            "y": 360
+          },
+          "triggers": [
+            {
+              "id": "UgZPLErQOwgakTsfO7I7U",
+              "type": "time",
+              "delay": 1,
+              "timeUnit": "days"
+            }
+          ]
+        }
+      ],
+      "operators": [
+        {
+          "id": "t-R-HBmeyisM00ZNiaMV4",
+          "name": "Split Collect Votes",
+          "position": {
+            "x": 240,
+            "y": 240
+          },
+          "operatorType": "and-split"
+        },
+        {
+          "id": "n59O85dPjoYgq8kAlXbT4",
+          "name": "Check Calendar (Voting)",
+          "position": {
+            "x": 460,
+            "y": 40
+          },
+          "operatorType": "xor-split"
+        },
+        {
+          "id": "Y4XpYz_B-n8bGtrYN6qYY",
+          "name": "Join Collect Votes",
+          "position": {
+            "x": 1080,
+            "y": 300
+          },
+          "operatorType": "and-join"
+        }
+      ],
+      "subProcesses": [
+        {
+          "id": "f8YdIqYdr8Tom0dzEa8h4",
+          "name": "Process Incoming Votes",
+          "position": {
+            "x": 600,
+            "y": 460
+          },
+          "subNetId": "N9bFInUbxyZPj73F9Z0_W",
+          "collapsed": true
+        }
+      ],
+      "arcs": [
+        {
+          "id": "9996TFAN4cNiGWNY8TJ0I",
+          "sourceId": "t-R-HBmeyisM00ZNiaMV4",
+          "targetId": "1Z6gzqrA5EX899_MjHMot",
+          "weight": 1,
+          "waypoints": []
+        },
+        {
+          "id": "NNFajRG7qp1pmW1Y3tznu",
+          "sourceId": "1Z6gzqrA5EX899_MjHMot",
+          "targetId": "n59O85dPjoYgq8kAlXbT4",
+          "weight": 1,
+          "waypoints": []
+        },
+        {
+          "id": "nOIBZ4oPnHwcYPYLZBizS",
+          "sourceId": "n59O85dPjoYgq8kAlXbT4",
+          "targetId": "UimJGUC1YOuf7KzH3r9IN",
+          "weight": 1,
+          "waypoints": []
+        },
+        {
+          "id": "M7UsdGCBbAJjNJ4GD8tKS",
+          "sourceId": "UimJGUC1YOuf7KzH3r9IN",
+          "targetId": "siGfzMGFe2KwPxR5wXSGy",
+          "weight": 1,
+          "waypoints": []
+        },
+        {
+          "id": "oEbtyK-kEBHyuONVlgKUE",
+          "sourceId": "siGfzMGFe2KwPxR5wXSGy",
+          "targetId": "1Z6gzqrA5EX899_MjHMot",
+          "weight": 1,
+          "waypoints": []
+        },
+        {
+          "id": "dE98aKzQhTFux42oZA9oN",
+          "sourceId": "n59O85dPjoYgq8kAlXbT4",
+          "targetId": "N-YkkbggOkfpHbJhX_Wcl",
+          "weight": 1,
+          "waypoints": []
+        },
+        {
+          "id": "TfiD-vQrrY1NJHa4C-hZg",
+          "sourceId": "N-YkkbggOkfpHbJhX_Wcl",
+          "targetId": "CSvF34sPMunwZb0m0yuTm",
+          "weight": 1,
+          "waypoints": []
+        },
+        {
+          "id": "495pz7BKSPx3tyGMqNXQF",
+          "sourceId": "CSvF34sPMunwZb0m0yuTm",
+          "targetId": "1YU8dD6PwG5wRlL5immY8",
+          "weight": 1,
+          "waypoints": []
+        },
+        {
+          "id": "0-2QfftPf-z6hrUH-HAra",
+          "sourceId": "1YU8dD6PwG5wRlL5immY8",
+          "targetId": "dQrpfILukulON4HH3y8ge",
+          "weight": 1,
+          "waypoints": []
+        },
+        {
+          "id": "QdHPVFQS3ORmP1iMxueWa",
+          "sourceId": "dQrpfILukulON4HH3y8ge",
+          "targetId": "_u-SOTCUwzm0wuxnwzI2F",
+          "weight": 1,
+          "waypoints": []
+        },
+        {
+          "id": "WqEO-8sU7XaDb0B0w99DZ",
+          "sourceId": "t-R-HBmeyisM00ZNiaMV4",
+          "targetId": "d-8jjUS9A87Neg4jCOClx",
+          "weight": 1,
+          "waypoints": []
+        },
+        {
+          "id": "8dLX8iu7emWVbuhgFXlqv",
+          "sourceId": "d-8jjUS9A87Neg4jCOClx",
+          "targetId": "l-nbF-aGEYPx4isi37GD0",
+          "weight": 1,
+          "waypoints": []
+        },
+        {
+          "id": "5AYxevVhHEu-UsYwKjuiC",
+          "sourceId": "l-nbF-aGEYPx4isi37GD0",
+          "targetId": "3y9DfsqUw-jGaWquIisM9",
+          "weight": 1,
+          "waypoints": []
+        },
+        {
+          "id": "9eVxnrFaCTwcpbeaYQsIc",
+          "sourceId": "3y9DfsqUw-jGaWquIisM9",
+          "targetId": "9lrMRvvwrQGdnvj8FZ7l1",
+          "weight": 1,
+          "waypoints": []
+        },
+        {
+          "id": "gwSkOK5yqp6qB14_Oa9Sn",
+          "sourceId": "9lrMRvvwrQGdnvj8FZ7l1",
+          "targetId": "dyuWbG76kNt0r-rhleI3v",
+          "weight": 1,
+          "waypoints": []
+        },
+        {
+          "id": "gjGMlMxVsx_VU8lgi-5Mb",
+          "sourceId": "t-R-HBmeyisM00ZNiaMV4",
+          "targetId": "1WG60ucXzT_KpMqkEp_Yd",
+          "weight": 1,
+          "waypoints": []
+        },
+        {
+          "id": "qNl43V_fVZFwSV0lULc5P",
+          "sourceId": "1WG60ucXzT_KpMqkEp_Yd",
+          "targetId": "KZjCQLX4Qa6CpVMZ-KqFJ",
+          "weight": 1,
+          "waypoints": []
+        },
+        {
+          "id": "ml2qcrY0lwzprT0XhApae",
+          "sourceId": "KZjCQLX4Qa6CpVMZ-KqFJ",
+          "targetId": "FCv9um04OcWC2-yX2gBuN",
+          "weight": 1,
+          "waypoints": []
+        },
+        {
+          "id": "l_5NLcXD7giBfjOXbnxAq",
+          "sourceId": "FCv9um04OcWC2-yX2gBuN",
+          "targetId": "b774ibuKzUNBSmJdiXgM8",
+          "weight": 1,
+          "waypoints": []
+        },
+        {
+          "id": "6ehr9oqghccFA9BvDVVM2",
+          "sourceId": "b774ibuKzUNBSmJdiXgM8",
+          "targetId": "DnDZ6vGsjad0egKZ4LI8T",
+          "weight": 1,
+          "waypoints": []
+        },
+        {
+          "id": "1gxY-wFjoVDUsBKF-y1m6",
+          "sourceId": "DnDZ6vGsjad0egKZ4LI8T",
+          "targetId": "LwSylLpLtkoVNIeSXxOgI",
+          "weight": 1,
+          "waypoints": []
+        },
+        {
+          "id": "4j3Kq5L_8KFjxOojLLFgk",
+          "sourceId": "LwSylLpLtkoVNIeSXxOgI",
+          "targetId": "xeejg0-MOfjTkUC6k6xq8",
+          "weight": 1,
+          "waypoints": []
+        },
+        {
+          "id": "Rdbi4EAmQtspr6vOnpI3D",
+          "sourceId": "t-R-HBmeyisM00ZNiaMV4",
+          "targetId": "N3M5dBlCDa0esxCH8GEDB",
+          "weight": 1,
+          "waypoints": []
+        },
+        {
+          "id": "0vBI0eybfvuty2fwKtAA4",
+          "sourceId": "N3M5dBlCDa0esxCH8GEDB",
+          "targetId": "f8YdIqYdr8Tom0dzEa8h4",
+          "weight": 1,
+          "waypoints": []
+        },
+        {
+          "id": "Yno1rUvSxGhCQaRyDD_Dy",
+          "sourceId": "f8YdIqYdr8Tom0dzEa8h4",
+          "targetId": "Z1F5HBzPfqAFtzDUPTGBc",
+          "weight": 1,
+          "waypoints": []
+        },
+        {
+          "id": "e2nP40R2AL8y90VAJIGEd",
+          "sourceId": "_u-SOTCUwzm0wuxnwzI2F",
+          "targetId": "Y4XpYz_B-n8bGtrYN6qYY",
+          "weight": 1,
+          "waypoints": []
+        },
+        {
+          "id": "RhNBVL3dmgzFnLIM5-p8P",
+          "sourceId": "dyuWbG76kNt0r-rhleI3v",
+          "targetId": "Y4XpYz_B-n8bGtrYN6qYY",
+          "weight": 1,
+          "waypoints": []
+        },
+        {
+          "id": "828yzjOJILKytbUYGKiAK",
+          "sourceId": "xeejg0-MOfjTkUC6k6xq8",
+          "targetId": "Y4XpYz_B-n8bGtrYN6qYY",
+          "weight": 1,
+          "waypoints": []
+        },
+        {
+          "id": "bQUg-_5qh-DE98AMgoWQY",
+          "sourceId": "Z1F5HBzPfqAFtzDUPTGBc",
+          "targetId": "Y4XpYz_B-n8bGtrYN6qYY",
+          "weight": 1,
+          "waypoints": []
+        },
+        {
+          "id": "KUqkTboonHS-WPjIHwylu",
+          "sourceId": "uiYEtVuYsRZxA25wXH6yx",
+          "targetId": "t-R-HBmeyisM00ZNiaMV4",
+          "weight": 1,
+          "waypoints": []
+        },
+        {
+          "id": "1j-iBQNfj0yDLw_vrjLvr",
+          "sourceId": "Y4XpYz_B-n8bGtrYN6qYY",
+          "targetId": "6xHt1pZkoOF1_V3iB1-HS",
+          "weight": 1,
+          "waypoints": []
+        }
+      ]
+    },
+    "N9bFInUbxyZPj73F9Z0_W": {
+      "id": "N9bFInUbxyZPj73F9Z0_W",
+      "name": "Process Incoming Votes",
+      "parentId": "b-AysgZkB6czDJu8e-JEE",
+      "places": [
+        {
+          "id": "pOmBqiI6k0gUKhhQf64yk",
+          "name": "Vote Collection Open",
+          "position": {
+            "x": -40,
+            "y": 260
+          },
+          "tokens": 1,
+          "capacity": -1
+        },
+        {
+          "id": "jW3WThu4r26mW1VfK6yOL",
+          "name": "Vote Collection Closed",
+          "position": {
+            "x": 940,
+            "y": 260
+          },
+          "tokens": 0,
+          "capacity": -1
+        },
+        {
+          "id": "1PCYuqtk4YwbCAl1JavuH",
+          "name": "P3",
+          "position": {
+            "x": 340,
+            "y": 260
+          },
+          "tokens": 0,
+          "capacity": -1
+        },
+        {
+          "id": "m0yHzJ6Gd0N4U2mCVG853",
+          "name": "P4",
+          "position": {
+            "x": 520,
+            "y": 260
+          },
+          "tokens": 0,
+          "capacity": -1
+        },
+        {
+          "id": "MR0sH5Cf_9rpi9qH6I6fs",
+          "name": "More Votes?",
+          "position": {
+            "x": 720,
+            "y": 260
+          },
+          "tokens": 0,
+          "capacity": -1
+        },
+        {
+          "id": "xRkUevjqTYYWRvCFXaq1R",
+          "name": "Ready for Vote",
+          "position": {
+            "x": 160,
+            "y": 260
+          },
+          "tokens": 0,
+          "capacity": -1
+        }
+      ],
+      "transitions": [
+        {
+          "id": "aB31JrIzgWaeOSRuGB65O",
+          "name": "Receive Vote",
+          "position": {
+            "x": 240,
+            "y": 260
+          },
+          "triggers": [
+            {
+              "id": "TcPWlDvsFwwjnz8l6n-2k",
+              "type": "message",
+              "messageType": "Message",
+              "source": ""
+            }
+          ]
+        },
+        {
+          "id": "MtcFTnGTnfR7bAJ1Xr3Sw",
+          "name": "Increment Tally",
+          "position": {
+            "x": 440,
+            "y": 260
+          }
+        },
+        {
+          "id": "oqmu4GlECFJdJx43IPu-Y",
+          "name": "Post Status on Web Site",
+          "position": {
+            "x": 620,
+            "y": 260
+          }
+        },
+        {
+          "id": "rFT2iIiIzJtJ4DP7anS_8",
+          "name": "Wait for Next Vote",
+          "position": {
+            "x": 400,
+            "y": 140
+          }
+        },
+        {
+          "id": "MLJeh8ENF9BmH4LL_eBy3",
+          "name": "Complete Vote Collection",
+          "position": {
+            "x": 820,
+            "y": 280
+          }
+        },
+        {
+          "id": "Nw3NmJYVCbSh6kA3ffBZe",
+          "name": "T6",
+          "position": {
+            "x": 60,
+            "y": 260
+          }
+        }
+      ],
+      "operators": [],
+      "subProcesses": [],
+      "arcs": [
+        {
+          "id": "C8cireR8_E7k850bWpkWm",
+          "sourceId": "aB31JrIzgWaeOSRuGB65O",
+          "targetId": "1PCYuqtk4YwbCAl1JavuH",
+          "weight": 1,
+          "waypoints": []
+        },
+        {
+          "id": "5nfYy0D_WB5TmkVf5zEUJ",
+          "sourceId": "1PCYuqtk4YwbCAl1JavuH",
+          "targetId": "MtcFTnGTnfR7bAJ1Xr3Sw",
+          "weight": 1,
+          "waypoints": []
+        },
+        {
+          "id": "Nxvmxvd3Z8TCd8HEXCqSy",
+          "sourceId": "MtcFTnGTnfR7bAJ1Xr3Sw",
+          "targetId": "m0yHzJ6Gd0N4U2mCVG853",
+          "weight": 1,
+          "waypoints": []
+        },
+        {
+          "id": "IKU4I2Pvm32bFu7jw3cU0",
+          "sourceId": "m0yHzJ6Gd0N4U2mCVG853",
+          "targetId": "oqmu4GlECFJdJx43IPu-Y",
+          "weight": 1,
+          "waypoints": []
+        },
+        {
+          "id": "BVl2PEHaeHtB8rO2aHOXv",
+          "sourceId": "oqmu4GlECFJdJx43IPu-Y",
+          "targetId": "MR0sH5Cf_9rpi9qH6I6fs",
+          "weight": 1,
+          "waypoints": []
+        },
+        {
+          "id": "ckaCo320L6oCkhcMsq3DJ",
+          "sourceId": "MR0sH5Cf_9rpi9qH6I6fs",
+          "targetId": "rFT2iIiIzJtJ4DP7anS_8",
+          "weight": 1,
+          "waypoints": []
+        },
+        {
+          "id": "4garV2JLBrj41Gm7uiL_Y",
+          "sourceId": "MR0sH5Cf_9rpi9qH6I6fs",
+          "targetId": "MLJeh8ENF9BmH4LL_eBy3",
+          "weight": 1,
+          "waypoints": []
+        },
+        {
+          "id": "Byegv1DwDdeWrW0MF3eOC",
+          "sourceId": "MLJeh8ENF9BmH4LL_eBy3",
+          "targetId": "jW3WThu4r26mW1VfK6yOL",
+          "weight": 1,
+          "waypoints": []
+        },
+        {
+          "id": "WOLKbKrZ6yURDE1NSiWyL",
+          "sourceId": "pOmBqiI6k0gUKhhQf64yk",
+          "targetId": "Nw3NmJYVCbSh6kA3ffBZe",
+          "weight": 1,
+          "waypoints": []
+        },
+        {
+          "id": "JsTI68TFzz92xbDjYt-YA",
+          "sourceId": "Nw3NmJYVCbSh6kA3ffBZe",
+          "targetId": "xRkUevjqTYYWRvCFXaq1R",
+          "weight": 1,
+          "waypoints": []
+        },
+        {
+          "id": "Yc6yR0B1y6bYMLbUOgPWH",
+          "sourceId": "rFT2iIiIzJtJ4DP7anS_8",
+          "targetId": "xRkUevjqTYYWRvCFXaq1R",
+          "weight": 1,
+          "waypoints": []
+        },
+        {
+          "id": "i47Eoxw4tMUGwQf03AcB9",
+          "sourceId": "xRkUevjqTYYWRvCFXaq1R",
+          "targetId": "aB31JrIzgWaeOSRuGB65O",
+          "weight": 1,
+          "waypoints": []
+        }
+      ]
+    }
+  },
+  "metadata": {
+    "exportedAt": "2026-12-07T11:59:04.262Z",
+    "format": "woped-next",
+    "version": "1.0"
+  }
+}

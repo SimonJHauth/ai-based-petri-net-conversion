@@ -1,0 +1,763 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<pnml>
+  <net id="email_voting_woped" type="http://www.informatik.hu-berlin.de/top/pntd/ptNetb">
+    <name>
+      <text>eMail Voting Process</text>
+    </name>
+
+    <!-- ==================== PLACES (MAIN NET) ==================== -->
+    <place id="p_start">
+      <name><text>Start</text><graphics><offset x="30" y="340"/></graphics></name>
+      <graphics><position x="40" y="300"/><dimension x="40" y="40"/></graphics>
+      <initialMarking><text>1</text></initialMarking>
+    </place>
+    <place id="p1">
+      <name><text>p1</text><graphics><offset x="210" y="340"/></graphics></name>
+      <graphics><position x="220" y="300"/><dimension x="40" y="40"/></graphics>
+    </place>
+    <place id="p_ready_check">
+      <name><text>Issues Ready?</text><graphics><offset x="380" y="345"/></graphics></name>
+      <graphics><position x="400" y="300"/><dimension x="40" y="40"/></graphics>
+    </place>
+
+    <!-- Discussion Cycle Loop Entry -->
+    <place id="p_disc_loop">
+      <name><text>Start Discussion Cycle</text><graphics><offset x="560" y="345"/></graphics></name>
+      <graphics><position x="580" y="300"/><dimension x="40" y="40"/></graphics>
+    </place>
+    <place id="p2">
+      <name><text>p2</text><graphics><offset x="750" y="340"/></graphics></name>
+      <graphics><position x="760" y="300"/><dimension x="40" y="40"/></graphics>
+    </place>
+
+    <!-- Discussion Parallel Branch 1: Email Moderation -->
+    <place id="p_d1_a">
+      <name><text>p_d1_a</text><graphics><offset x="930" y="160"/></graphics></name>
+      <graphics><position x="940" y="120"/><dimension x="40" y="40"/></graphics>
+    </place>
+    <place id="p_d1_b">
+      <name><text>p_d1_b</text><graphics><offset x="1110" y="160"/></graphics></name>
+      <graphics><position x="1120" y="120"/><dimension x="40" y="40"/></graphics>
+    </place>
+    <place id="p_d1_c">
+      <name><text>p_d1_c</text><graphics><offset x="1290" y="160"/></graphics></name>
+      <graphics><position x="1300" y="120"/><dimension x="40" y="40"/></graphics>
+    </place>
+
+    <!-- Discussion Parallel Branch 2: Conference Call -->
+    <place id="p_d2_a">
+      <name><text>p_d2_a</text><graphics><offset x="930" y="340"/></graphics></name>
+      <graphics><position x="940" y="300"/><dimension x="40" y="40"/></graphics>
+    </place>
+    <place id="p_d2_xor">
+      <name><text>Conf Call in Disc Week?</text><graphics><offset x="1100" y="345"/></graphics></name>
+      <graphics><position x="1120" y="300"/><dimension x="40" y="40"/></graphics>
+    </place>
+    <place id="p_d2_b">
+      <name><text>p_d2_b</text><graphics><offset x="1290" y="260"/></graphics></name>
+      <graphics><position x="1300" y="220"/><dimension x="40" y="40"/></graphics>
+    </place>
+    <place id="p_d2_c">
+      <name><text>p_d2_c</text><graphics><offset x="1470" y="260"/></graphics></name>
+      <graphics><position x="1480" y="220"/><dimension x="40" y="40"/></graphics>
+    </place>
+    <place id="p_d2_join">
+      <name><text>p_d2_join</text><graphics><offset x="1650" y="340"/></graphics></name>
+      <graphics><position x="1660" y="300"/><dimension x="40" y="40"/></graphics>
+    </place>
+
+    <!-- Discussion Parallel Branch 3: 6-Day Deadline Warning -->
+    <place id="p_d3_a">
+      <name><text>p_d3_a</text><graphics><offset x="930" y="500"/></graphics></name>
+      <graphics><position x="940" y="460"/><dimension x="40" y="40"/></graphics>
+    </place>
+    <place id="p_d3_b">
+      <name><text>p_d3_b</text><graphics><offset x="1110" y="500"/></graphics></name>
+      <graphics><position x="1120" y="460"/><dimension x="40" y="40"/></graphics>
+    </place>
+    <place id="p_d3_c">
+      <name><text>p_d3_c</text><graphics><offset x="1290" y="500"/></graphics></name>
+      <graphics><position x="1300" y="460"/><dimension x="40" y="40"/></graphics>
+    </place>
+
+    <!-- Post Discussion -->
+    <place id="p_after_disc_join">
+      <name><text>p_disc_done</text><graphics><offset x="1830" y="340"/></graphics></name>
+      <graphics><position x="1840" y="300"/><dimension x="40" y="40"/></graphics>
+    </place>
+    <place id="p_vote_announce_loop">
+      <name><text>Ready for Vote Announcement</text><graphics><offset x="2000" y="345"/></graphics></name>
+      <graphics><position x="2020" y="300"/><dimension x="40" y="40"/></graphics>
+    </place>
+    <place id="p_collect_votes_loop">
+      <name><text>Start Collect Votes</text><graphics><offset x="2180" y="345"/></graphics></name>
+      <graphics><position x="2200" y="300"/><dimension x="40" y="40"/></graphics>
+    </place>
+
+    <!-- Collect Votes Parallel Branch 1: Conference Call Check -->
+    <place id="p_v1_loop">
+      <name><text>Check Conf Call Loop</text><graphics><offset x="2370" y="140"/></graphics></name>
+      <graphics><position x="2380" y="100"/><dimension x="40" y="40"/></graphics>
+    </place>
+    <place id="p_v1_xor">
+      <name><text>Conf Call in Voting Week?</text><graphics><offset x="2550" y="145"/></graphics></name>
+      <graphics><position x="2560" y="100"/><dimension x="40" y="40"/></graphics>
+    </place>
+    <place id="p_v1_no">
+      <name><text>p_v1_no</text><graphics><offset x="2550" y="40"/></graphics></name>
+      <graphics><position x="2560" y="20"/><dimension x="40" y="40"/></graphics>
+    </place>
+    <place id="p_v1_yes">
+      <name><text>p_v1_yes</text><graphics><offset x="2730" y="140"/></graphics></name>
+      <graphics><position x="2740" y="100"/><dimension x="40" y="40"/></graphics>
+    </place>
+    <place id="p_v1_b">
+      <name><text>p_v1_b</text><graphics><offset x="2910" y="140"/></graphics></name>
+      <graphics><position x="2920" y="100"/><dimension x="40" y="40"/></graphics>
+    </place>
+    <place id="p_v1_end">
+      <name><text>p_v1_end</text><graphics><offset x="3090" y="140"/></graphics></name>
+      <graphics><position x="3100" y="100"/><dimension x="40" y="40"/></graphics>
+    </place>
+
+    <!-- Collect Votes Parallel Branch 2: Email Discussion 14d -->
+    <place id="p_v2_a">
+      <name><text>p_v2_a</text><graphics><offset x="2370" y="280"/></graphics></name>
+      <graphics><position x="2380" y="240"/><dimension x="40" y="40"/></graphics>
+    </place>
+    <place id="p_v2_b">
+      <name><text>p_v2_b</text><graphics><offset x="2550" y="280"/></graphics></name>
+      <graphics><position x="2560" y="240"/><dimension x="40" y="40"/></graphics>
+    </place>
+    <place id="p_v2_end">
+      <name><text>p_v2_end</text><graphics><offset x="2730" y="280"/></graphics></name>
+      <graphics><position x="2740" y="240"/><dimension x="40" y="40"/></graphics>
+    </place>
+
+    <!-- Collect Votes Parallel Branch 3: 13d + Warning + 1d -->
+    <place id="p_v3_a">
+      <name><text>p_v3_a</text><graphics><offset x="2370" y="400"/></graphics></name>
+      <graphics><position x="2380" y="360"/><dimension x="40" y="40"/></graphics>
+    </place>
+    <place id="p_v3_b">
+      <name><text>p_v3_b</text><graphics><offset x="2550" y="400"/></graphics></name>
+      <graphics><position x="2560" y="360"/><dimension x="40" y="40"/></graphics>
+    </place>
+    <place id="p_v3_c">
+      <name><text>p_v3_c</text><graphics><offset x="2730" y="400"/></graphics></name>
+      <graphics><position x="2740" y="360"/><dimension x="40" y="40"/></graphics>
+    </place>
+    <place id="p_v3_end">
+      <name><text>p_v3_end</text><graphics><offset x="2910" y="400"/></graphics></name>
+      <graphics><position x="2920" y="360"/><dimension x="40" y="40"/></graphics>
+    </place>
+
+    <!-- Collect Votes Parallel Branch 4: Subprocess Input & Output Places -->
+    <place id="p_v4_in">
+      <name><text>Vote Collection Open</text><graphics><offset x="2360" y="545"/></graphics></name>
+      <graphics><position x="2380" y="500"/><dimension x="40" y="40"/></graphics>
+    </place>
+    <place id="p_v4_out">
+      <name><text>Vote Collection Closed</text><graphics><offset x="2720" y="545"/></graphics></name>
+      <graphics><position x="2740" y="500"/><dimension x="40" y="40"/></graphics>
+    </place>
+
+    <!-- Post-Vote Results & Parallel Publishing -->
+    <place id="p_votes_collected">
+      <name><text>Votes Collected</text><graphics><offset x="3260" y="345"/></graphics></name>
+      <graphics><position x="3280" y="300"/><dimension x="40" y="40"/></graphics>
+    </place>
+    <place id="p_res_ready">
+      <name><text>Results Prepared</text><graphics><offset x="3440" y="345"/></graphics></name>
+      <graphics><position x="3460" y="300"/><dimension x="40" y="40"/></graphics>
+    </place>
+    <place id="p_pub1_a">
+      <name><text>p_pub1_a</text><graphics><offset x="3630" y="260"/></graphics></name>
+      <graphics><position x="3640" y="220"/><dimension x="40" y="40"/></graphics>
+    </place>
+    <place id="p_pub1_b">
+      <name><text>p_pub1_b</text><graphics><offset x="3810" y="260"/></graphics></name>
+      <graphics><position x="3820" y="220"/><dimension x="40" y="40"/></graphics>
+    </place>
+    <place id="p_pub2_a">
+      <name><text>p_pub2_a</text><graphics><offset x="3630" y="420"/></graphics></name>
+      <graphics><position x="3640" y="380"/><dimension x="40" y="40"/></graphics>
+    </place>
+    <place id="p_pub2_b">
+      <name><text>p_pub2_b</text><graphics><offset x="3810" y="420"/></graphics></name>
+      <graphics><position x="3820" y="380"/><dimension x="40" y="40"/></graphics>
+    </place>
+
+    <!-- Post-Vote Decisions -->
+    <place id="p_enough_votes">
+      <name><text>Enough Members Voted?</text><graphics><offset x="3980" y="345"/></graphics></name>
+      <graphics><position x="4000" y="300"/><dimension x="40" y="40"/></graphics>
+    </place>
+    <place id="p_warned_check">
+      <name><text>Members Warned?</text><graphics><offset x="4160" y="485"/></graphics></name>
+      <graphics><position x="4180" y="440"/><dimension x="40" y="40"/></graphics>
+    </place>
+    <place id="p_majority_check">
+      <name><text>Issues w/o Majority?</text><graphics><offset x="4340" y="345"/></graphics></name>
+      <graphics><position x="4360" y="300"/><dimension x="40" y="40"/></graphics>
+    </place>
+    <place id="p_2nd_time_check">
+      <name><text>2nd Time?</text><graphics><offset x="4530" y="485"/></graphics></name>
+      <graphics><position x="4540" y="440"/><dimension x="40" y="40"/></graphics>
+    </place>
+    <place id="p_reduce_step">
+      <name><text>p_reduce_step</text><graphics><offset x="4710" y="485"/></graphics></name>
+      <graphics><position x="4720" y="440"/><dimension x="40" y="40"/></graphics>
+    </place>
+
+    <!-- Common End Place -->
+    <place id="p_end">
+      <name><text>End</text><graphics><offset x="4880" y="340"/></graphics></name>
+      <graphics><position x="4880" y="300"/><dimension x="40" y="40"/></graphics>
+    </place>
+
+
+    <!-- ==================== TRANSITIONS (MAIN NET) ==================== -->
+    <transition id="t_start_friday">
+      <name><text>Friday Timer Trigger</text><graphics><offset x="110" y="345"/></graphics></name>
+      <graphics><position x="130" y="300"/><dimension x="40" y="40"/></graphics>
+      <toolspecific tool="WoPeD" version="1.0">
+        <trigger id="" type="202"><graphics><position x="140" y="280"/><dimension x="24" y="22"/></graphics></trigger>
+      </toolspecific>
+    </transition>
+
+    <transition id="t_review_issues">
+      <name><text>Review Issue List</text><graphics><offset x="290" y="345"/></graphics></name>
+      <graphics><position x="310" y="300"/><dimension x="40" y="40"/></graphics>
+      <toolspecific tool="WoPeD" version="1.0">
+        <trigger id="" type="200"><graphics><position x="320" y="280"/><dimension x="24" y="22"/></graphics></trigger>
+      </toolspecific>
+    </transition>
+
+    <transition id="t_issues_not_ready">
+      <name><text>Issues Not Ready (Abort)</text><graphics><offset x="470" y="585"/></graphics></name>
+      <graphics><position x="490" y="540"/><dimension x="40" y="40"/></graphics>
+    </transition>
+
+    <transition id="t_issues_ready">
+      <name><text>Issues Ready</text><graphics><offset x="470" y="345"/></graphics></name>
+      <graphics><position x="490" y="300"/><dimension x="40" y="40"/></graphics>
+    </transition>
+
+    <!-- Discussion Cycle -->
+    <transition id="t_announce_disc">
+      <name><text>Announce Issues for Discussion</text><graphics><offset x="640" y="345"/></graphics></name>
+      <graphics><position x="670" y="300"/><dimension x="40" y="40"/></graphics>
+      <toolspecific tool="WoPeD" version="1.0">
+        <trigger id="" type="201"><graphics><position x="680" y="280"/><dimension x="24" y="22"/></graphics></trigger>
+      </toolspecific>
+    </transition>
+
+    <transition id="t_split_disc">
+      <name><text>Split Discussion</text><graphics><offset x="830" y="345"/></graphics></name>
+      <graphics><position x="850" y="300"/><dimension x="40" y="40"/></graphics>
+      <toolspecific tool="WoPeD" version="1.0">
+        <operator id="t_split_disc" type="101"/>
+      </toolspecific>
+    </transition>
+
+    <!-- Discussion Branch 1 -->
+    <transition id="t_mod_email_disc">
+      <name><text>Moderate E-mail Discussion</text><graphics><offset x="1000" y="165"/></graphics></name>
+      <graphics><position x="1030" y="120"/><dimension x="40" y="40"/></graphics>
+      <toolspecific tool="WoPeD" version="1.0">
+        <trigger id="" type="200"><graphics><position x="1040" y="100"/><dimension x="24" y="22"/></graphics></trigger>
+      </toolspecific>
+    </transition>
+    <transition id="t_timer_7d">
+      <name><text>7 Days Timer</text><graphics><offset x="1190" y="165"/></graphics></name>
+      <graphics><position x="1210" y="120"/><dimension x="40" y="40"/></graphics>
+      <toolspecific tool="WoPeD" version="1.0">
+        <trigger id="" type="202"><graphics><position x="1220" y="100"/><dimension x="24" y="22"/></graphics></trigger>
+      </toolspecific>
+    </transition>
+
+    <!-- Discussion Branch 2 -->
+    <transition id="t_check_cal_disc">
+      <name><text>Check Calendar for Conference Call</text><graphics><offset x="1000" y="345"/></graphics></name>
+      <graphics><position x="1030" y="300"/><dimension x="40" y="40"/></graphics>
+      <toolspecific tool="WoPeD" version="1.0">
+        <trigger id="" type="200"><graphics><position x="1040" y="280"/><dimension x="24" y="22"/></graphics></trigger>
+      </toolspecific>
+    </transition>
+    <transition id="t_conf_disc_no">
+      <name><text>No Conference Call (Disc)</text><graphics><offset x="1360" y="385"/></graphics></name>
+      <graphics><position x="1390" y="340"/><dimension x="40" y="40"/></graphics>
+    </transition>
+    <transition id="t_conf_disc_yes">
+      <name><text>Conference Call Scheduled (Disc)</text><graphics><offset x="1190" y="265"/></graphics></name>
+      <graphics><position x="1210" y="220"/><dimension x="40" y="40"/></graphics>
+    </transition>
+    <transition id="t_wait_thu_disc">
+      <name><text>Wait until Thursday 9 am (Disc)</text><graphics><offset x="1360" y="265"/></graphics></name>
+      <graphics><position x="1390" y="220"/><dimension x="40" y="40"/></graphics>
+      <toolspecific tool="WoPeD" version="1.0">
+        <trigger id="" type="202"><graphics><position x="1400" y="200"/><dimension x="24" y="22"/></graphics></trigger>
+      </toolspecific>
+    </transition>
+    <transition id="t_mod_conf_disc">
+      <name><text>Moderate Conference Call (Disc)</text><graphics><offset x="1540" y="265"/></graphics></name>
+      <graphics><position x="1570" y="220"/><dimension x="40" y="40"/></graphics>
+      <toolspecific tool="WoPeD" version="1.0">
+        <trigger id="" type="200"><graphics><position x="1580" y="200"/><dimension x="24" y="22"/></graphics></trigger>
+      </toolspecific>
+    </transition>
+
+    <!-- Discussion Branch 3 -->
+    <transition id="t_delay_6d">
+      <name><text>Delay 6 Days from Announcement</text><graphics><offset x="1000" y="505"/></graphics></name>
+      <graphics><position x="1030" y="460"/><dimension x="40" y="40"/></graphics>
+      <toolspecific tool="WoPeD" version="1.0">
+        <trigger id="" type="202"><graphics><position x="1040" y="440"/><dimension x="24" y="22"/></graphics></trigger>
+      </toolspecific>
+    </transition>
+    <transition id="t_warn_disc">
+      <name><text>E-mail Discussion Deadline Warning</text><graphics><offset x="1180" y="505"/></graphics></name>
+      <graphics><position x="1210" y="460"/><dimension x="40" y="40"/></graphics>
+      <toolspecific tool="WoPeD" version="1.0">
+        <trigger id="" type="201"><graphics><position x="1220" y="440"/><dimension x="24" y="22"/></graphics></trigger>
+      </toolspecific>
+    </transition>
+
+    <!-- Join Discussion & Evaluate -->
+    <transition id="t_join_disc">
+      <name><text>Join Discussion</text><graphics><offset x="1730" y="345"/></graphics></name>
+      <graphics><position x="1750" y="300"/><dimension x="40" y="40"/></graphics>
+      <toolspecific tool="WoPeD" version="1.0">
+        <operator id="t_join_disc" type="102"/>
+      </toolspecific>
+    </transition>
+
+    <transition id="t_eval_disc">
+      <name><text>Evaluate Discussion Progress</text><graphics><offset x="1900" y="345"/></graphics></name>
+      <graphics><position x="1930" y="300"/><dimension x="40" y="40"/></graphics>
+    </transition>
+
+    <!-- Announce Vote -->
+    <transition id="t_announce_vote">
+      <name><text>Announce Issues for Vote</text><graphics><offset x="2090" y="345"/></graphics></name>
+      <graphics><position x="2110" y="300"/><dimension x="40" y="40"/></graphics>
+      <toolspecific tool="WoPeD" version="1.0">
+        <trigger id="" type="201"><graphics><position x="2120" y="280"/><dimension x="24" y="22"/></graphics></trigger>
+      </toolspecific>
+    </transition>
+
+    <!-- Collect Votes 4-Way AND-Split -->
+    <transition id="t_split_vote">
+      <name><text>Split Collect Votes</text><graphics><offset x="2270" y="345"/></graphics></name>
+      <graphics><position x="2290" y="300"/><dimension x="40" y="40"/></graphics>
+      <toolspecific tool="WoPeD" version="1.0">
+        <operator id="t_split_vote" type="101"/>
+      </toolspecific>
+    </transition>
+
+    <!-- Collect Votes Branch 1 -->
+    <transition id="t_check_cal_vote">
+      <name><text>Check Calendar (Voting Week)</text><graphics><offset x="2450" y="145"/></graphics></name>
+      <graphics><position x="2470" y="100"/><dimension x="40" y="40"/></graphics>
+      <toolspecific tool="WoPeD" version="1.0">
+        <trigger id="" type="200"><graphics><position x="2480" y="80"/><dimension x="24" y="22"/></graphics></trigger>
+      </toolspecific>
+    </transition>
+    <transition id="t_conf_vote_no">
+      <name><text>No Conf Call (Voting)</text><graphics><offset x="2630" y="65"/></graphics></name>
+      <graphics><position x="2650" y="20"/><dimension x="40" y="40"/></graphics>
+    </transition>
+    <transition id="t_wait_mon_vote">
+      <name><text>Wait until Monday 9 am</text><graphics><offset x="2450" y="65"/></graphics></name>
+      <graphics><position x="2470" y="20"/><dimension x="40" y="40"/></graphics>
+      <toolspecific tool="WoPeD" version="1.0">
+        <trigger id="" type="202"><graphics><position x="2480" y="0"/><dimension x="24" y="22"/></graphics></trigger>
+      </toolspecific>
+    </transition>
+    <transition id="t_conf_vote_yes">
+      <name><text>Conf Call Scheduled (Voting)</text><graphics><offset x="2630" y="145"/></graphics></name>
+      <graphics><position x="2650" y="100"/><dimension x="40" y="40"/></graphics>
+    </transition>
+    <transition id="t_wait_thu_vote">
+      <name><text>Wait until Thursday 9 am (Voting)</text><graphics><offset x="2810" y="145"/></graphics></name>
+      <graphics><position x="2830" y="100"/><dimension x="40" y="40"/></graphics>
+      <toolspecific tool="WoPeD" version="1.0">
+        <trigger id="" type="202"><graphics><position x="2840" y="80"/><dimension x="24" y="22"/></graphics></trigger>
+      </toolspecific>
+    </transition>
+    <transition id="t_mod_conf_vote">
+      <name><text>Moderate Conference Call (Voting)</text><graphics><offset x="2990" y="145"/></graphics></name>
+      <graphics><position x="3010" y="100"/><dimension x="40" y="40"/></graphics>
+      <toolspecific tool="WoPeD" version="1.0">
+        <trigger id="" type="200"><graphics><position x="3020" y="80"/><dimension x="24" y="22"/></graphics></trigger>
+      </toolspecific>
+    </transition>
+
+    <!-- Collect Votes Branch 2 -->
+    <transition id="t_mod_email_vote">
+      <name><text>Moderate E-mail Discussion (Voting)</text><graphics><offset x="2450" y="285"/></graphics></name>
+      <graphics><position x="2470" y="240"/><dimension x="40" y="40"/></graphics>
+      <toolspecific tool="WoPeD" version="1.0">
+        <trigger id="" type="200"><graphics><position x="2480" y="220"/><dimension x="24" y="22"/></graphics></trigger>
+      </toolspecific>
+    </transition>
+    <transition id="t_timer_14d">
+      <name><text>14 Days Timer</text><graphics><offset x="2630" y="285"/></graphics></name>
+      <graphics><position x="2650" y="240"/><dimension x="40" y="40"/></graphics>
+      <toolspecific tool="WoPeD" version="1.0">
+        <trigger id="" type="202"><graphics><position x="2660" y="220"/><dimension x="24" y="22"/></graphics></trigger>
+      </toolspecific>
+    </transition>
+
+    <!-- Collect Votes Branch 3 -->
+    <transition id="t_delay_13d">
+      <name><text>Delay 13 Days</text><graphics><offset x="2450" y="405"/></graphics></name>
+      <graphics><position x="2470" y="360"/><dimension x="40" y="40"/></graphics>
+      <toolspecific tool="WoPeD" version="1.0">
+        <trigger id="" type="202"><graphics><position x="2480" y="340"/><dimension x="24" y="22"/></graphics></trigger>
+      </toolspecific>
+    </transition>
+    <transition id="t_warn_vote">
+      <name><text>E-mail Vote Deadline Warning</text><graphics><offset x="2630" y="405"/></graphics></name>
+      <graphics><position x="2650" y="360"/><dimension x="40" y="40"/></graphics>
+      <toolspecific tool="WoPeD" version="1.0">
+        <trigger id="" type="201"><graphics><position x="2660" y="340"/><dimension x="24" y="22"/></graphics></trigger>
+      </toolspecific>
+    </transition>
+    <transition id="t_delay_1d">
+      <name><text>Delay 1 Day</text><graphics><offset x="2810" y="405"/></graphics></name>
+      <graphics><position x="2830" y="360"/><dimension x="40" y="40"/></graphics>
+      <toolspecific tool="WoPeD" version="1.0">
+        <trigger id="" type="202"><graphics><position x="2840" y="340"/><dimension x="24" y="22"/></graphics></trigger>
+      </toolspecific>
+    </transition>
+
+    <!-- Collect Votes Branch 4: WOPED SUBPROCESS TRANSITION (Type 103) -->
+    <transition id="t_sub_vote_tally">
+      <name><text>Process Incoming Votes (Event Subprocess)</text><graphics><offset x="2520" y="545"/></graphics></name>
+      <graphics><position x="2560" y="500"/><dimension x="40" y="40"/></graphics>
+      <toolspecific tool="WoPeD" version="1.0">
+        <operator id="t_sub_vote_tally" type="103"/>
+      </toolspecific>
+    </transition>
+
+    <!-- Collect Votes 4-Way AND-Join -->
+    <transition id="t_join_vote">
+      <name><text>Join Collect Votes</text><graphics><offset x="3170" y="345"/></graphics></name>
+      <graphics><position x="3190" y="300"/><dimension x="40" y="40"/></graphics>
+      <toolspecific tool="WoPeD" version="1.0">
+        <operator id="t_join_vote" type="102"/>
+      </toolspecific>
+    </transition>
+
+    <!-- Prepare & Publish Results -->
+    <transition id="t_prepare_res">
+      <name><text>Prepare Results</text><graphics><offset x="3350" y="345"/></graphics></name>
+      <graphics><position x="3370" y="300"/><dimension x="40" y="40"/></graphics>
+      <toolspecific tool="WoPeD" version="1.0">
+        <trigger id="" type="200"><graphics><position x="3380" y="280"/><dimension x="24" y="22"/></graphics></trigger>
+      </toolspecific>
+    </transition>
+
+    <transition id="t_split_pub">
+      <name><text>Split Publish Results</text><graphics><offset x="3530" y="345"/></graphics></name>
+      <graphics><position x="3550" y="300"/><dimension x="40" y="40"/></graphics>
+      <toolspecific tool="WoPeD" version="1.0">
+        <operator id="t_split_pub" type="101"/>
+      </toolspecific>
+    </transition>
+
+    <transition id="t_post_res_web">
+      <name><text>Post Results on Web Site</text><graphics><offset x="3710" y="265"/></graphics></name>
+      <graphics><position x="3730" y="220"/><dimension x="40" y="40"/></graphics>
+      <toolspecific tool="WoPeD" version="1.0">
+        <trigger id="" type="200"><graphics><position x="3740" y="200"/><dimension x="24" y="22"/></graphics></trigger>
+      </toolspecific>
+    </transition>
+
+    <transition id="t_email_res">
+      <name><text>E-mail Results of Vote</text><graphics><offset x="3710" y="425"/></graphics></name>
+      <graphics><position x="3730" y="380"/><dimension x="40" y="40"/></graphics>
+      <toolspecific tool="WoPeD" version="1.0">
+        <trigger id="" type="201"><graphics><position x="3740" y="360"/><dimension x="24" y="22"/></graphics></trigger>
+      </toolspecific>
+    </transition>
+
+    <transition id="t_join_pub">
+      <name><text>Join Publish Results</text><graphics><offset x="3890" y="345"/></graphics></name>
+      <graphics><position x="3910" y="300"/><dimension x="40" y="40"/></graphics>
+      <toolspecific tool="WoPeD" version="1.0">
+        <operator id="t_join_pub" type="102"/>
+      </toolspecific>
+    </transition>
+
+    <!-- Post-Vote Decision Transitions -->
+    <transition id="t_enough_yes">
+      <name><text>Enough Members Voted (Yes)</text><graphics><offset x="4160" y="345"/></graphics></name>
+      <graphics><position x="4180" y="300"/><dimension x="40" y="40"/></graphics>
+    </transition>
+    <transition id="t_enough_no">
+      <name><text>Not Enough Votes (No)</text><graphics><offset x="4070" y="485"/></graphics></name>
+      <graphics><position x="4090" y="440"/><dimension x="40" y="40"/></graphics>
+    </transition>
+
+    <transition id="t_warned_no">
+      <name><text>Re-announce Vote with Warning</text><graphics><offset x="4160" y="625"/></graphics></name>
+      <graphics><position x="4180" y="580"/><dimension x="40" y="40"/></graphics>
+      <toolspecific tool="WoPeD" version="1.0">
+        <trigger id="" type="201"><graphics><position x="4190" y="560"/><dimension x="24" y="22"/></graphics></trigger>
+      </toolspecific>
+    </transition>
+    <transition id="t_warned_yes">
+      <name><text>Reduce Voting Members and Recalculate</text><graphics><offset x="4330" y="485"/></graphics></name>
+      <graphics><position x="4360" y="440"/><dimension x="40" y="40"/></graphics>
+      <toolspecific tool="WoPeD" version="1.0">
+        <trigger id="" type="200"><graphics><position x="4370" y="420"/><dimension x="24" y="22"/></graphics></trigger>
+      </toolspecific>
+    </transition>
+
+    <transition id="t_majority_ok">
+      <name><text>All Issues Have Majority (End)</text><graphics><offset x="4600" y="345"/></graphics></name>
+      <graphics><position x="4620" y="300"/><dimension x="40" y="40"/></graphics>
+    </transition>
+    <transition id="t_no_majority">
+      <name><text>Issues Without Majority</text><graphics><offset x="4430" y="485"/></graphics></name>
+      <graphics><position x="4450" y="440"/><dimension x="40" y="40"/></graphics>
+    </transition>
+
+    <transition id="t_2nd_no">
+      <name><text>Reduce to Two Solutions</text><graphics><offset x="4610" y="485"/></graphics></name>
+      <graphics><position x="4630" y="440"/><dimension x="40" y="40"/></graphics>
+      <toolspecific tool="WoPeD" version="1.0">
+        <trigger id="" type="200"><graphics><position x="4640" y="420"/><dimension x="24" y="22"/></graphics></trigger>
+      </toolspecific>
+    </transition>
+    <transition id="t_email_change_vote">
+      <name><text>E-mail Voters to Change Votes</text><graphics><offset x="4790" y="485"/></graphics></name>
+      <graphics><position x="4810" y="440"/><dimension x="40" y="40"/></graphics>
+      <toolspecific tool="WoPeD" version="1.0">
+        <trigger id="" type="201"><graphics><position x="4820" y="420"/><dimension x="24" y="22"/></graphics></trigger>
+      </toolspecific>
+    </transition>
+    <transition id="t_2nd_yes">
+      <name><text>2nd Time Failed (Restart Discussion)</text><graphics><offset x="4520" y="665"/></graphics></name>
+      <graphics><position x="4540" y="620"/><dimension x="40" y="40"/></graphics>
+    </transition>
+
+
+    <!-- ==================== ARCS (MAIN NET) ==================== -->
+    <arc id="a1" source="p_start" target="t_start_friday"><inscription><text>1</text></inscription></arc>
+    <arc id="a2" source="t_start_friday" target="p1"><inscription><text>1</text></inscription></arc>
+    <arc id="a3" source="p1" target="t_review_issues"><inscription><text>1</text></inscription></arc>
+    <arc id="a4" source="t_review_issues" target="p_ready_check"><inscription><text>1</text></inscription></arc>
+
+    <arc id="a5" source="p_ready_check" target="t_issues_not_ready"><inscription><text>1</text></inscription></arc>
+    <arc id="a6" source="t_issues_not_ready" target="p_end"><inscription><text>1</text></inscription></arc>
+    <arc id="a7" source="p_ready_check" target="t_issues_ready"><inscription><text>1</text></inscription></arc>
+    <arc id="a8" source="t_issues_ready" target="p_disc_loop"><inscription><text>1</text></inscription></arc>
+
+    <!-- Discussion Cycle -->
+    <arc id="a9" source="p_disc_loop" target="t_announce_disc"><inscription><text>1</text></inscription></arc>
+    <arc id="a10" source="t_announce_disc" target="p2"><inscription><text>1</text></inscription></arc>
+    <arc id="a11" source="p2" target="t_split_disc"><inscription><text>1</text></inscription></arc>
+
+    <arc id="a12" source="t_split_disc" target="p_d1_a"><inscription><text>1</text></inscription></arc>
+    <arc id="a13" source="p_d1_a" target="t_mod_email_disc"><inscription><text>1</text></inscription></arc>
+    <arc id="a14" source="t_mod_email_disc" target="p_d1_b"><inscription><text>1</text></inscription></arc>
+    <arc id="a15" source="p_d1_b" target="t_timer_7d"><inscription><text>1</text></inscription></arc>
+    <arc id="a16" source="t_timer_7d" target="p_d1_c"><inscription><text>1</text></inscription></arc>
+    <arc id="a17" source="p_d1_c" target="t_join_disc"><inscription><text>1</text></inscription></arc>
+
+    <arc id="a18" source="t_split_disc" target="p_d2_a"><inscription><text>1</text></inscription></arc>
+    <arc id="a19" source="p_d2_a" target="t_check_cal_disc"><inscription><text>1</text></inscription></arc>
+    <arc id="a20" source="t_check_cal_disc" target="p_d2_xor"><inscription><text>1</text></inscription></arc>
+    <arc id="a21" source="p_d2_xor" target="t_conf_disc_no"><inscription><text>1</text></inscription></arc>
+    <arc id="a22" source="t_conf_disc_no" target="p_d2_join"><inscription><text>1</text></inscription></arc>
+    <arc id="a23" source="p_d2_xor" target="t_conf_disc_yes"><inscription><text>1</text></inscription></arc>
+    <arc id="a24" source="t_conf_disc_yes" target="p_d2_b"><inscription><text>1</text></inscription></arc>
+    <arc id="a25" source="p_d2_b" target="t_wait_thu_disc"><inscription><text>1</text></inscription></arc>
+    <arc id="a26" source="t_wait_thu_disc" target="p_d2_c"><inscription><text>1</text></inscription></arc>
+    <arc id="a27" source="p_d2_c" target="t_mod_conf_disc"><inscription><text>1</text></inscription></arc>
+    <arc id="a28" source="t_mod_conf_disc" target="p_d2_join"><inscription><text>1</text></inscription></arc>
+    <arc id="a29" source="p_d2_join" target="t_join_disc"><inscription><text>1</text></inscription></arc>
+
+    <arc id="a30" source="t_split_disc" target="p_d3_a"><inscription><text>1</text></inscription></arc>
+    <arc id="a31" source="p_d3_a" target="t_delay_6d"><inscription><text>1</text></inscription></arc>
+    <arc id="a32" source="t_delay_6d" target="p_d3_b"><inscription><text>1</text></inscription></arc>
+    <arc id="a33" source="p_d3_b" target="t_warn_disc"><inscription><text>1</text></inscription></arc>
+    <arc id="a34" source="t_warn_disc" target="p_d3_c"><inscription><text>1</text></inscription></arc>
+    <arc id="a35" source="p_d3_c" target="t_join_disc"><inscription><text>1</text></inscription></arc>
+
+    <arc id="a36" source="t_join_disc" target="p_after_disc_join"><inscription><text>1</text></inscription></arc>
+    <arc id="a37" source="p_after_disc_join" target="t_eval_disc"><inscription><text>1</text></inscription></arc>
+    <arc id="a38" source="t_eval_disc" target="p_vote_announce_loop"><inscription><text>1</text></inscription></arc>
+
+    <!-- Announce & Collect Votes -->
+    <arc id="a39" source="p_vote_announce_loop" target="t_announce_vote"><inscription><text>1</text></inscription></arc>
+    <arc id="a40" source="t_announce_vote" target="p_collect_votes_loop"><inscription><text>1</text></inscription></arc>
+    <arc id="a41" source="p_collect_votes_loop" target="t_split_vote"><inscription><text>1</text></inscription></arc>
+
+    <!-- Vote Branch 1 -->
+    <arc id="a42" source="t_split_vote" target="p_v1_loop"><inscription><text>1</text></inscription></arc>
+    <arc id="a43" source="p_v1_loop" target="t_check_cal_vote"><inscription><text>1</text></inscription></arc>
+    <arc id="a44" source="t_check_cal_vote" target="p_v1_xor"><inscription><text>1</text></inscription></arc>
+    <arc id="a45" source="p_v1_xor" target="t_conf_vote_no"><inscription><text>1</text></inscription></arc>
+    <arc id="a46" source="t_conf_vote_no" target="p_v1_no"><inscription><text>1</text></inscription></arc>
+    <arc id="a47" source="p_v1_no" target="t_wait_mon_vote"><inscription><text>1</text></inscription></arc>
+    <arc id="a48" source="t_wait_mon_vote" target="p_v1_loop"><inscription><text>1</text></inscription></arc>
+    <arc id="a49" source="p_v1_xor" target="t_conf_vote_yes"><inscription><text>1</text></inscription></arc>
+    <arc id="a50" source="t_conf_vote_yes" target="p_v1_yes"><inscription><text>1</text></inscription></arc>
+    <arc id="a51" source="p_v1_yes" target="t_wait_thu_vote"><inscription><text>1</text></inscription></arc>
+    <arc id="a52" source="t_wait_thu_vote" target="p_v1_b"><inscription><text>1</text></inscription></arc>
+    <arc id="a53" source="p_v1_b" target="t_mod_conf_vote"><inscription><text>1</text></inscription></arc>
+    <arc id="a54" source="t_mod_conf_vote" target="p_v1_end"><inscription><text>1</text></inscription></arc>
+    <arc id="a55" source="p_v1_end" target="t_join_vote"><inscription><text>1</text></inscription></arc>
+
+    <!-- Vote Branch 2 -->
+    <arc id="a56" source="t_split_vote" target="p_v2_a"><inscription><text>1</text></inscription></arc>
+    <arc id="a57" source="p_v2_a" target="t_mod_email_vote"><inscription><text>1</text></inscription></arc>
+    <arc id="a58" source="t_mod_email_vote" target="p_v2_b"><inscription><text>1</text></inscription></arc>
+    <arc id="a59" source="p_v2_b" target="t_timer_14d"><inscription><text>1</text></inscription></arc>
+    <arc id="a60" source="t_timer_14d" target="p_v2_end"><inscription><text>1</text></inscription></arc>
+    <arc id="a61" source="p_v2_end" target="t_join_vote"><inscription><text>1</text></inscription></arc>
+
+    <!-- Vote Branch 3 -->
+    <arc id="a62" source="t_split_vote" target="p_v3_a"><inscription><text>1</text></inscription></arc>
+    <arc id="a63" source="p_v3_a" target="t_delay_13d"><inscription><text>1</text></inscription></arc>
+    <arc id="a64" source="t_delay_13d" target="p_v3_b"><inscription><text>1</text></inscription></arc>
+    <arc id="a65" source="p_v3_b" target="t_warn_vote"><inscription><text>1</text></inscription></arc>
+    <arc id="a66" source="t_warn_vote" target="p_v3_c"><inscription><text>1</text></inscription></arc>
+    <arc id="a67" source="p_v3_c" target="t_delay_1d"><inscription><text>1</text></inscription></arc>
+    <arc id="a68" source="t_delay_1d" target="p_v3_end"><inscription><text>1</text></inscription></arc>
+    <arc id="a69" source="p_v3_end" target="t_join_vote"><inscription><text>1</text></inscription></arc>
+
+    <!-- Vote Branch 4 (Subprocess Connection) -->
+    <arc id="a70" source="t_split_vote" target="p_v4_in"><inscription><text>1</text></inscription></arc>
+    <arc id="a71" source="p_v4_in" target="t_sub_vote_tally"><inscription><text>1</text></inscription></arc>
+    <arc id="a72" source="t_sub_vote_tally" target="p_v4_out"><inscription><text>1</text></inscription></arc>
+    <arc id="a73" source="p_v4_out" target="t_join_vote"><inscription><text>1</text></inscription></arc>
+
+    <!-- Prepare & Publish Results -->
+    <arc id="a74" source="t_join_vote" target="p_votes_collected"><inscription><text>1</text></inscription></arc>
+    <arc id="a75" source="p_votes_collected" target="t_prepare_res"><inscription><text>1</text></inscription></arc>
+    <arc id="a76" source="t_prepare_res" target="p_res_ready"><inscription><text>1</text></inscription></arc>
+    <arc id="a77" source="p_res_ready" target="t_split_pub"><inscription><text>1</text></inscription></arc>
+
+    <arc id="a78" source="t_split_pub" target="p_pub1_a"><inscription><text>1</text></inscription></arc>
+    <arc id="a79" source="p_pub1_a" target="t_post_res_web"><inscription><text>1</text></inscription></arc>
+    <arc id="a80" source="t_post_res_web" target="p_pub1_b"><inscription><text>1</text></inscription></arc>
+    <arc id="a81" source="p_pub1_b" target="t_join_pub"><inscription><text>1</text></inscription></arc>
+
+    <arc id="a82" source="t_split_pub" target="p_pub2_a"><inscription><text>1</text></inscription></arc>
+    <arc id="a83" source="p_pub2_a" target="t_email_res"><inscription><text>1</text></inscription></arc>
+    <arc id="a84" source="t_email_res" target="p_pub2_b"><inscription><text>1</text></inscription></arc>
+    <arc id="a85" source="p_pub2_b" target="t_join_pub"><inscription><text>1</text></inscription></arc>
+
+    <!-- Post-Vote Decisions & Loops -->
+    <arc id="a86" source="t_join_pub" target="p_enough_votes"><inscription><text>1</text></inscription></arc>
+    <arc id="a87" source="p_enough_votes" target="t_enough_yes"><inscription><text>1</text></inscription></arc>
+    <arc id="a88" source="t_enough_yes" target="p_majority_check"><inscription><text>1</text></inscription></arc>
+
+    <arc id="a89" source="p_enough_votes" target="t_enough_no"><inscription><text>1</text></inscription></arc>
+    <arc id="a90" source="t_enough_no" target="p_warned_check"><inscription><text>1</text></inscription></arc>
+
+    <arc id="a91" source="p_warned_check" target="t_warned_no"><inscription><text>1</text></inscription></arc>
+    <arc id="a92" source="t_warned_no" target="p_collect_votes_loop"><inscription><text>1</text></inscription></arc>
+
+    <arc id="a93" source="p_warned_check" target="t_warned_yes"><inscription><text>1</text></inscription></arc>
+    <arc id="a94" source="t_warned_yes" target="p_majority_check"><inscription><text>1</text></inscription></arc>
+
+    <arc id="a95" source="p_majority_check" target="t_majority_ok"><inscription><text>1</text></inscription></arc>
+    <arc id="a96" source="t_majority_ok" target="p_end"><inscription><text>1</text></inscription></arc>
+
+    <arc id="a97" source="p_majority_check" target="t_no_majority"><inscription><text>1</text></inscription></arc>
+    <arc id="a98" source="t_no_majority" target="p_2nd_time_check"><inscription><text>1</text></inscription></arc>
+
+    <arc id="a99" source="p_2nd_time_check" target="t_2nd_no"><inscription><text>1</text></inscription></arc>
+    <arc id="a100" source="t_2nd_no" target="p_reduce_step"><inscription><text>1</text></inscription></arc>
+    <arc id="a101" source="p_reduce_step" target="t_email_change_vote"><inscription><text>1</text></inscription></arc>
+    <arc id="a102" source="t_email_change_vote" target="p_vote_announce_loop"><inscription><text>1</text></inscription></arc>
+
+    <arc id="a103" source="p_2nd_time_check" target="t_2nd_yes"><inscription><text>1</text></inscription></arc>
+    <arc id="a104" source="t_2nd_yes" target="p_disc_loop"><inscription><text>1</text></inscription></arc>
+
+
+    <!-- =================================================================== -->
+    <!-- WOPED SUBPROCESS PAGE (linked via id="t_sub_vote_tally")            -->
+    <!-- =================================================================== -->
+    <page id="t_sub_vote_tally">
+      <name><text>Process Incoming Votes (Event Subprocess)</text></name>
+
+      <!-- Reference Places linking directly to p_v4_in and p_v4_out in Main Net -->
+      <referencePlace id="ref_p_v4_in" ref="p_v4_in">
+        <graphics><position x="60" y="200"/><dimension x="40" y="40"/></graphics>
+      </referencePlace>
+      <referencePlace id="ref_p_v4_out" ref="p_v4_out">
+        <graphics><position x="780" y="200"/><dimension x="40" y="40"/></graphics>
+      </referencePlace>
+
+      <!-- Internal Places of Subprocess -->
+      <place id="sp1">
+        <name><text>sp1</text><graphics><offset x="230" y="240"/></graphics></name>
+        <graphics><position x="240" y="200"/><dimension x="40" y="40"/></graphics>
+      </place>
+      <place id="sp2">
+        <name><text>sp2</text><graphics><offset x="410" y="240"/></graphics></name>
+        <graphics><position x="420" y="200"/><dimension x="40" y="40"/></graphics>
+      </place>
+      <place id="sp_decision">
+        <name><text>More Votes?</text><graphics><offset x="590" y="245"/></graphics></name>
+        <graphics><position x="600" y="200"/><dimension x="40" y="40"/></graphics>
+      </place>
+
+      <!-- Transitions of Subprocess -->
+      <transition id="st_receive_vote">
+        <name><text>Receive Vote</text><graphics><offset x="130" y="245"/></graphics></name>
+        <graphics><position x="150" y="200"/><dimension x="40" y="40"/></graphics>
+        <toolspecific tool="WoPeD" version="1.0">
+          <trigger id="" type="201"><graphics><position x="160" y="180"/><dimension x="24" y="22"/></graphics></trigger>
+        </toolspecific>
+      </transition>
+
+      <transition id="st_increment_tally">
+        <name><text>Increment Tally</text><graphics><offset x="310" y="245"/></graphics></name>
+        <graphics><position x="330" y="200"/><dimension x="40" y="40"/></graphics>
+        <toolspecific tool="WoPeD" version="1.0">
+          <trigger id="" type="200"><graphics><position x="340" y="180"/><dimension x="24" y="22"/></graphics></trigger>
+        </toolspecific>
+      </transition>
+
+      <transition id="st_post_status">
+        <name><text>Post Status on Web Site</text><graphics><offset x="490" y="245"/></graphics></name>
+        <graphics><position x="510" y="200"/><dimension x="40" y="40"/></graphics>
+        <toolspecific tool="WoPeD" version="1.0">
+          <trigger id="" type="200"><graphics><position x="520" y="180"/><dimension x="24" y="22"/></graphics></trigger>
+        </toolspecific>
+      </transition>
+
+      <transition id="st_more_votes">
+        <name><text>Wait for Next Vote</text><graphics><offset x="310" y="105"/></graphics></name>
+        <graphics><position x="330" y="60"/><dimension x="40" y="40"/></graphics>
+      </transition>
+
+      <transition id="st_close_tally">
+        <name><text>Complete Vote Collection</text><graphics><offset x="670" y="245"/></graphics></name>
+        <graphics><position x="690" y="200"/><dimension x="40" y="40"/></graphics>
+      </transition>
+
+      <!-- Arcs (Subprocess) -->
+      <arc id="sa1" source="ref_p_v4_in" target="st_receive_vote"><inscription><text>1</text></inscription></arc>
+      <arc id="sa2" source="st_receive_vote" target="sp1"><inscription><text>1</text></inscription></arc>
+      <arc id="sa3" source="sp1" target="st_increment_tally"><inscription><text>1</text></inscription></arc>
+      <arc id="sa4" source="st_increment_tally" target="sp2"><inscription><text>1</text></inscription></arc>
+      <arc id="sa5" source="sp2" target="st_post_status"><inscription><text>1</text></inscription></arc>
+      <arc id="sa6" source="st_post_status" target="sp_decision"><inscription><text>1</text></inscription></arc>
+      <arc id="sa7" source="sp_decision" target="st_more_votes"><inscription><text>1</text></inscription></arc>
+      <arc id="sa8" source="st_more_votes" target="ref_p_v4_in"><inscription><text>1</text></inscription></arc>
+      <arc id="sa9" source="sp_decision" target="st_close_tally"><inscription><text>1</text></inscription></arc>
+      <arc id="sa10" source="st_close_tally" target="ref_p_v4_out"><inscription><text>1</text></inscription></arc>
+    </page>
+
+  </net>
+</pnml>

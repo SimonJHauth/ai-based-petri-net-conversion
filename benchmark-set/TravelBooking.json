@@ -1,0 +1,1098 @@
+{
+  "id": "travel_booking_woped",
+  "name": "Travel Booking Process",
+  "places": [
+    {
+      "id": "p_start",
+      "name": "Start",
+      "position": {
+        "x": -60,
+        "y": 300
+      },
+      "tokens": 1,
+      "capacity": -1
+    },
+    {
+      "id": "p1",
+      "name": "p1",
+      "position": {
+        "x": 220,
+        "y": 300
+      },
+      "tokens": 0,
+      "capacity": -1
+    },
+    {
+      "id": "p2",
+      "name": "p2",
+      "position": {
+        "x": 400,
+        "y": 200
+      },
+      "tokens": 0,
+      "capacity": -1
+    },
+    {
+      "id": "p3",
+      "name": "p3",
+      "position": {
+        "x": 580,
+        "y": 200
+      },
+      "tokens": 0,
+      "capacity": -1
+    },
+    {
+      "id": "p4",
+      "name": "p4",
+      "position": {
+        "x": 760,
+        "y": 200
+      },
+      "tokens": 0,
+      "capacity": -1
+    },
+    {
+      "id": "p5",
+      "name": "p5",
+      "position": {
+        "x": 400,
+        "y": 400
+      },
+      "tokens": 0,
+      "capacity": -1
+    },
+    {
+      "id": "p6",
+      "name": "p6",
+      "position": {
+        "x": 580,
+        "y": 400
+      },
+      "tokens": 0,
+      "capacity": -1
+    },
+    {
+      "id": "p7",
+      "name": "p7",
+      "position": {
+        "x": 760,
+        "y": 400
+      },
+      "tokens": 0,
+      "capacity": -1
+    },
+    {
+      "id": "p8",
+      "name": "p8",
+      "position": {
+        "x": 940,
+        "y": 300
+      },
+      "tokens": 0,
+      "capacity": -1
+    },
+    {
+      "id": "p9",
+      "name": "p9",
+      "position": {
+        "x": 1120,
+        "y": 220
+      },
+      "tokens": 0,
+      "capacity": -1
+    },
+    {
+      "id": "p_event_gw",
+      "name": "Wait for Customer",
+      "position": {
+        "x": 1300,
+        "y": 300
+      },
+      "tokens": 0,
+      "capacity": -1
+    },
+    {
+      "id": "p10",
+      "name": "p10",
+      "position": {
+        "x": 1560,
+        "y": 100
+      },
+      "tokens": 0,
+      "capacity": -1
+    },
+    {
+      "id": "p_cancel_join",
+      "name": "p_cancel",
+      "position": {
+        "x": 1560,
+        "y": 200
+      },
+      "tokens": 0,
+      "capacity": -1
+    },
+    {
+      "id": "p_cc_loop",
+      "name": "Ready for CC",
+      "position": {
+        "x": 1480,
+        "y": 340
+      },
+      "tokens": 0,
+      "capacity": -1
+    },
+    {
+      "id": "p_cc_check",
+      "name": "CC Requested",
+      "position": {
+        "x": 1660,
+        "y": 360
+      },
+      "tokens": 0,
+      "capacity": -1
+    },
+    {
+      "id": "p_book_loop",
+      "name": "Ready to Book",
+      "position": {
+        "x": 1840,
+        "y": 340
+      },
+      "tokens": 0,
+      "capacity": -1
+    },
+    {
+      "id": "p11",
+      "name": "p11",
+      "position": {
+        "x": 2020,
+        "y": 300
+      },
+      "tokens": 0,
+      "capacity": -1
+    },
+    {
+      "id": "p12",
+      "name": "p12",
+      "position": {
+        "x": 2200,
+        "y": 300
+      },
+      "tokens": 0,
+      "capacity": -1
+    },
+    {
+      "id": "p13",
+      "name": "p13",
+      "position": {
+        "x": 2020,
+        "y": 500
+      },
+      "tokens": 0,
+      "capacity": -1
+    },
+    {
+      "id": "p14",
+      "name": "p14",
+      "position": {
+        "x": 2200,
+        "y": 500
+      },
+      "tokens": 0,
+      "capacity": -1
+    },
+    {
+      "id": "p_book_eval",
+      "name": "Booking Result",
+      "position": {
+        "x": 2380,
+        "y": 400
+      },
+      "tokens": 0,
+      "capacity": -1
+    },
+    {
+      "id": "p_be1",
+      "name": "p_be1",
+      "position": {
+        "x": 2560,
+        "y": 560
+      },
+      "tokens": 0,
+      "capacity": -1
+    },
+    {
+      "id": "p_be2",
+      "name": "p_be2",
+      "position": {
+        "x": 2740,
+        "y": 560
+      },
+      "tokens": 0,
+      "capacity": -1
+    },
+    {
+      "id": "p_be_retry",
+      "name": "Retry Booking?",
+      "position": {
+        "x": 2940,
+        "y": 560
+      },
+      "tokens": 0,
+      "capacity": -1
+    },
+    {
+      "id": "p_pay_ready",
+      "name": "Ready to Charge",
+      "position": {
+        "x": 2560,
+        "y": 400
+      },
+      "tokens": 0,
+      "capacity": -1
+    },
+    {
+      "id": "p_pay_eval",
+      "name": "Payment Result",
+      "position": {
+        "x": 2740,
+        "y": 400
+      },
+      "tokens": 0,
+      "capacity": -1
+    },
+    {
+      "id": "p_pe1",
+      "name": "p_pe1",
+      "position": {
+        "x": 2920,
+        "y": 480
+      },
+      "tokens": 0,
+      "capacity": -1
+    },
+    {
+      "id": "p_pe2",
+      "name": "p_pe2",
+      "position": {
+        "x": 3100,
+        "y": 480
+      },
+      "tokens": 0,
+      "capacity": -1
+    },
+    {
+      "id": "p_pe_retry",
+      "name": "Retry Payment?",
+      "position": {
+        "x": 3280,
+        "y": 480
+      },
+      "tokens": 0,
+      "capacity": -1
+    },
+    {
+      "id": "p_end",
+      "name": "End",
+      "position": {
+        "x": 3480,
+        "y": 300
+      },
+      "tokens": 0,
+      "capacity": -1
+    }
+  ],
+  "transitions": [
+    {
+      "id": "t_start",
+      "name": "Receive Customer Flight and Hotel Request",
+      "position": {
+        "x": 100,
+        "y": 300
+      }
+    },
+    {
+      "id": "t_search_flight",
+      "name": "Search Flights",
+      "position": {
+        "x": 490,
+        "y": 200
+      }
+    },
+    {
+      "id": "t_eval_flight",
+      "name": "Evaluate Flights",
+      "position": {
+        "x": 670,
+        "y": 200
+      }
+    },
+    {
+      "id": "t_search_hotel",
+      "name": "Search Hotel Rooms",
+      "position": {
+        "x": 490,
+        "y": 400
+      }
+    },
+    {
+      "id": "t_eval_hotel",
+      "name": "Evaluate Hotel Rooms",
+      "position": {
+        "x": 670,
+        "y": 400
+      }
+    },
+    {
+      "id": "t_package",
+      "name": "Package Alternatives",
+      "position": {
+        "x": 1030,
+        "y": 300
+      }
+    },
+    {
+      "id": "t_present",
+      "name": "Present Alternatives to Customer",
+      "position": {
+        "x": 1180,
+        "y": 340
+      }
+    },
+    {
+      "id": "t_timeout_24h",
+      "name": "24 Hours Timeout",
+      "position": {
+        "x": 1390,
+        "y": 100
+      }
+    },
+    {
+      "id": "t_notify_restart",
+      "name": "Notify Customer to Start Again",
+      "position": {
+        "x": 1700,
+        "y": 100
+      }
+    },
+    {
+      "id": "t_cancel_req",
+      "name": "Receive Cancel Request",
+      "position": {
+        "x": 1390,
+        "y": 200
+      }
+    },
+    {
+      "id": "t_update_cancel",
+      "name": "Update Customer Record (Cancelled)",
+      "position": {
+        "x": 1750,
+        "y": 200
+      }
+    },
+    {
+      "id": "t_select",
+      "name": "Customer Makes Selection",
+      "position": {
+        "x": 1390,
+        "y": 400
+      }
+    },
+    {
+      "id": "t_req_cc",
+      "name": "Request Credit Card Info",
+      "position": {
+        "x": 1570,
+        "y": 400
+      }
+    },
+    {
+      "id": "t_cc_timeout",
+      "name": "CC 24 Hours Timeout",
+      "position": {
+        "x": 1660,
+        "y": 260
+      }
+    },
+    {
+      "id": "t_cc_received",
+      "name": "Credit Card Info Received",
+      "position": {
+        "x": 1750,
+        "y": 400
+      }
+    },
+    {
+      "id": "t_book_flight",
+      "name": "Book Flight",
+      "position": {
+        "x": 2110,
+        "y": 300
+      }
+    },
+    {
+      "id": "t_book_hotel",
+      "name": "Book Hotel",
+      "position": {
+        "x": 2110,
+        "y": 500
+      }
+    },
+    {
+      "id": "t_book_ok",
+      "name": "Booking Succeeded",
+      "position": {
+        "x": 2460,
+        "y": 380
+      }
+    },
+    {
+      "id": "t_book_err",
+      "name": "Booking Error",
+      "position": {
+        "x": 2470,
+        "y": 600
+      }
+    },
+    {
+      "id": "t_be_cancel_f",
+      "name": "Cancel Flight (Booking Error)",
+      "position": {
+        "x": 2650,
+        "y": 600
+      }
+    },
+    {
+      "id": "t_be_cancel_h",
+      "name": "Cancel Hotel (Booking Error)",
+      "position": {
+        "x": 2830,
+        "y": 600
+      }
+    },
+    {
+      "id": "t_be_retry_no",
+      "name": "Retry Booking (Limit Not Exceeded)",
+      "position": {
+        "x": 2380,
+        "y": 680
+      }
+    },
+    {
+      "id": "t_be_retry_yes",
+      "name": "Notify Customer Failed Booking",
+      "position": {
+        "x": 3100,
+        "y": 600
+      }
+    },
+    {
+      "id": "t_charge_cc",
+      "name": "Charge Credit Card",
+      "position": {
+        "x": 2640,
+        "y": 380
+      }
+    },
+    {
+      "id": "t_pay_ok",
+      "name": "Payment Succeeded",
+      "position": {
+        "x": 2920,
+        "y": 300
+      }
+    },
+    {
+      "id": "t_pay_err",
+      "name": "Credit Card Error",
+      "position": {
+        "x": 2830,
+        "y": 480
+      }
+    },
+    {
+      "id": "t_pe_cancel_f",
+      "name": "Cancel Flight (Payment Error)",
+      "position": {
+        "x": 3010,
+        "y": 480
+      }
+    },
+    {
+      "id": "t_pe_cancel_h",
+      "name": "Cancel Hotel (Payment Error)",
+      "position": {
+        "x": 3190,
+        "y": 480
+      }
+    },
+    {
+      "id": "t_pe_retry_no",
+      "name": "Retry CC (Limit Not Exceeded)",
+      "position": {
+        "x": 2380,
+        "y": 760
+      }
+    },
+    {
+      "id": "t_pe_retry_yes",
+      "name": "Notify Customer Invalid Credit Card",
+      "position": {
+        "x": 3370,
+        "y": 380
+      }
+    }
+  ],
+  "operators": [
+    {
+      "id": "t_split_search",
+      "name": "Split Search",
+      "position": {
+        "x": 310,
+        "y": 300
+      },
+      "operatorType": "and-split"
+    },
+    {
+      "id": "t_join_search",
+      "name": "Join Search",
+      "position": {
+        "x": 850,
+        "y": 300
+      },
+      "operatorType": "and-join"
+    },
+    {
+      "id": "t_split_book",
+      "name": "Split Booking",
+      "position": {
+        "x": 1930,
+        "y": 400
+      },
+      "operatorType": "and-split"
+    },
+    {
+      "id": "t_join_book",
+      "name": "Join Booking",
+      "position": {
+        "x": 2290,
+        "y": 400
+      },
+      "operatorType": "and-join"
+    }
+  ],
+  "subProcesses": [],
+  "arcs": [
+    {
+      "id": "a1",
+      "sourceId": "p_start",
+      "targetId": "t_start",
+      "weight": 1,
+      "waypoints": []
+    },
+    {
+      "id": "a2",
+      "sourceId": "t_start",
+      "targetId": "p1",
+      "weight": 1,
+      "waypoints": []
+    },
+    {
+      "id": "a3",
+      "sourceId": "p1",
+      "targetId": "t_split_search",
+      "weight": 1,
+      "waypoints": []
+    },
+    {
+      "id": "a4",
+      "sourceId": "t_split_search",
+      "targetId": "p2",
+      "weight": 1,
+      "waypoints": []
+    },
+    {
+      "id": "a5",
+      "sourceId": "p2",
+      "targetId": "t_search_flight",
+      "weight": 1,
+      "waypoints": []
+    },
+    {
+      "id": "a6",
+      "sourceId": "t_search_flight",
+      "targetId": "p3",
+      "weight": 1,
+      "waypoints": []
+    },
+    {
+      "id": "a7",
+      "sourceId": "p3",
+      "targetId": "t_eval_flight",
+      "weight": 1,
+      "waypoints": []
+    },
+    {
+      "id": "a8",
+      "sourceId": "t_eval_flight",
+      "targetId": "p4",
+      "weight": 1,
+      "waypoints": []
+    },
+    {
+      "id": "a9",
+      "sourceId": "p4",
+      "targetId": "t_join_search",
+      "weight": 1,
+      "waypoints": []
+    },
+    {
+      "id": "a10",
+      "sourceId": "t_split_search",
+      "targetId": "p5",
+      "weight": 1,
+      "waypoints": []
+    },
+    {
+      "id": "a11",
+      "sourceId": "p5",
+      "targetId": "t_search_hotel",
+      "weight": 1,
+      "waypoints": []
+    },
+    {
+      "id": "a12",
+      "sourceId": "t_search_hotel",
+      "targetId": "p6",
+      "weight": 1,
+      "waypoints": []
+    },
+    {
+      "id": "a13",
+      "sourceId": "p6",
+      "targetId": "t_eval_hotel",
+      "weight": 1,
+      "waypoints": []
+    },
+    {
+      "id": "a14",
+      "sourceId": "t_eval_hotel",
+      "targetId": "p7",
+      "weight": 1,
+      "waypoints": []
+    },
+    {
+      "id": "a15",
+      "sourceId": "p7",
+      "targetId": "t_join_search",
+      "weight": 1,
+      "waypoints": []
+    },
+    {
+      "id": "a16",
+      "sourceId": "t_join_search",
+      "targetId": "p8",
+      "weight": 1,
+      "waypoints": []
+    },
+    {
+      "id": "a17",
+      "sourceId": "p8",
+      "targetId": "t_package",
+      "weight": 1,
+      "waypoints": []
+    },
+    {
+      "id": "a18",
+      "sourceId": "t_package",
+      "targetId": "p9",
+      "weight": 1,
+      "waypoints": []
+    },
+    {
+      "id": "a19",
+      "sourceId": "p9",
+      "targetId": "t_present",
+      "weight": 1,
+      "waypoints": []
+    },
+    {
+      "id": "a20",
+      "sourceId": "t_present",
+      "targetId": "p_event_gw",
+      "weight": 1,
+      "waypoints": []
+    },
+    {
+      "id": "a21",
+      "sourceId": "p_event_gw",
+      "targetId": "t_timeout_24h",
+      "weight": 1,
+      "waypoints": []
+    },
+    {
+      "id": "a22",
+      "sourceId": "t_timeout_24h",
+      "targetId": "p10",
+      "weight": 1,
+      "waypoints": []
+    },
+    {
+      "id": "a23",
+      "sourceId": "p10",
+      "targetId": "t_notify_restart",
+      "weight": 1,
+      "waypoints": []
+    },
+    {
+      "id": "a24",
+      "sourceId": "t_notify_restart",
+      "targetId": "p_cancel_join",
+      "weight": 1,
+      "waypoints": []
+    },
+    {
+      "id": "a25",
+      "sourceId": "p_event_gw",
+      "targetId": "t_cancel_req",
+      "weight": 1,
+      "waypoints": []
+    },
+    {
+      "id": "a26",
+      "sourceId": "t_cancel_req",
+      "targetId": "p_cancel_join",
+      "weight": 1,
+      "waypoints": []
+    },
+    {
+      "id": "a27",
+      "sourceId": "p_cancel_join",
+      "targetId": "t_update_cancel",
+      "weight": 1,
+      "waypoints": []
+    },
+    {
+      "id": "a28",
+      "sourceId": "t_update_cancel",
+      "targetId": "p_end",
+      "weight": 1,
+      "waypoints": []
+    },
+    {
+      "id": "a29",
+      "sourceId": "p_event_gw",
+      "targetId": "t_select",
+      "weight": 1,
+      "waypoints": []
+    },
+    {
+      "id": "a30",
+      "sourceId": "t_select",
+      "targetId": "p_cc_loop",
+      "weight": 1,
+      "waypoints": []
+    },
+    {
+      "id": "a31",
+      "sourceId": "p_cc_loop",
+      "targetId": "t_req_cc",
+      "weight": 1,
+      "waypoints": []
+    },
+    {
+      "id": "a32",
+      "sourceId": "t_req_cc",
+      "targetId": "p_cc_check",
+      "weight": 1,
+      "waypoints": []
+    },
+    {
+      "id": "a33",
+      "sourceId": "p_cc_check",
+      "targetId": "t_cc_timeout",
+      "weight": 1,
+      "waypoints": []
+    },
+    {
+      "id": "a34",
+      "sourceId": "t_cc_timeout",
+      "targetId": "p10",
+      "weight": 1,
+      "waypoints": []
+    },
+    {
+      "id": "a35",
+      "sourceId": "p_cc_check",
+      "targetId": "t_cc_received",
+      "weight": 1,
+      "waypoints": []
+    },
+    {
+      "id": "a36",
+      "sourceId": "t_cc_received",
+      "targetId": "p_book_loop",
+      "weight": 1,
+      "waypoints": []
+    },
+    {
+      "id": "a37",
+      "sourceId": "p_book_loop",
+      "targetId": "t_split_book",
+      "weight": 1,
+      "waypoints": []
+    },
+    {
+      "id": "a38",
+      "sourceId": "t_split_book",
+      "targetId": "p11",
+      "weight": 1,
+      "waypoints": []
+    },
+    {
+      "id": "a39",
+      "sourceId": "p11",
+      "targetId": "t_book_flight",
+      "weight": 1,
+      "waypoints": []
+    },
+    {
+      "id": "a40",
+      "sourceId": "t_book_flight",
+      "targetId": "p12",
+      "weight": 1,
+      "waypoints": []
+    },
+    {
+      "id": "a41",
+      "sourceId": "p12",
+      "targetId": "t_join_book",
+      "weight": 1,
+      "waypoints": []
+    },
+    {
+      "id": "a42",
+      "sourceId": "t_split_book",
+      "targetId": "p13",
+      "weight": 1,
+      "waypoints": []
+    },
+    {
+      "id": "a43",
+      "sourceId": "p13",
+      "targetId": "t_book_hotel",
+      "weight": 1,
+      "waypoints": []
+    },
+    {
+      "id": "a44",
+      "sourceId": "t_book_hotel",
+      "targetId": "p14",
+      "weight": 1,
+      "waypoints": []
+    },
+    {
+      "id": "a45",
+      "sourceId": "p14",
+      "targetId": "t_join_book",
+      "weight": 1,
+      "waypoints": []
+    },
+    {
+      "id": "a46",
+      "sourceId": "t_join_book",
+      "targetId": "p_book_eval",
+      "weight": 1,
+      "waypoints": []
+    },
+    {
+      "id": "a47",
+      "sourceId": "p_book_eval",
+      "targetId": "t_book_ok",
+      "weight": 1,
+      "waypoints": []
+    },
+    {
+      "id": "a48",
+      "sourceId": "t_book_ok",
+      "targetId": "p_pay_ready",
+      "weight": 1,
+      "waypoints": []
+    },
+    {
+      "id": "a49",
+      "sourceId": "p_book_eval",
+      "targetId": "t_book_err",
+      "weight": 1,
+      "waypoints": []
+    },
+    {
+      "id": "a50",
+      "sourceId": "t_book_err",
+      "targetId": "p_be1",
+      "weight": 1,
+      "waypoints": []
+    },
+    {
+      "id": "a51",
+      "sourceId": "p_be1",
+      "targetId": "t_be_cancel_f",
+      "weight": 1,
+      "waypoints": []
+    },
+    {
+      "id": "a52",
+      "sourceId": "t_be_cancel_f",
+      "targetId": "p_be2",
+      "weight": 1,
+      "waypoints": []
+    },
+    {
+      "id": "a53",
+      "sourceId": "p_be2",
+      "targetId": "t_be_cancel_h",
+      "weight": 1,
+      "waypoints": []
+    },
+    {
+      "id": "a54",
+      "sourceId": "t_be_cancel_h",
+      "targetId": "p_be_retry",
+      "weight": 1,
+      "waypoints": []
+    },
+    {
+      "id": "a55",
+      "sourceId": "p_be_retry",
+      "targetId": "t_be_retry_no",
+      "weight": 1,
+      "waypoints": []
+    },
+    {
+      "id": "a56",
+      "sourceId": "t_be_retry_no",
+      "targetId": "p_book_loop",
+      "weight": 1,
+      "waypoints": []
+    },
+    {
+      "id": "a57",
+      "sourceId": "p_be_retry",
+      "targetId": "t_be_retry_yes",
+      "weight": 1,
+      "waypoints": []
+    },
+    {
+      "id": "a58",
+      "sourceId": "t_be_retry_yes",
+      "targetId": "p_end",
+      "weight": 1,
+      "waypoints": []
+    },
+    {
+      "id": "a59",
+      "sourceId": "p_pay_ready",
+      "targetId": "t_charge_cc",
+      "weight": 1,
+      "waypoints": []
+    },
+    {
+      "id": "a60",
+      "sourceId": "t_charge_cc",
+      "targetId": "p_pay_eval",
+      "weight": 1,
+      "waypoints": []
+    },
+    {
+      "id": "a61",
+      "sourceId": "p_pay_eval",
+      "targetId": "t_pay_ok",
+      "weight": 1,
+      "waypoints": []
+    },
+    {
+      "id": "a62",
+      "sourceId": "t_pay_ok",
+      "targetId": "p_end",
+      "weight": 1,
+      "waypoints": []
+    },
+    {
+      "id": "a63",
+      "sourceId": "p_pay_eval",
+      "targetId": "t_pay_err",
+      "weight": 1,
+      "waypoints": []
+    },
+    {
+      "id": "a64",
+      "sourceId": "t_pay_err",
+      "targetId": "p_pe1",
+      "weight": 1,
+      "waypoints": []
+    },
+    {
+      "id": "a65",
+      "sourceId": "p_pe1",
+      "targetId": "t_pe_cancel_f",
+      "weight": 1,
+      "waypoints": []
+    },
+    {
+      "id": "a66",
+      "sourceId": "t_pe_cancel_f",
+      "targetId": "p_pe2",
+      "weight": 1,
+      "waypoints": []
+    },
+    {
+      "id": "a67",
+      "sourceId": "p_pe2",
+      "targetId": "t_pe_cancel_h",
+      "weight": 1,
+      "waypoints": []
+    },
+    {
+      "id": "a68",
+      "sourceId": "t_pe_cancel_h",
+      "targetId": "p_pe_retry",
+      "weight": 1,
+      "waypoints": []
+    },
+    {
+      "id": "a69",
+      "sourceId": "p_pe_retry",
+      "targetId": "t_pe_retry_no",
+      "weight": 1,
+      "waypoints": []
+    },
+    {
+      "id": "a70",
+      "sourceId": "t_pe_retry_no",
+      "targetId": "p_cc_loop",
+      "weight": 1,
+      "waypoints": []
+    },
+    {
+      "id": "a71",
+      "sourceId": "p_pe_retry",
+      "targetId": "t_pe_retry_yes",
+      "weight": 1,
+      "waypoints": []
+    },
+    {
+      "id": "a72",
+      "sourceId": "t_pe_retry_yes",
+      "targetId": "p_end",
+      "weight": 1,
+      "waypoints": []
+    }
+  ],
+  "metadata": {
+    "exportedAt": "2026-12-07T09:51:51.160Z",
+    "format": "woped-next",
+    "version": "1.0"
+  }
+}

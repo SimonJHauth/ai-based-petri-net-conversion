@@ -1,0 +1,357 @@
+{
+  "id": "noID",
+  "name": "noID",
+  "places": [
+    {
+      "id": "p1",
+      "name": "start",
+      "position": {
+        "x": 30,
+        "y": 190
+      },
+      "tokens": 1,
+      "capacity": -1
+    },
+    {
+      "id": "p2",
+      "name": "p1",
+      "position": {
+        "x": 140,
+        "y": 120
+      },
+      "tokens": 0,
+      "capacity": -1
+    },
+    {
+      "id": "p3",
+      "name": "p2",
+      "position": {
+        "x": 140,
+        "y": 260
+      },
+      "tokens": 0,
+      "capacity": -1
+    },
+    {
+      "id": "p4",
+      "name": "p3",
+      "position": {
+        "x": 260,
+        "y": 120
+      },
+      "tokens": 0,
+      "capacity": -1
+    },
+    {
+      "id": "p5",
+      "name": "p4",
+      "position": {
+        "x": 260,
+        "y": 260
+      },
+      "tokens": 0,
+      "capacity": -1
+    },
+    {
+      "id": "p6",
+      "name": "p6",
+      "position": {
+        "x": 370,
+        "y": 190
+      },
+      "tokens": 0,
+      "capacity": -1
+    },
+    {
+      "id": "p7",
+      "name": "p7",
+      "position": {
+        "x": 561,
+        "y": 118
+      },
+      "tokens": 0,
+      "capacity": -1
+    },
+    {
+      "id": "p8",
+      "name": "p8",
+      "position": {
+        "x": 561,
+        "y": 258
+      },
+      "tokens": 0,
+      "capacity": -1
+    },
+    {
+      "id": "p9",
+      "name": "p9",
+      "position": {
+        "x": 681,
+        "y": 188
+      },
+      "tokens": 0,
+      "capacity": -1
+    },
+    {
+      "id": "p10",
+      "name": "end",
+      "position": {
+        "x": 801,
+        "y": 188
+      },
+      "tokens": 0,
+      "capacity": -1
+    },
+    {
+      "id": "p11",
+      "name": "p11",
+      "position": {
+        "x": 440,
+        "y": 90
+      },
+      "tokens": 0,
+      "capacity": -1
+    }
+  ],
+  "transitions": [
+    {
+      "id": "t6",
+      "name": "pay",
+      "position": {
+        "x": 621,
+        "y": 118
+      }
+    },
+    {
+      "id": "t7",
+      "name": "send letter",
+      "position": {
+        "x": 621,
+        "y": 258
+      }
+    },
+    {
+      "id": "t8",
+      "name": "file",
+      "position": {
+        "x": 741,
+        "y": 188
+      }
+    },
+    {
+      "id": "t9",
+      "name": "redo",
+      "position": {
+        "x": 370,
+        "y": 90
+      }
+    },
+    {
+      "id": "t2",
+      "name": "contact client",
+      "position": {
+        "x": 200,
+        "y": 120
+      }
+    },
+    {
+      "id": "t3",
+      "name": "contact department",
+      "position": {
+        "x": 200,
+        "y": 260
+      }
+    }
+  ],
+  "operators": [
+    {
+      "id": "t4",
+      "name": "collect",
+      "position": {
+        "x": 310,
+        "y": 190
+      },
+      "operatorType": "and-join"
+    },
+    {
+      "id": "t5",
+      "name": "check",
+      "position": {
+        "x": 501,
+        "y": 188
+      },
+      "operatorType": "xor-split"
+    },
+    {
+      "id": "t1",
+      "name": "register",
+      "position": {
+        "x": 90,
+        "y": 190
+      },
+      "operatorType": "and-split"
+    }
+  ],
+  "subProcesses": [],
+  "arcs": [
+    {
+      "id": "a11",
+      "sourceId": "t9",
+      "targetId": "p6",
+      "weight": 1,
+      "waypoints": []
+    },
+    {
+      "id": "a10",
+      "sourceId": "t7",
+      "targetId": "p9",
+      "weight": 1,
+      "waypoints": []
+    },
+    {
+      "id": "a12",
+      "sourceId": "p8",
+      "targetId": "t7",
+      "weight": 1,
+      "waypoints": []
+    },
+    {
+      "id": "a1",
+      "sourceId": "p9",
+      "targetId": "t8",
+      "weight": 1,
+      "waypoints": []
+    },
+    {
+      "id": "a2",
+      "sourceId": "t8",
+      "targetId": "p10",
+      "weight": 1,
+      "waypoints": []
+    },
+    {
+      "id": "a3",
+      "sourceId": "p2",
+      "targetId": "t2",
+      "weight": 1,
+      "waypoints": []
+    },
+    {
+      "id": "a4",
+      "sourceId": "p7",
+      "targetId": "t6",
+      "weight": 1,
+      "waypoints": []
+    },
+    {
+      "id": "a5",
+      "sourceId": "p3",
+      "targetId": "t3",
+      "weight": 1,
+      "waypoints": []
+    },
+    {
+      "id": "a6",
+      "sourceId": "t6",
+      "targetId": "p9",
+      "weight": 1,
+      "waypoints": []
+    },
+    {
+      "id": "a7",
+      "sourceId": "t3",
+      "targetId": "p5",
+      "weight": 1,
+      "waypoints": []
+    },
+    {
+      "id": "a8",
+      "sourceId": "t2",
+      "targetId": "p4",
+      "weight": 1,
+      "waypoints": []
+    },
+    {
+      "id": "a9",
+      "sourceId": "p11",
+      "targetId": "t9",
+      "weight": 1,
+      "waypoints": []
+    },
+    {
+      "id": "a22",
+      "sourceId": "t4",
+      "targetId": "p6",
+      "weight": 1,
+      "waypoints": []
+    },
+    {
+      "id": "a24",
+      "sourceId": "p5",
+      "targetId": "t4",
+      "weight": 1,
+      "waypoints": []
+    },
+    {
+      "id": "a20",
+      "sourceId": "p4",
+      "targetId": "t4",
+      "weight": 1,
+      "waypoints": []
+    },
+    {
+      "id": "a26",
+      "sourceId": "p6",
+      "targetId": "t5",
+      "weight": 1,
+      "waypoints": []
+    },
+    {
+      "id": "a28",
+      "sourceId": "t5",
+      "targetId": "p8",
+      "weight": 1,
+      "waypoints": []
+    },
+    {
+      "id": "a32",
+      "sourceId": "t5",
+      "targetId": "p7",
+      "weight": 1,
+      "waypoints": []
+    },
+    {
+      "id": "a38",
+      "sourceId": "t5",
+      "targetId": "p11",
+      "weight": 1,
+      "waypoints": []
+    },
+    {
+      "id": "a16",
+      "sourceId": "t1",
+      "targetId": "p2",
+      "weight": 1,
+      "waypoints": []
+    },
+    {
+      "id": "a18",
+      "sourceId": "p1",
+      "targetId": "t1",
+      "weight": 1,
+      "waypoints": []
+    },
+    {
+      "id": "a14",
+      "sourceId": "t1",
+      "targetId": "p3",
+      "weight": 1,
+      "waypoints": []
+    }
+  ],
+  "metadata": {
+    "exportedAt": "2026-12-07T09:31:35.860Z",
+    "format": "woped-next",
+    "version": "1.0"
+  }
+}

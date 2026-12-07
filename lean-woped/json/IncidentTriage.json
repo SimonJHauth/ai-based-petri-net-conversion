@@ -1,0 +1,103 @@
+{
+  "id": "proc_06_it_incident_triage",
+  "name": "IT Incident Triage and Diagnostics",
+  "places": [
+    {
+      "id": "p_start",
+      "name": "Ticket Received",
+      "position": { "x": 80, "y": 200 },
+      "tokens": 1,
+      "capacity": -1
+    },
+    {
+      "id": "p_loop_entry",
+      "name": "Ready for Diagnosis",
+      "position": { "x": 360, "y": 200 },
+      "tokens": 0,
+      "capacity": -1
+    },
+    {
+      "id": "p_diagnosed",
+      "name": "Diagnosis Complete",
+      "position": { "x": 640, "y": 200 },
+      "tokens": 0,
+      "capacity": -1
+    },
+    {
+      "id": "p_retry_wait",
+      "name": "p_retry_wait",
+      "position": { "x": 500, "y": 340 },
+      "tokens": 0,
+      "capacity": -1
+    },
+    {
+      "id": "p_resolved",
+      "name": "Root Cause Identified",
+      "position": { "x": 920, "y": 200 },
+      "tokens": 0,
+      "capacity": -1
+    },
+    {
+      "id": "p_end",
+      "name": "Ticket Closed",
+      "position": { "x": 1200, "y": 200 },
+      "tokens": 0,
+      "capacity": -1
+    }
+  ],
+  "transitions": [
+    {
+      "id": "t_log_ticket",
+      "name": "Log Incident",
+      "position": { "x": 220, "y": 200 }
+    },
+    {
+      "id": "t_run_diag",
+      "name": "Run System Diagnostics",
+      "position": { "x": 500, "y": 200 }
+    },
+    {
+      "id": "t_silent_repeat",
+      "name": "",
+      "position": { "x": 640, "y": 340 }
+    },
+    {
+      "id": "t_silent_exit",
+      "name": "",
+      "position": { "x": 780, "y": 200 }
+    },
+    {
+      "id": "t_close_ticket",
+      "name": "Apply Fix and Close",
+      "position": { "x": 1060, "y": 200 }
+    }
+  ],
+  "operators": [
+    {
+      "id": "op_loop_join",
+      "name": "Merge Diagnosis Attempt",
+      "position": { "x": 360, "y": 270 },
+      "operatorType": "xor-join"
+    }
+  ],
+  "subProcesses": [],
+  "arcs": [
+    { "id": "a1", "sourceId": "p_start", "targetId": "t_log_ticket", "weight": 1, "waypoints": [] },
+    { "id": "a2", "sourceId": "t_log_ticket", "targetId": "p_loop_entry", "weight": 1, "waypoints": [] },
+    { "id": "a3", "sourceId": "p_loop_entry", "targetId": "t_run_diag", "weight": 1, "waypoints": [] },
+    { "id": "a4", "sourceId": "t_run_diag", "targetId": "p_diagnosed", "weight": 1, "waypoints": [] },
+    { "id": "a5", "sourceId": "p_diagnosed", "targetId": "t_silent_exit", "weight": 1, "waypoints": [] },
+    { "id": "a6", "sourceId": "t_silent_exit", "targetId": "p_resolved", "weight": 1, "waypoints": [] },
+    { "id": "a7", "sourceId": "p_resolved", "targetId": "t_close_ticket", "weight": 1, "waypoints": [] },
+    { "id": "a8", "sourceId": "t_close_ticket", "targetId": "p_end", "weight": 1, "waypoints": [] },
+    { "id": "a9", "sourceId": "p_diagnosed", "targetId": "t_silent_repeat", "weight": 1, "waypoints": [] },
+    { "id": "a10", "sourceId": "t_silent_repeat", "targetId": "p_retry_wait", "weight": 1, "waypoints": [] },
+    { "id": "a11", "sourceId": "p_retry_wait", "targetId": "op_loop_join", "weight": 1, "waypoints": [] },
+    { "id": "a12", "sourceId": "op_loop_join", "targetId": "p_loop_entry", "weight": 1, "waypoints": [] }
+  ],
+  "metadata": {
+    "exportedAt": "2026-12-07T15:00:00.000Z",
+    "format": "woped-next",
+    "version": "1.0"
+  }
+}

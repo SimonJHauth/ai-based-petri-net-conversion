@@ -1,0 +1,470 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<pnml>
+  <net id="travel_booking_woped" type="http://www.informatik.hu-berlin.de/top/pntd/ptNetb">
+    <name>
+      <text>Travel Booking Process</text>
+    </name>
+
+    <!-- ==================== PLACES ==================== -->
+    <place id="p_start">
+      <name><text>Start</text><graphics><offset x="30" y="340"/></graphics></name>
+      <graphics><position x="40" y="300"/><dimension x="40" y="40"/></graphics>
+      <initialMarking><text>1</text></initialMarking>
+    </place>
+
+    <place id="p1">
+      <name><text>p1</text><graphics><offset x="210" y="340"/></graphics></name>
+      <graphics><position x="220" y="300"/><dimension x="40" y="40"/></graphics>
+    </place>
+
+    <!-- Parallel Branch 1: Flights -->
+    <place id="p2">
+      <name><text>p2</text><graphics><offset x="390" y="240"/></graphics></name>
+      <graphics><position x="400" y="200"/><dimension x="40" y="40"/></graphics>
+    </place>
+    <place id="p3">
+      <name><text>p3</text><graphics><offset x="570" y="240"/></graphics></name>
+      <graphics><position x="580" y="200"/><dimension x="40" y="40"/></graphics>
+    </place>
+    <place id="p4">
+      <name><text>p4</text><graphics><offset x="750" y="240"/></graphics></name>
+      <graphics><position x="760" y="200"/><dimension x="40" y="40"/></graphics>
+    </place>
+
+    <!-- Parallel Branch 2: Hotel -->
+    <place id="p5">
+      <name><text>p5</text><graphics><offset x="390" y="440"/></graphics></name>
+      <graphics><position x="400" y="400"/><dimension x="40" y="40"/></graphics>
+    </place>
+    <place id="p6">
+      <name><text>p6</text><graphics><offset x="570" y="440"/></graphics></name>
+      <graphics><position x="580" y="400"/><dimension x="40" y="40"/></graphics>
+    </place>
+    <place id="p7">
+      <name><text>p7</text><graphics><offset x="750" y="440"/></graphics></name>
+      <graphics><position x="760" y="400"/><dimension x="40" y="40"/></graphics>
+    </place>
+
+    <!-- Packaging & Customer Alternatives -->
+    <place id="p8">
+      <name><text>p8</text><graphics><offset x="930" y="340"/></graphics></name>
+      <graphics><position x="940" y="300"/><dimension x="40" y="40"/></graphics>
+    </place>
+    <place id="p9">
+      <name><text>p9</text><graphics><offset x="1110" y="340"/></graphics></name>
+      <graphics><position x="1120" y="300"/><dimension x="40" y="40"/></graphics>
+    </place>
+
+    <!-- Event-Based Gateway Place -->
+    <place id="p_event_gw">
+      <name><text>Wait for Customer</text><graphics><offset x="1280" y="345"/></graphics></name>
+      <graphics><position x="1300" y="300"/><dimension x="40" y="40"/></graphics>
+    </place>
+
+    <!-- Cancel / Timeout Path -->
+    <place id="p10">
+      <name><text>p10</text><graphics><offset x="1550" y="140"/></graphics></name>
+      <graphics><position x="1560" y="100"/><dimension x="40" y="40"/></graphics>
+    </place>
+    <place id="p_cancel_join">
+      <name><text>p_cancel</text><graphics><offset x="1550" y="240"/></graphics></name>
+      <graphics><position x="1560" y="200"/><dimension x="40" y="40"/></graphics>
+    </place>
+
+    <!-- Selection & Credit Card Path -->
+    <place id="p_cc_loop">
+      <name><text>Ready for CC</text><graphics><offset x="1460" y="440"/></graphics></name>
+      <graphics><position x="1480" y="400"/><dimension x="40" y="40"/></graphics>
+    </place>
+    <place id="p_cc_check">
+      <name><text>CC Requested</text><graphics><offset x="1640" y="440"/></graphics></name>
+      <graphics><position x="1660" y="400"/><dimension x="40" y="40"/></graphics>
+    </place>
+
+    <!-- Booking Loop & Parallel Booking -->
+    <place id="p_book_loop">
+      <name><text>Ready to Book</text><graphics><offset x="1820" y="440"/></graphics></name>
+      <graphics><position x="1840" y="400"/><dimension x="40" y="40"/></graphics>
+    </place>
+    <place id="p11">
+      <name><text>p11</text><graphics><offset x="2010" y="340"/></graphics></name>
+      <graphics><position x="2020" y="300"/><dimension x="40" y="40"/></graphics>
+    </place>
+    <place id="p12">
+      <name><text>p12</text><graphics><offset x="2190" y="340"/></graphics></name>
+      <graphics><position x="2200" y="300"/><dimension x="40" y="40"/></graphics>
+    </place>
+    <place id="p13">
+      <name><text>p13</text><graphics><offset x="2010" y="540"/></graphics></name>
+      <graphics><position x="2020" y="500"/><dimension x="40" y="40"/></graphics>
+    </place>
+    <place id="p14">
+      <name><text>p14</text><graphics><offset x="2190" y="540"/></graphics></name>
+      <graphics><position x="2200" y="500"/><dimension x="40" y="40"/></graphics>
+    </place>
+
+    <!-- Booking Result Decision -->
+    <place id="p_book_eval">
+      <name><text>Booking Result</text><graphics><offset x="2360" y="445"/></graphics></name>
+      <graphics><position x="2380" y="400"/><dimension x="40" y="40"/></graphics>
+    </place>
+
+    <!-- Booking Error Compensation & Retry -->
+    <place id="p_be1">
+      <name><text>p_be1</text><graphics><offset x="2550" y="640"/></graphics></name>
+      <graphics><position x="2560" y="600"/><dimension x="40" y="40"/></graphics>
+    </place>
+    <place id="p_be2">
+      <name><text>p_be2</text><graphics><offset x="2730" y="640"/></graphics></name>
+      <graphics><position x="2740" y="600"/><dimension x="40" y="40"/></graphics>
+    </place>
+    <place id="p_be_retry">
+      <name><text>Retry Booking?</text><graphics><offset x="2900" y="645"/></graphics></name>
+      <graphics><position x="2920" y="600"/><dimension x="40" y="40"/></graphics>
+    </place>
+
+    <!-- Payment & Payment Error Compensation -->
+    <place id="p_pay_ready">
+      <name><text>Ready to Charge</text><graphics><offset x="2540" y="445"/></graphics></name>
+      <graphics><position x="2560" y="400"/><dimension x="40" y="40"/></graphics>
+    </place>
+    <place id="p_pay_eval">
+      <name><text>Payment Result</text><graphics><offset x="2720" y="445"/></graphics></name>
+      <graphics><position x="2740" y="400"/><dimension x="40" y="40"/></graphics>
+    </place>
+    <place id="p_pe1">
+      <name><text>p_pe1</text><graphics><offset x="2910" y="520"/></graphics></name>
+      <graphics><position x="2920" y="480"/><dimension x="40" y="40"/></graphics>
+    </place>
+    <place id="p_pe2">
+      <name><text>p_pe2</text><graphics><offset x="3090" y="520"/></graphics></name>
+      <graphics><position x="3100" y="480"/><dimension x="40" y="40"/></graphics>
+    </place>
+    <place id="p_pe_retry">
+      <name><text>Retry Payment?</text><graphics><offset x="3260" y="525"/></graphics></name>
+      <graphics><position x="3280" y="480"/><dimension x="40" y="40"/></graphics>
+    </place>
+
+    <!-- Common Workflow End Place -->
+    <place id="p_end">
+      <name><text>End</text><graphics><offset x="3480" y="340"/></graphics></name>
+      <graphics><position x="3480" y="300"/><dimension x="40" y="40"/></graphics>
+    </place>
+
+
+    <!-- ==================== TRANSITIONS ==================== -->
+    <transition id="t_start">
+      <name><text>Receive Customer Flight and Hotel Request</text><graphics><offset x="90" y="345"/></graphics></name>
+      <graphics><position x="130" y="300"/><dimension x="40" y="40"/></graphics>
+      <toolspecific tool="WoPeD" version="1.0">
+        <trigger id="" type="201"><graphics><position x="140" y="280"/><dimension x="24" y="22"/></graphics></trigger>
+      </toolspecific>
+    </transition>
+
+    <!-- AND-Split Search -->
+    <transition id="t_split_search">
+      <name><text>Split Search</text><graphics><offset x="290" y="345"/></graphics></name>
+      <graphics><position x="310" y="300"/><dimension x="40" y="40"/></graphics>
+      <toolspecific tool="WoPeD" version="1.0">
+        <operator id="t_split_search" type="101"/>
+      </toolspecific>
+    </transition>
+
+    <transition id="t_search_flight">
+      <name><text>Search Flights</text><graphics><offset x="470" y="245"/></graphics></name>
+      <graphics><position x="490" y="200"/><dimension x="40" y="40"/></graphics>
+    </transition>
+    <transition id="t_eval_flight">
+      <name><text>Evaluate Flights</text><graphics><offset x="650" y="245"/></graphics></name>
+      <graphics><position x="670" y="200"/><dimension x="40" y="40"/></graphics>
+    </transition>
+
+    <transition id="t_search_hotel">
+      <name><text>Search Hotel Rooms</text><graphics><offset x="470" y="445"/></graphics></name>
+      <graphics><position x="490" y="400"/><dimension x="40" y="40"/></graphics>
+    </transition>
+    <transition id="t_eval_hotel">
+      <name><text>Evaluate Hotel Rooms</text><graphics><offset x="650" y="445"/></graphics></name>
+      <graphics><position x="670" y="400"/><dimension x="40" y="40"/></graphics>
+    </transition>
+
+    <!-- AND-Join Search -->
+    <transition id="t_join_search">
+      <name><text>Join Search</text><graphics><offset x="830" y="345"/></graphics></name>
+      <graphics><position x="850" y="300"/><dimension x="40" y="40"/></graphics>
+      <toolspecific tool="WoPeD" version="1.0">
+        <operator id="t_join_search" type="102"/>
+      </toolspecific>
+    </transition>
+
+    <transition id="t_package">
+      <name><text>Package Alternatives</text><graphics><offset x="1000" y="345"/></graphics></name>
+      <graphics><position x="1030" y="300"/><dimension x="40" y="40"/></graphics>
+    </transition>
+
+    <transition id="t_present">
+      <name><text>Present Alternatives to Customer</text><graphics><offset x="1180" y="345"/></graphics></name>
+      <graphics><position x="1210" y="300"/><dimension x="40" y="40"/></graphics>
+      <toolspecific tool="WoPeD" version="1.0">
+        <trigger id="" type="201"><graphics><position x="1220" y="280"/><dimension x="24" y="22"/></graphics></trigger>
+      </toolspecific>
+    </transition>
+
+    <!-- Event-Based Gateway Branches -->
+    <transition id="t_timeout_24h">
+      <name><text>24 Hours Timeout</text><graphics><offset x="1370" y="145"/></graphics></name>
+      <graphics><position x="1390" y="100"/><dimension x="40" y="40"/></graphics>
+      <toolspecific tool="WoPeD" version="1.0">
+        <trigger id="" type="202"><graphics><position x="1400" y="80"/><dimension x="24" y="22"/></graphics></trigger>
+      </toolspecific>
+    </transition>
+
+    <transition id="t_notify_restart">
+      <name><text>Notify Customer to Start Again</text><graphics><offset x="1620" y="145"/></graphics></name>
+      <graphics><position x="1650" y="100"/><dimension x="40" y="40"/></graphics>
+      <toolspecific tool="WoPeD" version="1.0">
+        <trigger id="" type="201"><graphics><position x="1660" y="80"/><dimension x="24" y="22"/></graphics></trigger>
+      </toolspecific>
+    </transition>
+
+    <transition id="t_cancel_req">
+      <name><text>Receive Cancel Request</text><graphics><offset x="1370" y="245"/></graphics></name>
+      <graphics><position x="1390" y="200"/><dimension x="40" y="40"/></graphics>
+      <toolspecific tool="WoPeD" version="1.0">
+        <trigger id="" type="201"><graphics><position x="1400" y="180"/><dimension x="24" y="22"/></graphics></trigger>
+      </toolspecific>
+    </transition>
+
+    <transition id="t_update_cancel">
+      <name><text>Update Customer Record (Cancelled)</text><graphics><offset x="1720" y="245"/></graphics></name>
+      <graphics><position x="1750" y="200"/><dimension x="40" y="40"/></graphics>
+    </transition>
+
+    <transition id="t_select">
+      <name><text>Customer Makes Selection</text><graphics><offset x="1370" y="445"/></graphics></name>
+      <graphics><position x="1390" y="400"/><dimension x="40" y="40"/></graphics>
+      <toolspecific tool="WoPeD" version="1.0">
+        <trigger id="" type="201"><graphics><position x="1400" y="380"/><dimension x="24" y="22"/></graphics></trigger>
+      </toolspecific>
+    </transition>
+
+    <!-- Credit Card Request & Timeout -->
+    <transition id="t_req_cc">
+      <name><text>Request Credit Card Info</text><graphics><offset x="1550" y="445"/></graphics></name>
+      <graphics><position x="1570" y="400"/><dimension x="40" y="40"/></graphics>
+      <toolspecific tool="WoPeD" version="1.0">
+        <trigger id="" type="201"><graphics><position x="1580" y="380"/><dimension x="24" y="22"/></graphics></trigger>
+      </toolspecific>
+    </transition>
+
+    <transition id="t_cc_timeout">
+      <name><text>CC 24 Hours Timeout</text><graphics><offset x="1640" y="305"/></graphics></name>
+      <graphics><position x="1660" y="260"/><dimension x="40" y="40"/></graphics>
+      <toolspecific tool="WoPeD" version="1.0">
+        <trigger id="" type="202"><graphics><position x="1670" y="240"/><dimension x="24" y="22"/></graphics></trigger>
+      </toolspecific>
+    </transition>
+
+    <transition id="t_cc_received">
+      <name><text>Credit Card Info Received</text><graphics><offset x="1730" y="445"/></graphics></name>
+      <graphics><position x="1750" y="400"/><dimension x="40" y="40"/></graphics>
+      <toolspecific tool="WoPeD" version="1.0">
+        <trigger id="" type="201"><graphics><position x="1760" y="380"/><dimension x="24" y="22"/></graphics></trigger>
+      </toolspecific>
+    </transition>
+
+    <!-- Parallel Booking -->
+    <transition id="t_split_book">
+      <name><text>Split Booking</text><graphics><offset x="1910" y="445"/></graphics></name>
+      <graphics><position x="1930" y="400"/><dimension x="40" y="40"/></graphics>
+      <toolspecific tool="WoPeD" version="1.0">
+        <operator id="t_split_book" type="101"/>
+      </toolspecific>
+    </transition>
+
+    <transition id="t_book_flight">
+      <name><text>Book Flight</text><graphics><offset x="2090" y="345"/></graphics></name>
+      <graphics><position x="2110" y="300"/><dimension x="40" y="40"/></graphics>
+    </transition>
+
+    <transition id="t_book_hotel">
+      <name><text>Book Hotel</text><graphics><offset x="2090" y="545"/></graphics></name>
+      <graphics><position x="2110" y="500"/><dimension x="40" y="40"/></graphics>
+    </transition>
+
+    <transition id="t_join_book">
+      <name><text>Join Booking</text><graphics><offset x="2270" y="445"/></graphics></name>
+      <graphics><position x="2290" y="400"/><dimension x="40" y="40"/></graphics>
+      <toolspecific tool="WoPeD" version="1.0">
+        <operator id="t_join_book" type="102"/>
+      </toolspecific>
+    </transition>
+
+    <!-- Booking Outcome -->
+    <transition id="t_book_ok">
+      <name><text>Booking Succeeded</text><graphics><offset x="2450" y="445"/></graphics></name>
+      <graphics><position x="2470" y="400"/><dimension x="40" y="40"/></graphics>
+    </transition>
+
+    <transition id="t_book_err">
+      <name><text>Booking Error</text><graphics><offset x="2450" y="645"/></graphics></name>
+      <graphics><position x="2470" y="600"/><dimension x="40" y="40"/></graphics>
+    </transition>
+
+    <!-- Booking Compensation & Retry -->
+    <transition id="t_be_cancel_f">
+      <name><text>Cancel Flight (Booking Error)</text><graphics><offset x="2620" y="645"/></graphics></name>
+      <graphics><position x="2650" y="600"/><dimension x="40" y="40"/></graphics>
+    </transition>
+    <transition id="t_be_cancel_h">
+      <name><text>Cancel Hotel (Booking Error)</text><graphics><offset x="2800" y="645"/></graphics></name>
+      <graphics><position x="2830" y="600"/><dimension x="40" y="40"/></graphics>
+    </transition>
+    <transition id="t_be_retry_no">
+      <name><text>Retry Booking (Limit Not Exceeded)</text><graphics><offset x="2350" y="725"/></graphics></name>
+      <graphics><position x="2380" y="680"/><dimension x="40" y="40"/></graphics>
+    </transition>
+    <transition id="t_be_retry_yes">
+      <name><text>Notify Customer Failed Booking</text><graphics><offset x="3080" y="645"/></graphics></name>
+      <graphics><position x="3100" y="600"/><dimension x="40" y="40"/></graphics>
+      <toolspecific tool="WoPeD" version="1.0">
+        <trigger id="" type="201"><graphics><position x="3110" y="580"/><dimension x="24" y="22"/></graphics></trigger>
+      </toolspecific>
+    </transition>
+
+    <!-- Charge Credit Card -->
+    <transition id="t_charge_cc">
+      <name><text>Charge Credit Card</text><graphics><offset x="2630" y="445"/></graphics></name>
+      <graphics><position x="2650" y="400"/><dimension x="40" y="40"/></graphics>
+    </transition>
+
+    <transition id="t_pay_ok">
+      <name><text>Payment Succeeded</text><graphics><offset x="2900" y="345"/></graphics></name>
+      <graphics><position x="2920" y="300"/><dimension x="40" y="40"/></graphics>
+    </transition>
+
+    <transition id="t_pay_err">
+      <name><text>Credit Card Error</text><graphics><offset x="2810" y="525"/></graphics></name>
+      <graphics><position x="2830" y="480"/><dimension x="40" y="40"/></graphics>
+    </transition>
+
+    <!-- Payment Compensation & Retry -->
+    <transition id="t_pe_cancel_f">
+      <name><text>Cancel Flight (Payment Error)</text><graphics><offset x="2980" y="525"/></graphics></name>
+      <graphics><position x="3010" y="480"/><dimension x="40" y="40"/></graphics>
+    </transition>
+    <transition id="t_pe_cancel_h">
+      <name><text>Cancel Hotel (Payment Error)</text><graphics><offset x="3160" y="525"/></graphics></name>
+      <graphics><position x="3190" y="480"/><dimension x="40" y="40"/></graphics>
+    </transition>
+    <transition id="t_pe_retry_no">
+      <name><text>Retry CC (Limit Not Exceeded)</text><graphics><offset x="2350" y="805"/></graphics></name>
+      <graphics><position x="2380" y="760"/><dimension x="40" y="40"/></graphics>
+    </transition>
+    <transition id="t_pe_retry_yes">
+      <name><text>Notify Customer Invalid Credit Card</text><graphics><offset x="3340" y="425"/></graphics></name>
+      <graphics><position x="3370" y="380"/><dimension x="40" y="40"/></graphics>
+      <toolspecific tool="WoPeD" version="1.0">
+        <trigger id="" type="201"><graphics><position x="3380" y="360"/><dimension x="24" y="22"/></graphics></trigger>
+      </toolspecific>
+    </transition>
+
+
+    <!-- ==================== ARCS ==================== -->
+    <arc id="a1" source="p_start" target="t_start"><inscription><text>1</text></inscription></arc>
+    <arc id="a2" source="t_start" target="p1"><inscription><text>1</text></inscription></arc>
+    <arc id="a3" source="p1" target="t_split_search"><inscription><text>1</text></inscription></arc>
+
+    <!-- Parallel Search -->
+    <arc id="a4" source="t_split_search" target="p2"><inscription><text>1</text></inscription></arc>
+    <arc id="a5" source="p2" target="t_search_flight"><inscription><text>1</text></inscription></arc>
+    <arc id="a6" source="t_search_flight" target="p3"><inscription><text>1</text></inscription></arc>
+    <arc id="a7" source="p3" target="t_eval_flight"><inscription><text>1</text></inscription></arc>
+    <arc id="a8" source="t_eval_flight" target="p4"><inscription><text>1</text></inscription></arc>
+    <arc id="a9" source="p4" target="t_join_search"><inscription><text>1</text></inscription></arc>
+
+    <arc id="a10" source="t_split_search" target="p5"><inscription><text>1</text></inscription></arc>
+    <arc id="a11" source="p5" target="t_search_hotel"><inscription><text>1</text></inscription></arc>
+    <arc id="a12" source="t_search_hotel" target="p6"><inscription><text>1</text></inscription></arc>
+    <arc id="a13" source="p6" target="t_eval_hotel"><inscription><text>1</text></inscription></arc>
+    <arc id="a14" source="t_eval_hotel" target="p7"><inscription><text>1</text></inscription></arc>
+    <arc id="a15" source="p7" target="t_join_search"><inscription><text>1</text></inscription></arc>
+
+    <!-- Package & Present -->
+    <arc id="a16" source="t_join_search" target="p8"><inscription><text>1</text></inscription></arc>
+    <arc id="a17" source="p8" target="t_package"><inscription><text>1</text></inscription></arc>
+    <arc id="a18" source="t_package" target="p9"><inscription><text>1</text></inscription></arc>
+    <arc id="a19" source="p9" target="t_present"><inscription><text>1</text></inscription></arc>
+    <arc id="a20" source="t_present" target="p_event_gw"><inscription><text>1</text></inscription></arc>
+
+    <!-- Event-Based Gateway Outgoing -->
+    <arc id="a21" source="p_event_gw" target="t_timeout_24h"><inscription><text>1</text></inscription></arc>
+    <arc id="a22" source="t_timeout_24h" target="p10"><inscription><text>1</text></inscription></arc>
+    <arc id="a23" source="p10" target="t_notify_restart"><inscription><text>1</text></inscription></arc>
+    <arc id="a24" source="t_notify_restart" target="p_cancel_join"><inscription><text>1</text></inscription></arc>
+
+    <arc id="a25" source="p_event_gw" target="t_cancel_req"><inscription><text>1</text></inscription></arc>
+    <arc id="a26" source="t_cancel_req" target="p_cancel_join"><inscription><text>1</text></inscription></arc>
+    <arc id="a27" source="p_cancel_join" target="t_update_cancel"><inscription><text>1</text></inscription></arc>
+    <arc id="a28" source="t_update_cancel" target="p_end"><inscription><text>1</text></inscription></arc>
+
+    <arc id="a29" source="p_event_gw" target="t_select"><inscription><text>1</text></inscription></arc>
+    <arc id="a30" source="t_select" target="p_cc_loop"><inscription><text>1</text></inscription></arc>
+
+    <!-- CC Request & Timeout -->
+    <arc id="a31" source="p_cc_loop" target="t_req_cc"><inscription><text>1</text></inscription></arc>
+    <arc id="a32" source="t_req_cc" target="p_cc_check"><inscription><text>1</text></inscription></arc>
+    <arc id="a33" source="p_cc_check" target="t_cc_timeout"><inscription><text>1</text></inscription></arc>
+    <arc id="a34" source="t_cc_timeout" target="p10"><inscription><text>1</text></inscription></arc>
+    <arc id="a35" source="p_cc_check" target="t_cc_received"><inscription><text>1</text></inscription></arc>
+    <arc id="a36" source="t_cc_received" target="p_book_loop"><inscription><text>1</text></inscription></arc>
+
+    <!-- Parallel Booking -->
+    <arc id="a37" source="p_book_loop" target="t_split_book"><inscription><text>1</text></inscription></arc>
+    <arc id="a38" source="t_split_book" target="p11"><inscription><text>1</text></inscription></arc>
+    <arc id="a39" source="p11" target="t_book_flight"><inscription><text>1</text></inscription></arc>
+    <arc id="a40" source="t_book_flight" target="p12"><inscription><text>1</text></inscription></arc>
+    <arc id="a41" source="p12" target="t_join_book"><inscription><text>1</text></inscription></arc>
+
+    <arc id="a42" source="t_split_book" target="p13"><inscription><text>1</text></inscription></arc>
+    <arc id="a43" source="p13" target="t_book_hotel"><inscription><text>1</text></inscription></arc>
+    <arc id="a44" source="t_book_hotel" target="p14"><inscription><text>1</text></inscription></arc>
+    <arc id="a45" source="p14" target="t_join_book"><inscription><text>1</text></inscription></arc>
+
+    <!-- Booking Evaluation & Error Loop -->
+    <arc id="a46" source="t_join_book" target="p_book_eval"><inscription><text>1</text></inscription></arc>
+    <arc id="a47" source="p_book_eval" target="t_book_ok"><inscription><text>1</text></inscription></arc>
+    <arc id="a48" source="t_book_ok" target="p_pay_ready"><inscription><text>1</text></inscription></arc>
+
+    <arc id="a49" source="p_book_eval" target="t_book_err"><inscription><text>1</text></inscription></arc>
+    <arc id="a50" source="t_book_err" target="p_be1"><inscription><text>1</text></inscription></arc>
+    <arc id="a51" source="p_be1" target="t_be_cancel_f"><inscription><text>1</text></inscription></arc>
+    <arc id="a52" source="t_be_cancel_f" target="p_be2"><inscription><text>1</text></inscription></arc>
+    <arc id="a53" source="p_be2" target="t_be_cancel_h"><inscription><text>1</text></inscription></arc>
+    <arc id="a54" source="t_be_cancel_h" target="p_be_retry"><inscription><text>1</text></inscription></arc>
+
+    <arc id="a55" source="p_be_retry" target="t_be_retry_no"><inscription><text>1</text></inscription></arc>
+    <arc id="a56" source="t_be_retry_no" target="p_book_loop"><inscription><text>1</text></inscription></arc>
+    <arc id="a57" source="p_be_retry" target="t_be_retry_yes"><inscription><text>1</text></inscription></arc>
+    <arc id="a58" source="t_be_retry_yes" target="p_end"><inscription><text>1</text></inscription></arc>
+
+    <!-- Payment Evaluation & Error Loop -->
+    <arc id="a59" source="p_pay_ready" target="t_charge_cc"><inscription><text>1</text></inscription></arc>
+    <arc id="a60" source="t_charge_cc" target="p_pay_eval"><inscription><text>1</text></inscription></arc>
+    <arc id="a61" source="p_pay_eval" target="t_pay_ok"><inscription><text>1</text></inscription></arc>
+    <arc id="a62" source="t_pay_ok" target="p_end"><inscription><text>1</text></inscription></arc>
+
+    <arc id="a63" source="p_pay_eval" target="t_pay_err"><inscription><text>1</text></inscription></arc>
+    <arc id="a64" source="t_pay_err" target="p_pe1"><inscription><text>1</text></inscription></arc>
+    <arc id="a65" source="p_pe1" target="t_pe_cancel_f"><inscription><text>1</text></inscription></arc>
+    <arc id="a66" source="t_pe_cancel_f" target="p_pe2"><inscription><text>1</text></inscription></arc>
+    <arc id="a67" source="p_pe2" target="t_pe_cancel_h"><inscription><text>1</text></inscription></arc>
+    <arc id="a68" source="t_pe_cancel_h" target="p_pe_retry"><inscription><text>1</text></inscription></arc>
+
+    <arc id="a69" source="p_pe_retry" target="t_pe_retry_no"><inscription><text>1</text></inscription></arc>
+    <arc id="a70" source="t_pe_retry_no" target="p_cc_loop"><inscription><text>1</text></inscription></arc>
+    <arc id="a71" source="p_pe_retry" target="t_pe_retry_yes"><inscription><text>1</text></inscription></arc>
+    <arc id="a72" source="t_pe_retry_yes" target="p_end"><inscription><text>1</text></inscription></arc>
+
+  </net>
+</pnml>

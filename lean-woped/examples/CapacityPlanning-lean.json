@@ -1,0 +1,179 @@
+{
+  "format": "lean-woped",
+  "id": "noID",
+  "name": "noID",
+  "places": [
+    {
+      "id": "p1",
+      "name": "start",
+      "tokens": 1
+    },
+    {
+      "id": "p2",
+      "name": "p1"
+    },
+    {
+      "id": "p3",
+      "name": "p2"
+    },
+    {
+      "id": "p4",
+      "name": "p3"
+    },
+    {
+      "id": "p5",
+      "name": "p4"
+    },
+    {
+      "id": "p6"
+    },
+    {
+      "id": "p7"
+    },
+    {
+      "id": "p8"
+    },
+    {
+      "id": "p9"
+    },
+    {
+      "id": "p10",
+      "name": "end"
+    },
+    {
+      "id": "p11"
+    }
+  ],
+  "transitions": [
+    {
+      "id": "t6",
+      "name": "pay"
+    },
+    {
+      "id": "t7",
+      "name": "send letter"
+    },
+    {
+      "id": "t8",
+      "name": "file"
+    },
+    {
+      "id": "t9",
+      "name": "redo"
+    },
+    {
+      "id": "t2",
+      "name": "contact client"
+    },
+    {
+      "id": "t3",
+      "name": "contact department"
+    },
+    {
+      "id": "t4",
+      "name": "collect",
+      "type": "AND_JOIN"
+    },
+    {
+      "id": "t5",
+      "name": "check",
+      "type": "XOR_SPLIT"
+    },
+    {
+      "id": "t1",
+      "name": "register",
+      "type": "AND_SPLIT"
+    }
+  ],
+  "subProcesses": [],
+  "arcs": [
+    {
+      "from": "t9",
+      "to": "p6"
+    },
+    {
+      "from": "t7",
+      "to": "p9"
+    },
+    {
+      "from": "p8",
+      "to": "t7"
+    },
+    {
+      "from": "p9",
+      "to": "t8"
+    },
+    {
+      "from": "t8",
+      "to": "p10"
+    },
+    {
+      "from": "p2",
+      "to": "t2"
+    },
+    {
+      "from": "p7",
+      "to": "t6"
+    },
+    {
+      "from": "p3",
+      "to": "t3"
+    },
+    {
+      "from": "t6",
+      "to": "p9"
+    },
+    {
+      "from": "t3",
+      "to": "p5"
+    },
+    {
+      "from": "t2",
+      "to": "p4"
+    },
+    {
+      "from": "p11",
+      "to": "t9"
+    },
+    {
+      "from": "t4",
+      "to": "p6"
+    },
+    {
+      "from": "p5",
+      "to": "t4"
+    },
+    {
+      "from": "p4",
+      "to": "t4"
+    },
+    {
+      "from": "p6",
+      "to": "t5"
+    },
+    {
+      "from": "t5",
+      "to": "p8"
+    },
+    {
+      "from": "t5",
+      "to": "p7"
+    },
+    {
+      "from": "t5",
+      "to": "p11"
+    },
+    {
+      "from": "t1",
+      "to": "p2"
+    },
+    {
+      "from": "p1",
+      "to": "t1"
+    },
+    {
+      "from": "t1",
+      "to": "p3"
+    }
+  ]
+}

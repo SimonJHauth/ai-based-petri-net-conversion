@@ -1,0 +1,245 @@
+{
+  "format": "lean-woped",
+  "id": "56WitIX3fPsDn5sLgZu_1",
+  "name": "Loan Application",
+  "places": [
+    {
+      "id": "p1",
+      "name": "registered"
+    },
+    {
+      "id": "p2"
+    },
+    {
+      "id": "p3"
+    },
+    {
+      "id": "p4"
+    },
+    {
+      "id": "p5"
+    },
+    {
+      "id": "p6"
+    },
+    {
+      "id": "p7",
+      "name": "incomplete"
+    },
+    {
+      "id": "p8",
+      "name": "ok"
+    },
+    {
+      "id": "p9"
+    },
+    {
+      "id": "p12"
+    },
+    {
+      "id": "p13",
+      "name": "granted"
+    },
+    {
+      "id": "p16",
+      "name": "end"
+    },
+    {
+      "id": "p15"
+    },
+    {
+      "id": "p18"
+    },
+    {
+      "id": "p17",
+      "name": "rejected"
+    },
+    {
+      "id": "p19",
+      "name": "start",
+      "tokens": 1
+    }
+  ],
+  "transitions": [
+    {
+      "id": "t4",
+      "name": "check history"
+    },
+    {
+      "id": "t7",
+      "name": "inform customer"
+    },
+    {
+      "id": "t8",
+      "name": "wait for reply"
+    },
+    {
+      "id": "t13",
+      "name": "send approval"
+    },
+    {
+      "id": "t15",
+      "name": "send rejection"
+    },
+    {
+      "id": "t17",
+      "name": "register"
+    },
+    {
+      "id": "t3",
+      "name": "check funds"
+    },
+    {
+      "id": "t5",
+      "name": "check form",
+      "type": "XOR_SPLIT"
+    },
+    {
+      "id": "t10",
+      "name": "merge",
+      "type": "AND_JOIN"
+    },
+    {
+      "id": "t12",
+      "name": "decide",
+      "type": "XOR_SPLIT"
+    },
+    {
+      "id": "t14",
+      "name": "archive",
+      "type": "XOR_JOIN"
+    },
+    {
+      "id": "t1",
+      "name": "clone",
+      "type": "AND_SPLIT"
+    }
+  ],
+  "subProcesses": [],
+  "arcs": [
+    {
+      "from": "p3",
+      "to": "t3"
+    },
+    {
+      "from": "t8",
+      "to": "p2"
+    },
+    {
+      "from": "t13",
+      "to": "p15"
+    },
+    {
+      "from": "p19",
+      "to": "t17"
+    },
+    {
+      "from": "t3",
+      "to": "p5"
+    },
+    {
+      "from": "p4",
+      "to": "t4"
+    },
+    {
+      "from": "p9",
+      "to": "t8"
+    },
+    {
+      "from": "p13",
+      "to": "t13"
+    },
+    {
+      "from": "t4",
+      "to": "p6"
+    },
+    {
+      "from": "t17",
+      "to": "p1"
+    },
+    {
+      "from": "p17",
+      "to": "t15"
+    },
+    {
+      "from": "t7",
+      "to": "p9"
+    },
+    {
+      "from": "p7",
+      "to": "t7"
+    },
+    {
+      "from": "t15",
+      "to": "p18"
+    },
+    {
+      "from": "t1",
+      "to": "p3"
+    },
+    {
+      "from": "p1",
+      "to": "t1"
+    },
+    {
+      "from": "t1",
+      "to": "p2"
+    },
+    {
+      "from": "t1",
+      "to": "p4"
+    },
+    {
+      "from": "t5",
+      "to": "p7"
+    },
+    {
+      "from": "p2",
+      "to": "t5"
+    },
+    {
+      "from": "t5",
+      "to": "p8"
+    },
+    {
+      "from": "t12",
+      "to": "p13"
+    },
+    {
+      "from": "p12",
+      "to": "t12"
+    },
+    {
+      "from": "t12",
+      "to": "p17"
+    },
+    {
+      "from": "p18",
+      "to": "t14"
+    },
+    {
+      "from": "t14",
+      "to": "p16"
+    },
+    {
+      "from": "p15",
+      "to": "t14"
+    },
+    {
+      "from": "p5",
+      "to": "t10"
+    },
+    {
+      "from": "p8",
+      "to": "t10"
+    },
+    {
+      "from": "p6",
+      "to": "t10"
+    },
+    {
+      "from": "t10",
+      "to": "p12"
+    }
+  ]
+}
