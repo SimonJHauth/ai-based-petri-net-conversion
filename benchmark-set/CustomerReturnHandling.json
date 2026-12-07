@@ -1,0 +1,570 @@
+{
+  "id": "customer_return_handling_3",
+  "name": "CustomerReturnHandling",
+  "places": [
+    {
+      "id": "p_start",
+      "name": "Return Portal Opened",
+      "position": {
+        "x": 80,
+        "y": 260
+      },
+      "tokens": 1,
+      "capacity": -1
+    },
+    {
+      "id": "p_1",
+      "name": "Eligibility Checked",
+      "position": {
+        "x": 340,
+        "y": 260
+      },
+      "tokens": 0,
+      "capacity": -1
+    },
+    {
+      "id": "p_2",
+      "name": "Ready for Label",
+      "position": {
+        "x": 580,
+        "y": 170
+      },
+      "tokens": 0,
+      "capacity": -1
+    },
+    {
+      "id": "p_3",
+      "name": "Ready for Warehouse",
+      "position": {
+        "x": 580,
+        "y": 350
+      },
+      "tokens": 0,
+      "capacity": -1
+    },
+    {
+      "id": "p_4",
+      "name": "Label Sent",
+      "position": {
+        "x": 840,
+        "y": 170
+      },
+      "tokens": 0,
+      "capacity": -1
+    },
+    {
+      "id": "p_5",
+      "name": "Warehouse Notified",
+      "position": {
+        "x": 840,
+        "y": 350
+      },
+      "tokens": 0,
+      "capacity": -1
+    },
+    {
+      "id": "p_6",
+      "name": "Awaiting Parcel or Timeout",
+      "position": {
+        "x": 1100,
+        "y": 260
+      },
+      "tokens": 0,
+      "capacity": -1
+    },
+    {
+      "id": "p_7",
+      "name": "Item Received",
+      "position": {
+        "x": 1380,
+        "y": 180
+      },
+      "tokens": 0,
+      "capacity": -1
+    },
+    {
+      "id": "p_8",
+      "name": "Item Inspected",
+      "position": {
+        "x": 1660,
+        "y": 180
+      },
+      "tokens": 0,
+      "capacity": -1
+    },
+    {
+      "id": "p_9",
+      "name": "Escalation Pending",
+      "position": {
+        "x": 1920,
+        "y": 70
+      },
+      "tokens": 0,
+      "capacity": -1
+    },
+    {
+      "id": "p_10",
+      "name": "Inspection Validated",
+      "position": {
+        "x": 1940,
+        "y": 180
+      },
+      "tokens": 0,
+      "capacity": -1
+    },
+    {
+      "id": "p_11",
+      "name": "Refund Approved",
+      "position": {
+        "x": 2200,
+        "y": 110
+      },
+      "tokens": 0,
+      "capacity": -1
+    },
+    {
+      "id": "p_12",
+      "name": "Return Rejected",
+      "position": {
+        "x": 2200,
+        "y": 230
+      },
+      "tokens": 0,
+      "capacity": -1
+    },
+    {
+      "id": "p_13",
+      "name": "Case Finalized",
+      "position": {
+        "x": 2480,
+        "y": 260
+      },
+      "tokens": 0,
+      "capacity": -1
+    },
+    {
+      "id": "p_end",
+      "name": "Return Closed",
+      "position": {
+        "x": 2740,
+        "y": 260
+      },
+      "tokens": 0,
+      "capacity": -1
+    }
+  ],
+  "transitions": [
+    {
+      "id": "t_1",
+      "name": "Validate Return Window",
+      "position": {
+        "x": 210,
+        "y": 260
+      },
+      "triggers": [
+        {
+          "id": "tr_1",
+          "type": "user"
+        }
+      ]
+    },
+    {
+      "id": "t_2",
+      "name": "Generate Shipping Label",
+      "position": {
+        "x": 710,
+        "y": 170
+      },
+      "triggers": [
+        {
+          "id": "tr_2",
+          "type": "message"
+        }
+      ]
+    },
+    {
+      "id": "t_3",
+      "name": "Pre-Register Warehouse Intake",
+      "position": {
+        "x": 710,
+        "y": 350
+      },
+      "triggers": [
+        {
+          "id": "tr_3",
+          "type": "user"
+        }
+      ]
+    },
+    {
+      "id": "t_4",
+      "name": "Receive Returned Parcel",
+      "position": {
+        "x": 1240,
+        "y": 180
+      },
+      "triggers": [
+        {
+          "id": "tr_4",
+          "type": "message"
+        }
+      ]
+    },
+    {
+      "id": "t_5",
+      "name": "Return Window Expired",
+      "position": {
+        "x": 1520,
+        "y": 380
+      },
+      "triggers": [
+        {
+          "id": "tr_5",
+          "type": "time",
+          "delay": 14,
+          "timeUnit": "days"
+        }
+      ]
+    },
+    {
+      "id": "t_6",
+      "name": "Inspect Item Condition",
+      "position": {
+        "x": 1520,
+        "y": 180
+      },
+      "triggers": [
+        {
+          "id": "tr_6",
+          "type": "user"
+        }
+      ]
+    },
+    {
+      "id": "t_7",
+      "name": "Perform Second Quality Check",
+      "position": {
+        "x": 1790,
+        "y": 70
+      },
+      "triggers": [
+        {
+          "id": "tr_7",
+          "type": "user"
+        }
+      ]
+    },
+    {
+      "id": "t_8",
+      "name": "Issue Refund",
+      "position": {
+        "x": 2340,
+        "y": 110
+      },
+      "triggers": [
+        {
+          "id": "tr_8",
+          "type": "message"
+        }
+      ]
+    },
+    {
+      "id": "t_9",
+      "name": "Reject Return & Ship Back",
+      "position": {
+        "x": 2340,
+        "y": 230
+      },
+      "triggers": [
+        {
+          "id": "tr_9",
+          "type": "message"
+        }
+      ]
+    },
+    {
+      "id": "t_10",
+      "name": "Archive Return Case",
+      "position": {
+        "x": 2610,
+        "y": 260
+      },
+      "triggers": [
+        {
+          "id": "tr_10",
+          "type": "user"
+        }
+      ]
+    }
+  ],
+  "operators": [
+    {
+      "id": "op_1",
+      "name": "Op1",
+      "position": {
+        "x": 460,
+        "y": 260
+      },
+      "operatorType": "and-split"
+    },
+    {
+      "id": "op_2",
+      "name": "Op2",
+      "position": {
+        "x": 970,
+        "y": 260
+      },
+      "operatorType": "and-join"
+    },
+    {
+      "id": "op_3",
+      "name": "Op3",
+      "position": {
+        "x": 1800,
+        "y": 180
+      },
+      "operatorType": "xor-split"
+    },
+    {
+      "id": "op_4",
+      "name": "Op4",
+      "position": {
+        "x": 2070,
+        "y": 180
+      },
+      "operatorType": "xor-split"
+    }
+  ],
+  "subProcesses": [],
+  "arcs": [
+    {
+      "id": "a_1",
+      "sourceId": "p_start",
+      "targetId": "t_1",
+      "weight": 1,
+      "waypoints": []
+    },
+    {
+      "id": "a_2",
+      "sourceId": "t_1",
+      "targetId": "p_1",
+      "weight": 1,
+      "waypoints": []
+    },
+    {
+      "id": "a_3",
+      "sourceId": "p_1",
+      "targetId": "op_1",
+      "weight": 1,
+      "waypoints": []
+    },
+    {
+      "id": "a_4",
+      "sourceId": "op_1",
+      "targetId": "p_2",
+      "weight": 1,
+      "waypoints": []
+    },
+    {
+      "id": "a_5",
+      "sourceId": "op_1",
+      "targetId": "p_3",
+      "weight": 1,
+      "waypoints": []
+    },
+    {
+      "id": "a_6",
+      "sourceId": "p_2",
+      "targetId": "t_2",
+      "weight": 1,
+      "waypoints": []
+    },
+    {
+      "id": "a_7",
+      "sourceId": "p_3",
+      "targetId": "t_3",
+      "weight": 1,
+      "waypoints": []
+    },
+    {
+      "id": "a_8",
+      "sourceId": "t_2",
+      "targetId": "p_4",
+      "weight": 1,
+      "waypoints": []
+    },
+    {
+      "id": "a_9",
+      "sourceId": "t_3",
+      "targetId": "p_5",
+      "weight": 1,
+      "waypoints": []
+    },
+    {
+      "id": "a_10",
+      "sourceId": "p_4",
+      "targetId": "op_2",
+      "weight": 1,
+      "waypoints": []
+    },
+    {
+      "id": "a_11",
+      "sourceId": "p_5",
+      "targetId": "op_2",
+      "weight": 1,
+      "waypoints": []
+    },
+    {
+      "id": "a_12",
+      "sourceId": "op_2",
+      "targetId": "p_6",
+      "weight": 1,
+      "waypoints": []
+    },
+    {
+      "id": "a_13",
+      "sourceId": "p_6",
+      "targetId": "t_4",
+      "weight": 1,
+      "waypoints": []
+    },
+    {
+      "id": "a_14",
+      "sourceId": "p_6",
+      "targetId": "t_5",
+      "weight": 1,
+      "waypoints": []
+    },
+    {
+      "id": "a_15",
+      "sourceId": "t_4",
+      "targetId": "p_7",
+      "weight": 1,
+      "waypoints": []
+    },
+    {
+      "id": "a_16",
+      "sourceId": "p_7",
+      "targetId": "t_6",
+      "weight": 1,
+      "waypoints": []
+    },
+    {
+      "id": "a_17",
+      "sourceId": "t_6",
+      "targetId": "p_8",
+      "weight": 1,
+      "waypoints": []
+    },
+    {
+      "id": "a_18",
+      "sourceId": "p_8",
+      "targetId": "op_3",
+      "weight": 1,
+      "waypoints": []
+    },
+    {
+      "id": "a_19",
+      "sourceId": "op_3",
+      "targetId": "p_9",
+      "weight": 1,
+      "waypoints": []
+    },
+    {
+      "id": "a_20",
+      "sourceId": "p_9",
+      "targetId": "t_7",
+      "weight": 1,
+      "waypoints": []
+    },
+    {
+      "id": "a_21",
+      "sourceId": "t_7",
+      "targetId": "p_8",
+      "weight": 1,
+      "waypoints": []
+    },
+    {
+      "id": "a_22",
+      "sourceId": "op_3",
+      "targetId": "p_10",
+      "weight": 1,
+      "waypoints": []
+    },
+    {
+      "id": "a_23",
+      "sourceId": "p_10",
+      "targetId": "op_4",
+      "weight": 1,
+      "waypoints": []
+    },
+    {
+      "id": "a_24",
+      "sourceId": "op_4",
+      "targetId": "p_11",
+      "weight": 1,
+      "waypoints": []
+    },
+    {
+      "id": "a_25",
+      "sourceId": "op_4",
+      "targetId": "p_12",
+      "weight": 1,
+      "waypoints": []
+    },
+    {
+      "id": "a_26",
+      "sourceId": "p_11",
+      "targetId": "t_8",
+      "weight": 1,
+      "waypoints": []
+    },
+    {
+      "id": "a_27",
+      "sourceId": "p_12",
+      "targetId": "t_9",
+      "weight": 1,
+      "waypoints": []
+    },
+    {
+      "id": "a_28",
+      "sourceId": "t_8",
+      "targetId": "p_13",
+      "weight": 1,
+      "waypoints": []
+    },
+    {
+      "id": "a_29",
+      "sourceId": "t_9",
+      "targetId": "p_13",
+      "weight": 1,
+      "waypoints": []
+    },
+    {
+      "id": "a_30",
+      "sourceId": "t_5",
+      "targetId": "p_13",
+      "weight": 1,
+      "waypoints": []
+    },
+    {
+      "id": "a_31",
+      "sourceId": "p_13",
+      "targetId": "t_10",
+      "weight": 1,
+      "waypoints": []
+    },
+    {
+      "id": "a_32",
+      "sourceId": "t_10",
+      "targetId": "p_end",
+      "weight": 1,
+      "waypoints": []
+    }
+  ],
+  "metadata": {
+    "exportedAt": "2026-12-07T14:42:49.358Z",
+    "format": "woped-next",
+    "version": "1.0"
+  }
+}
