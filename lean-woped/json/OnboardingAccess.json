@@ -68,14 +68,14 @@
         {
           "id": "tr_1",
           "type": "resource",
-          "role": "HR Specialist",
-          "orgUnit": "Human Resources",
+          "roleName": "HR Specialist",
+          "organizationalUnitName": "Human Resources",
           "position": { "x": 500, "y": 115 }
         }
       ],
       "resource": {
-        "role": "HR Specialist",
-        "orgUnit": "Human Resources"
+        "roleName": "HR Specialist",
+        "organizationalUnitName": "Human Resources"
       }
     },
     {
@@ -91,8 +91,8 @@
         }
       ],
       "resource": {
-        "role": "HR Specialist",
-        "orgUnit": "Human Resources"
+        "roleName": "HR Specialist",
+        "organizationalUnitName": "Human Resources"
       }
     },
     {
@@ -103,14 +103,14 @@
         {
           "id": "tr_3",
           "type": "time",
-          "time": 48,
+          "delay": 48,
           "timeUnit": "hours",
           "position": { "x": 780, "y": 175 }
         }
       ],
       "resource": {
-        "role": "HR Manager",
-        "orgUnit": "Human Resources"
+        "roleName": "HR Manager",
+        "organizationalUnitName": "Human Resources"
       }
     },
     {
@@ -121,14 +121,14 @@
         {
           "id": "tr_4",
           "type": "resource",
-          "role": "IT Administrator",
-          "orgUnit": "IT Operations",
+          "roleName": "IT Administrator",
+          "organizationalUnitName": "IT Operations",
           "position": { "x": 640, "y": 315 }
         }
       ],
       "resource": {
-        "role": "IT Administrator",
-        "orgUnit": "IT Operations"
+        "roleName": "IT Administrator",
+        "organizationalUnitName": "IT Operations"
       }
     },
     {
@@ -139,14 +139,14 @@
         {
           "id": "tr_5",
           "type": "resource",
-          "role": "Department Lead",
-          "orgUnit": "Engineering",
+          "roleName": "Department Lead",
+          "organizationalUnitName": "Engineering",
           "position": { "x": 1340, "y": 215 }
         }
       ],
       "resource": {
-        "role": "Department Lead",
-        "orgUnit": "Engineering"
+        "roleName": "Department Lead",
+        "organizationalUnitName": "Engineering"
       }
     }
   ],
@@ -157,8 +157,8 @@
       "position": { "x": 220, "y": 240 },
       "operatorType": "and-split",
       "resource": {
-        "role": "HR Specialist",
-        "orgUnit": "Human Resources"
+        "roleName": "HR Specialist",
+        "organizationalUnitName": "Human Resources"
       }
     },
     {
@@ -170,31 +170,31 @@
         {
           "id": "tr_6",
           "type": "resource",
-          "role": "Security Officer",
-          "orgUnit": "Information Security",
+          "roleName": "Security Officer",
+          "organizationalUnitName": "Information Security",
           "position": { "x": 1060, "y": 215 }
         }
       ],
       "resource": {
-        "role": "Security Officer",
-        "orgUnit": "Information Security"
+        "roleName": "Security Officer",
+        "organizationalUnitName": "Information Security"
       }
     }
   ],
   "subProcesses": [],
   "resources": {
     "roles": [
-      { "name": "HR Specialist" },
-      { "name": "HR Manager" },
-      { "name": "IT Administrator" },
-      { "name": "Security Officer" },
-      { "name": "Department Lead" }
+      { "id": "r_1", "name": "HR Specialist" },
+      { "id": "r_2", "name": "HR Manager" },
+      { "id": "r_3", "name": "IT Administrator" },
+      { "id": "r_4", "name": "Security Officer" },
+      { "id": "r_5", "name": "Department Lead" }
     ],
     "organizationUnits": [
-      { "name": "Human Resources" },
-      { "name": "IT Operations" },
-      { "name": "Information Security" },
-      { "name": "Engineering" }
+      { "id": "ou_1", "name": "Human Resources" },
+      { "id": "ou_2", "name": "IT Operations" },
+      { "id": "ou_3", "name": "Information Security" },
+      { "id": "ou_4", "name": "Engineering" }
     ]
   },
   "arcs": [

@@ -1,6 +1,6 @@
 {
-  "id": "travel_booking_woped",
-  "name": "Travel Booking Process",
+  "id": "travel-booking",
+  "name": "Travel Booking",
   "places": [
     {
       "id": "p_start",

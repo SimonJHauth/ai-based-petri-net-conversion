@@ -1,6 +1,6 @@
 {
-  "id": "proc_08_onboarding_access_mgmt",
-  "name": "Employee Onboarding and Access Provisioning",
+  "id": "onboarding-access",
+  "name": "Onboarding Access",
   "places": [
     {
       "id": "p_start",

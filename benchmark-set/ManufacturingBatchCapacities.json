@@ -1,6 +1,6 @@
 {
-  "id": "proc_09_manufacturing_batch_capacities",
-  "name": "Manufacturing Batch Heat-Treatment and QA",
+  "id": "manufacturing-batch-capacities",
+  "name": "Manufacturing Batch Capacities",
   "places": [
     {
       "id": "p_start",

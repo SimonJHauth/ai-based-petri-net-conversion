@@ -1,6 +1,6 @@
 {
-  "id": "proc_10_enterprise_procurement_e2e",
-  "name": "Enterprise Vendor Procurement and Contract Approval",
+  "id": "procurement",
+  "name": "Procurement",
   "places": [
     {
       "id": "p_start",

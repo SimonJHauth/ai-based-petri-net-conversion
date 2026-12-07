@@ -1,6 +1,6 @@
 {
-  "id": "proc_07_insurance_claim_combined",
-  "name": "Insurance Claim Assessment with Combined Operators",
+  "id": "insurance-claim",
+  "name": "Insurance Claim",
   "places": [
     {
       "id": "p_start",
