@@ -1,0 +1,483 @@
+{
+  "id": "proc_10_enterprise_procurement_e2e",
+  "name": "Enterprise Vendor Procurement and Contract Approval",
+  "places": [
+    {
+      "id": "p_start",
+      "name": "Purchase Request Submitted",
+      "position": {
+        "x": 80,
+        "y": 260
+      },
+      "tokens": 1,
+      "capacity": -1
+    },
+    {
+      "id": "p_intake_verified",
+      "name": "Request Verified",
+      "position": {
+        "x": 360,
+        "y": 260
+      },
+      "tokens": 0,
+      "capacity": -1
+    },
+    {
+      "id": "p_budget_path",
+      "name": "Budget Check Pending",
+      "position": {
+        "x": 640,
+        "y": 140
+      },
+      "tokens": 0,
+      "capacity": -1
+    },
+    {
+      "id": "p_vendor_path",
+      "name": "Vendor Audit Pending",
+      "position": {
+        "x": 640,
+        "y": 380
+      },
+      "tokens": 0,
+      "capacity": -1
+    },
+    {
+      "id": "p_budget_ok",
+      "name": "p_budget_ok",
+      "position": {
+        "x": 920,
+        "y": 140
+      },
+      "tokens": 0,
+      "capacity": -1
+    },
+    {
+      "id": "p_vendor_ok",
+      "name": "p_vendor_ok",
+      "position": {
+        "x": 920,
+        "y": 380
+      },
+      "tokens": 0,
+      "capacity": -1
+    },
+    {
+      "id": "p_rework_loop",
+      "name": "Revision Requested",
+      "position": {
+        "x": 1240,
+        "y": 500
+      },
+      "tokens": 0,
+      "capacity": -1
+    },
+    {
+      "id": "p_contract_draft",
+      "name": "Ready for Legal Review",
+      "position": {
+        "x": 1200,
+        "y": 260
+      },
+      "tokens": 0,
+      "capacity": -1
+    },
+    {
+      "id": "p_await_counter_sign",
+      "name": "Sent to Vendor",
+      "position": {
+        "x": 1480,
+        "y": 260
+      },
+      "tokens": 0,
+      "capacity": -1
+    },
+    {
+      "id": "p_signed",
+      "name": "Contract Executed",
+      "position": {
+        "x": 1760,
+        "y": 260
+      },
+      "tokens": 0,
+      "capacity": -1
+    },
+    {
+      "id": "p_end",
+      "name": "Procurement Completed",
+      "position": {
+        "x": 2040,
+        "y": 260
+      },
+      "tokens": 0,
+      "capacity": -1
+    }
+  ],
+  "transitions": [
+    {
+      "id": "t_validate_req",
+      "name": "Validate Purchase Requisition",
+      "position": {
+        "x": 220,
+        "y": 240
+      },
+      "triggers": []
+    },
+    {
+      "id": "t_check_budget",
+      "name": "Approve Cost Center Budget",
+      "position": {
+        "x": 780,
+        "y": 140
+      },
+      "triggers": []
+    },
+    {
+      "id": "t_vendor_due_diligence",
+      "name": "Perform Vendor Compliance Check",
+      "position": {
+        "x": 780,
+        "y": 380
+      }
+    },
+    {
+      "id": "t_silent_rework",
+      "name": "T4",
+      "position": {
+        "x": 360,
+        "y": 520
+      }
+    },
+    {
+      "id": "t_vendor_countersign",
+      "name": "Receive Countersigned Contract",
+      "position": {
+        "x": 1620,
+        "y": 180
+      },
+      "triggers": [
+        {
+          "id": "tr_10_3",
+          "type": "message",
+          "message": "Countersigned PDF",
+          "position": {
+            "x": 1620,
+            "y": 155
+          }
+        }
+      ]
+    },
+    {
+      "id": "t_sla_reminder",
+      "name": "Send Vendor SLA Reminder",
+      "position": {
+        "x": 1620,
+        "y": 340
+      },
+      "triggers": [
+        {
+          "id": "Jj4A_dik2Oo-qboTns7pq",
+          "type": "time",
+          "delay": 5,
+          "timeUnit": "days"
+        }
+      ]
+    },
+    {
+      "id": "t_create_po",
+      "name": "Issue Purchase Order in ERP",
+      "position": {
+        "x": 1900,
+        "y": 260
+      }
+    }
+  ],
+  "operators": [
+    {
+      "id": "op_rework_merge",
+      "name": "Merge Requisition Flow",
+      "position": {
+        "x": 500,
+        "y": 260
+      },
+      "operatorType": "xor-join-and-split"
+    },
+    {
+      "id": "op_gate_decision",
+      "name": "Evaluate Approval Gate",
+      "position": {
+        "x": 1060,
+        "y": 260
+      },
+      "operatorType": "and-join-xor-split"
+    }
+  ],
+  "subProcesses": [
+    {
+      "id": "sub_legal_review",
+      "name": "Legal & Compliance Contract Review",
+      "position": {
+        "x": 1340,
+        "y": 240
+      },
+      "subNetId": "subnet_legal_01",
+      "collapsed": true
+    }
+  ],
+  "arcs": [
+    {
+      "id": "a1",
+      "sourceId": "p_start",
+      "targetId": "t_validate_req",
+      "weight": 1,
+      "waypoints": []
+    },
+    {
+      "id": "a2",
+      "sourceId": "t_validate_req",
+      "targetId": "p_intake_verified",
+      "weight": 1,
+      "waypoints": []
+    },
+    {
+      "id": "a3",
+      "sourceId": "p_intake_verified",
+      "targetId": "op_rework_merge",
+      "weight": 1,
+      "waypoints": []
+    },
+    {
+      "id": "a4",
+      "sourceId": "p_rework_loop",
+      "targetId": "t_silent_rework",
+      "weight": 1,
+      "waypoints": []
+    },
+    {
+      "id": "a5",
+      "sourceId": "t_silent_rework",
+      "targetId": "p_intake_verified",
+      "weight": 1,
+      "waypoints": []
+    },
+    {
+      "id": "a6",
+      "sourceId": "op_rework_merge",
+      "targetId": "p_budget_path",
+      "weight": 1,
+      "waypoints": []
+    },
+    {
+      "id": "a7",
+      "sourceId": "op_rework_merge",
+      "targetId": "p_vendor_path",
+      "weight": 1,
+      "waypoints": []
+    },
+    {
+      "id": "a8",
+      "sourceId": "p_budget_path",
+      "targetId": "t_check_budget",
+      "weight": 1,
+      "waypoints": []
+    },
+    {
+      "id": "a9",
+      "sourceId": "t_check_budget",
+      "targetId": "p_budget_ok",
+      "weight": 1,
+      "waypoints": []
+    },
+    {
+      "id": "a10",
+      "sourceId": "p_vendor_path",
+      "targetId": "t_vendor_due_diligence",
+      "weight": 1,
+      "waypoints": []
+    },
+    {
+      "id": "a11",
+      "sourceId": "t_vendor_due_diligence",
+      "targetId": "p_vendor_ok",
+      "weight": 1,
+      "waypoints": []
+    },
+    {
+      "id": "a12",
+      "sourceId": "p_budget_ok",
+      "targetId": "op_gate_decision",
+      "weight": 1,
+      "waypoints": []
+    },
+    {
+      "id": "a13",
+      "sourceId": "p_vendor_ok",
+      "targetId": "op_gate_decision",
+      "weight": 1,
+      "waypoints": []
+    },
+    {
+      "id": "a14",
+      "sourceId": "op_gate_decision",
+      "targetId": "p_rework_loop",
+      "weight": 1,
+      "waypoints": []
+    },
+    {
+      "id": "a15",
+      "sourceId": "op_gate_decision",
+      "targetId": "p_contract_draft",
+      "weight": 1,
+      "waypoints": []
+    },
+    {
+      "id": "a16",
+      "sourceId": "p_contract_draft",
+      "targetId": "sub_legal_review",
+      "weight": 1,
+      "waypoints": []
+    },
+    {
+      "id": "a17",
+      "sourceId": "sub_legal_review",
+      "targetId": "p_await_counter_sign",
+      "weight": 1,
+      "waypoints": []
+    },
+    {
+      "id": "a18",
+      "sourceId": "p_await_counter_sign",
+      "targetId": "t_vendor_countersign",
+      "weight": 1,
+      "waypoints": []
+    },
+    {
+      "id": "a19",
+      "sourceId": "p_await_counter_sign",
+      "targetId": "t_sla_reminder",
+      "weight": 1,
+      "waypoints": []
+    },
+    {
+      "id": "a20",
+      "sourceId": "t_vendor_countersign",
+      "targetId": "p_signed",
+      "weight": 1,
+      "waypoints": []
+    },
+    {
+      "id": "a21",
+      "sourceId": "t_sla_reminder",
+      "targetId": "p_await_counter_sign",
+      "weight": 1,
+      "waypoints": []
+    },
+    {
+      "id": "a22",
+      "sourceId": "p_signed",
+      "targetId": "t_create_po",
+      "weight": 1,
+      "waypoints": []
+    },
+    {
+      "id": "a23",
+      "sourceId": "t_create_po",
+      "targetId": "p_end",
+      "weight": 1,
+      "waypoints": []
+    }
+  ],
+  "subNets": {
+    "subnet_legal_01": {
+      "id": "subnet_legal_01",
+      "name": "Legal & Compliance Contract Review",
+      "places": [
+        {
+          "id": "sp_start",
+          "name": "Draft Received",
+          "position": {
+            "x": 80,
+            "y": 200
+          },
+          "tokens": 1,
+          "capacity": -1
+        },
+        {
+          "id": "sp_clause_checked",
+          "name": "Clauses Reviewed",
+          "position": {
+            "x": 360,
+            "y": 200
+          },
+          "tokens": 0,
+          "capacity": -1
+        },
+        {
+          "id": "sp_end",
+          "name": "Legal Sign-Off Complete",
+          "position": {
+            "x": 640,
+            "y": 200
+          },
+          "tokens": 0,
+          "capacity": -1
+        }
+      ],
+      "transitions": [
+        {
+          "id": "st_review_clauses",
+          "name": "Review Liability Clauses",
+          "position": {
+            "x": 220,
+            "y": 200
+          }
+        },
+        {
+          "id": "st_approve_draft",
+          "name": "Approve Final Contract Text",
+          "position": {
+            "x": 500,
+            "y": 200
+          }
+        }
+      ],
+      "operators": [],
+      "subProcesses": [],
+      "arcs": [
+        {
+          "id": "sa1",
+          "sourceId": "sp_start",
+          "targetId": "st_review_clauses",
+          "weight": 1,
+          "waypoints": []
+        },
+        {
+          "id": "sa2",
+          "sourceId": "st_review_clauses",
+          "targetId": "sp_clause_checked",
+          "weight": 1,
+          "waypoints": []
+        },
+        {
+          "id": "sa3",
+          "sourceId": "sp_clause_checked",
+          "targetId": "st_approve_draft",
+          "weight": 1,
+          "waypoints": []
+        },
+        {
+          "id": "sa4",
+          "sourceId": "st_approve_draft",
+          "targetId": "sp_end",
+          "weight": 1,
+          "waypoints": []
+        }
+      ]
+    }
+  },
+  "metadata": {
+    "exportedAt": "2026-12-07T13:46:31.424Z",
+    "format": "woped-next",
+    "version": "1.0"
+  }
+}

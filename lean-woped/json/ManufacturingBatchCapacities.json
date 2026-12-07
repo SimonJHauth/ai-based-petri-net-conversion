@@ -1,0 +1,133 @@
+{
+  "id": "proc_09_manufacturing_batch_capacities",
+  "name": "Manufacturing Batch Heat-Treatment and QA",
+  "places": [
+    {
+      "id": "p_start",
+      "name": "Production Order Released",
+      "position": { "x": 80, "y": 240 },
+      "tokens": 1,
+      "capacity": -1
+    },
+    {
+      "id": "p_raw_buffer",
+      "name": "Oven Staging Buffer (Max 3)",
+      "position": { "x": 360, "y": 240 },
+      "tokens": 0,
+      "capacity": 3
+    },
+    {
+      "id": "p_oven_running",
+      "name": "Batch in Heat Treatment",
+      "position": { "x": 640, "y": 240 },
+      "tokens": 0,
+      "capacity": 1
+    },
+    {
+      "id": "p_tested_units",
+      "name": "Main Lot Queue",
+      "position": { "x": 920, "y": 140 },
+      "tokens": 0,
+      "capacity": 3
+    },
+    {
+      "id": "p_sample_tray",
+      "name": "QA Sample Tray",
+      "position": { "x": 920, "y": 340 },
+      "tokens": 0,
+      "capacity": 2
+    },
+    {
+      "id": "p_lot_packed",
+      "name": "Main Lot Packed",
+      "position": { "x": 1200, "y": 140 },
+      "tokens": 0,
+      "capacity": -1
+    },
+    {
+      "id": "p_sample_cleared",
+      "name": "QA Certificate Issued",
+      "position": { "x": 1200, "y": 340 },
+      "tokens": 0,
+      "capacity": -1
+    },
+    {
+      "id": "p_ready_ship",
+      "name": "Batch Ready for Dispatch",
+      "position": { "x": 1480, "y": 240 },
+      "tokens": 0,
+      "capacity": -1
+    },
+    {
+      "id": "p_end",
+      "name": "Batch Shipped",
+      "position": { "x": 1760, "y": 240 },
+      "tokens": 0,
+      "capacity": -1
+    }
+  ],
+  "transitions": [
+    {
+      "id": "t_cut_blanks",
+      "name": "Cut 3 Metal Blanks",
+      "position": { "x": 220, "y": 240 }
+    },
+    {
+      "id": "t_load_oven",
+      "name": "Load Batch of 3 into Furnace",
+      "position": { "x": 500, "y": 240 }
+    },
+    {
+      "id": "t_unload_split",
+      "name": "Unload Furnace & Split Sample",
+      "position": { "x": 780, "y": 240 }
+    },
+    {
+      "id": "t_pack_lot",
+      "name": "Pack 2 Production Units",
+      "position": { "x": 1060, "y": 140 }
+    },
+    {
+      "id": "t_test_sample",
+      "name": "Destructive Hardness Test",
+      "position": { "x": 1060, "y": 340 }
+    },
+    {
+      "id": "t_ship_batch",
+      "name": "Release Batch Delivery",
+      "position": { "x": 1620, "y": 240 }
+    }
+  ],
+  "operators": [
+    {
+      "id": "op_batch_sync",
+      "name": "Synchronize Lot and QA Clearance",
+      "position": { "x": 1340, "y": 240 },
+      "operatorType": "and-join"
+    }
+  ],
+  "subProcesses": [],
+  "arcs": [
+    { "id": "a1", "sourceId": "p_start", "targetId": "t_cut_blanks", "weight": 1, "waypoints": [] },
+    { "id": "a2", "sourceId": "t_cut_blanks", "targetId": "p_raw_buffer", "weight": 3, "waypoints": [] },
+    { "id": "a3", "sourceId": "p_raw_buffer", "targetId": "t_load_oven", "weight": 3, "waypoints": [] },
+    { "id": "a4", "sourceId": "t_load_oven", "targetId": "p_oven_running", "weight": 1, "waypoints": [] },
+    { "id": "a5", "sourceId": "p_oven_running", "targetId": "t_unload_split", "weight": 1, "waypoints": [] },
+    { "id": "a6", "sourceId": "t_unload_split", "targetId": "p_tested_units", "weight": 2, "waypoints": [] },
+    { "id": "a7", "sourceId": "t_unload_split", "targetId": "p_sample_tray", "weight": 1, "waypoints": [] },
+    { "id": "a8", "sourceId": "p_tested_units", "targetId": "t_pack_lot", "weight": 2, "waypoints": [] },
+    { "id": "a9", "sourceId": "t_pack_lot", "targetId": "p_lot_packed", "weight": 1, "waypoints": [] },
+    { "id": "a10", "sourceId": "p_sample_tray", "targetId": "t_test_sample", "weight": 1, "waypoints": [] },
+    { "id": "a11", "sourceId": "t_test_sample", "targetId": "p_sample_cleared", "weight": 1, "waypoints": [] },
+    { "id": "a12", "sourceId": "p_lot_packed", "targetId": "op_batch_sync", "weight": 1, "waypoints": [] },
+    { "id": "a13", "sourceId": "p_sample_cleared", "targetId": "op_batch_sync", "weight": 1, "waypoints": [] },
+    { "id": "a14", "sourceId": "op_batch_sync", "targetId": "p_ready_ship", "weight": 1, "waypoints": [] },
+    { "id": "a15", "sourceId": "p_ready_ship", "targetId": "t_ship_batch", "weight": 1, "waypoints": [] },
+    { "id": "a16", "sourceId": "t_ship_batch", "targetId": "p_end", "weight": 1, "waypoints": [] }
+  ],
+  "metadata": {
+    "exportedAt": "2026-12-07T15:00:00.000Z",
+    "format": "woped-next",
+    "version": "1.0"
+  }
+}

@@ -1,0 +1,290 @@
+{
+  "id": "proc_08_onboarding_access_mgmt",
+  "name": "Employee Onboarding and Access Provisioning",
+  "places": [
+    {
+      "id": "p_start",
+      "name": "Contract Signed",
+      "position": {
+        "x": 80,
+        "y": 240
+      },
+      "tokens": 1,
+      "capacity": -1
+    },
+    {
+      "id": "p_hr_ready",
+      "name": "HR Profile Ready",
+      "position": {
+        "x": 360,
+        "y": 140
+      },
+      "tokens": 0,
+      "capacity": -1
+    },
+    {
+      "id": "p_it_ready",
+      "name": "IT Request Ready",
+      "position": {
+        "x": 360,
+        "y": 340
+      },
+      "tokens": 0,
+      "capacity": -1
+    },
+    {
+      "id": "p_await_docs",
+      "name": "Awaiting Employee Docs",
+      "position": {
+        "x": 640,
+        "y": 140
+      },
+      "tokens": 0,
+      "capacity": -1
+    },
+    {
+      "id": "p_hr_done",
+      "name": "HR Onboarding Complete",
+      "position": {
+        "x": 920,
+        "y": 140
+      },
+      "tokens": 0,
+      "capacity": -1
+    },
+    {
+      "id": "p_it_done",
+      "name": "Accounts Provisioned",
+      "position": {
+        "x": 920,
+        "y": 340
+      },
+      "tokens": 0,
+      "capacity": -1
+    },
+    {
+      "id": "p_approved",
+      "name": "Access Approved",
+      "position": {
+        "x": 1200,
+        "y": 240
+      },
+      "tokens": 0,
+      "capacity": -1
+    },
+    {
+      "id": "p_end",
+      "name": "Onboarding Completed",
+      "position": {
+        "x": 1480,
+        "y": 240
+      },
+      "tokens": 0,
+      "capacity": -1
+    }
+  ],
+  "transitions": [
+    {
+      "id": "t_create_hr_file",
+      "name": "Create Personnel File",
+      "position": {
+        "x": 500,
+        "y": 140
+      },
+      "triggers": []
+    },
+    {
+      "id": "t_receive_tax_form",
+      "name": "Receive Signed Tax Form",
+      "position": {
+        "x": 780,
+        "y": 100
+      },
+      "triggers": [
+        {
+          "id": "tr_2",
+          "type": "message",
+          "message": "Signed Tax Form",
+          "position": {
+            "x": 780,
+            "y": 75
+          }
+        }
+      ]
+    },
+    {
+      "id": "t_doc_timeout",
+      "name": "Escalate Missing Documents",
+      "position": {
+        "x": 780,
+        "y": 200
+      },
+      "triggers": [
+        {
+          "id": "TKK04nYau6EdMMkFdqq48",
+          "type": "time",
+          "delay": 2,
+          "timeUnit": "days"
+        }
+      ]
+    },
+    {
+      "id": "t_provision_iam",
+      "name": "Provision IAM and Laptop",
+      "position": {
+        "x": 640,
+        "y": 340
+      },
+      "triggers": []
+    },
+    {
+      "id": "t_handover",
+      "name": "Confirm Day-1 Handover",
+      "position": {
+        "x": 1340,
+        "y": 240
+      },
+      "triggers": []
+    }
+  ],
+  "operators": [
+    {
+      "id": "op_kickoff",
+      "name": "Initiate Parallel Onboarding",
+      "position": {
+        "x": 220,
+        "y": 240
+      },
+      "operatorType": "and-split"
+    },
+    {
+      "id": "op_security_signoff",
+      "name": "Approve Security Clearance",
+      "position": {
+        "x": 1060,
+        "y": 240
+      },
+      "operatorType": "and-join"
+    }
+  ],
+  "subProcesses": [],
+  "arcs": [
+    {
+      "id": "a1",
+      "sourceId": "p_start",
+      "targetId": "op_kickoff",
+      "weight": 1,
+      "waypoints": []
+    },
+    {
+      "id": "a2",
+      "sourceId": "op_kickoff",
+      "targetId": "p_hr_ready",
+      "weight": 1,
+      "waypoints": []
+    },
+    {
+      "id": "a3",
+      "sourceId": "op_kickoff",
+      "targetId": "p_it_ready",
+      "weight": 1,
+      "waypoints": []
+    },
+    {
+      "id": "a4",
+      "sourceId": "p_hr_ready",
+      "targetId": "t_create_hr_file",
+      "weight": 1,
+      "waypoints": []
+    },
+    {
+      "id": "a5",
+      "sourceId": "t_create_hr_file",
+      "targetId": "p_await_docs",
+      "weight": 1,
+      "waypoints": []
+    },
+    {
+      "id": "a6",
+      "sourceId": "p_await_docs",
+      "targetId": "t_receive_tax_form",
+      "weight": 1,
+      "waypoints": []
+    },
+    {
+      "id": "a7",
+      "sourceId": "p_await_docs",
+      "targetId": "t_doc_timeout",
+      "weight": 1,
+      "waypoints": []
+    },
+    {
+      "id": "a8",
+      "sourceId": "t_receive_tax_form",
+      "targetId": "p_hr_done",
+      "weight": 1,
+      "waypoints": []
+    },
+    {
+      "id": "a9",
+      "sourceId": "t_doc_timeout",
+      "targetId": "p_hr_done",
+      "weight": 1,
+      "waypoints": []
+    },
+    {
+      "id": "a10",
+      "sourceId": "p_it_ready",
+      "targetId": "t_provision_iam",
+      "weight": 1,
+      "waypoints": []
+    },
+    {
+      "id": "a11",
+      "sourceId": "t_provision_iam",
+      "targetId": "p_it_done",
+      "weight": 1,
+      "waypoints": []
+    },
+    {
+      "id": "a12",
+      "sourceId": "p_hr_done",
+      "targetId": "op_security_signoff",
+      "weight": 1,
+      "waypoints": []
+    },
+    {
+      "id": "a13",
+      "sourceId": "p_it_done",
+      "targetId": "op_security_signoff",
+      "weight": 1,
+      "waypoints": []
+    },
+    {
+      "id": "a14",
+      "sourceId": "op_security_signoff",
+      "targetId": "p_approved",
+      "weight": 1,
+      "waypoints": []
+    },
+    {
+      "id": "a15",
+      "sourceId": "p_approved",
+      "targetId": "t_handover",
+      "weight": 1,
+      "waypoints": []
+    },
+    {
+      "id": "a16",
+      "sourceId": "t_handover",
+      "targetId": "p_end",
+      "weight": 1,
+      "waypoints": []
+    }
+  ],
+  "metadata": {
+    "exportedAt": "2026-12-07T13:40:56.533Z",
+    "format": "woped-next",
+    "version": "1.0"
+  }
+}
