@@ -1,0 +1,54 @@
+"""Lädt und prüft config.yaml."""
+
+from __future__ import annotations
+
+from pathlib import Path
+from typing import Literal
+
+import yaml
+from dotenv import load_dotenv
+from pydantic import BaseModel
+
+ROOT = Path(__file__).resolve().parent.parent
+DEFAULT_CONFIG = ROOT / "config.yaml"
+
+
+class PathsConfig(BaseModel):
+    benchmark_json: Path = Path("benchmark-set")
+    benchmark_pnml: Path = Path("data/input/pnml")
+    output: Path = Path("data/output")
+    results: Path = Path("results")
+
+
+class PreprocessConfig(BaseModel):
+    subprocess_mode: Literal["flat", "hierarchical"] = "flat"
+    include_extras_in_prompt: bool = False
+
+
+class LLMConfig(BaseModel):
+    provider: str = "anthropic"
+    model: str = "claude-opus-5-5"
+    max_tokens: int = 64000
+    temperature: float | None = None
+    effort: Literal["low", "medium", "high", "xhigh", "max"] | None = "high"
+    refusal_fallback: bool = True
+    timeout_s: float = 600
+
+
+class Config(BaseModel):
+    paths: PathsConfig = PathsConfig()
+    preprocess: PreprocessConfig = PreprocessConfig()
+    llm: LLMConfig = LLMConfig()
+
+
+def load_config(path: str | Path = DEFAULT_CONFIG) -> Config:
+    # API-Schlüssel aus .env in die Umgebungsvariablen übernehmen (bereits gesetzte bleiben).
+    load_dotenv(ROOT / ".env")
+    data = yaml.safe_load(Path(path).read_text(encoding="utf-8")) or {}
+    config = Config.model_validate(data)
+    # Relative Pfade beziehen sich auf das Projektverzeichnis, nicht auf das Arbeitsverzeichnis.
+    for name in PathsConfig.model_fields:
+        value = getattr(config.paths, name)
+        if not value.is_absolute():
+            setattr(config.paths, name, ROOT / value)
+    return config

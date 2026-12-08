@@ -1,0 +1,26 @@
+# Konfiguration des PoC. Pfade sind relativ zum Projektverzeichnis.
+# API-Schlüssel stehen NICHT hier, sondern in .env bzw. Umgebungsvariablen (z. B. ANTHROPIC_API_KEY).
+
+paths:
+  benchmark_json: benchmark-set       # WoPeD-Next-JSON-Modelle des Benchmarks
+  benchmark_pnml: data/input/pnml     # PNML-Modelle (Parser folgt)
+  output: data/output
+  results: results
+
+preprocess:
+  subprocess_mode: flat               # flat | hierarchical
+  include_extras_in_prompt: false     # Ressourcen, Trigger, Zeiten an das LLM übergeben?
+
+llm:
+  provider: anthropic                 # Schlüssel in src/convert/llm_client.py (PROVIDERS)
+  model: claude-opus-5-5
+  max_tokens: 64000
+  # Aktuelle Claude-Modelle lehnen "temperature" ab (HTTP 400). Nur für Anbieter/Modelle setzen,
+  # die den Parameter unterstützen; null = nicht senden.
+  temperature: null
+  # Denktiefe bei Claude-Modellen: low | medium | high | xhigh | max (null = Modellstandard)
+  effort: high
+  # Serverseitiger Ausweichmodus bei Ablehnung durch Sicherheitsfilter. Antwortet dann ein
+  # anderes Modell, wird das in jedem Lauf als "model" protokolliert.
+  refusal_fallback: true
+  timeout_s: 600

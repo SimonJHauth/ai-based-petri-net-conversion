@@ -1,0 +1,18 @@
+[project]
+name = "woped-llm-conversion"
+version = "0.1.0"
+description = "PoC: LLM-gestützte Konvertierung von WoPeD-Workflownetzen nach BPMN 2.0 und YAWL"
+requires-python = ">=3.11"
+dependencies = [
+    "pydantic>=2",
+    "pyyaml>=6",
+    "python-dotenv>=1",
+    "anthropic>=2.17",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
