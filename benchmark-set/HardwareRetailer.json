@@ -5,112 +5,180 @@
     {
       "id": "p_start",
       "name": "Goods to ship",
-      "position": { "x": 80, "y": 280 },
+      "position": {
+        "x": 80,
+        "y": 280
+      },
       "tokens": 1,
       "capacity": -1
     },
     {
       "id": "p_ship_branch",
       "name": "P_ship_branch",
-      "position": { "x": 300, "y": 200 },
+      "position": {
+        "x": 300,
+        "y": 200
+      },
       "tokens": 0,
       "capacity": -1
     },
     {
       "id": "p_pack_branch",
       "name": "P_pack_branch",
-      "position": { "x": 300, "y": 420 },
+      "position": {
+        "x": 300,
+        "y": 420
+      },
       "tokens": 0,
       "capacity": -1
     },
     {
       "id": "p_mode",
       "name": "Mode of delivery",
-      "position": { "x": 600, "y": 200 },
+      "position": {
+        "x": 600,
+        "y": 200
+      },
       "tokens": 0,
       "capacity": -1
     },
     {
       "id": "p_special_1",
       "name": "P_special_1",
-      "position": { "x": 760, "y": 280 },
+      "position": {
+        "x": 760,
+        "y": 280
+      },
       "tokens": 0,
       "capacity": -1
     },
     {
       "id": "p_special_2",
       "name": "P_special_2",
-      "position": { "x": 1060, "y": 280 },
+      "position": {
+        "x": 1060,
+        "y": 280
+      },
       "tokens": 0,
       "capacity": -1
     },
     {
       "id": "p_normal_1",
       "name": "P_normal_1",
-      "position": { "x": 760, "y": 120 },
+      "position": {
+        "x": 760,
+        "y": 120
+      },
       "tokens": 0,
       "capacity": -1
     },
     {
       "id": "p_ins_check",
       "name": "Extra insurance necessary?",
-      "position": { "x": 1060, "y": 120 },
+      "position": {
+        "x": 1060,
+        "y": 120
+      },
       "tokens": 0,
       "capacity": -1
     },
     {
       "id": "p_ins_req",
       "name": "P_ins_req",
-      "position": { "x": 1280, "y": 60 },
+      "position": {
+        "x": 1280,
+        "y": 60
+      },
       "tokens": 0,
       "capacity": -1
     },
     {
       "id": "p_ins_done",
       "name": "P_ins_done",
-      "position": { "x": 1580, "y": 60 },
+      "position": {
+        "x": 1580,
+        "y": 60
+      },
       "tokens": 0,
       "capacity": -1
     },
     {
       "id": "p_label_ready",
       "name": "P_label_ready",
-      "position": { "x": 1720, "y": 120 },
+      "position": {
+        "x": 1720,
+        "y": 120
+      },
       "tokens": 0,
       "capacity": -1
     },
     {
       "id": "p_normal_done",
       "name": "P_normal_done",
-      "position": { "x": 2020, "y": 120 },
+      "position": {
+        "x": 2020,
+        "y": 120
+      },
       "tokens": 0,
       "capacity": -1
     },
     {
       "id": "p_paperwork_done",
       "name": "P_paperwork_done",
-      "position": { "x": 2180, "y": 200 },
+      "position": {
+        "x": 2180,
+        "y": 200
+      },
       "tokens": 0,
       "capacity": -1
     },
     {
       "id": "p_goods_packaged",
       "name": "P_goods_packaged",
-      "position": { "x": 2180, "y": 420 },
+      "position": {
+        "x": 2180,
+        "y": 420
+      },
       "tokens": 0,
       "capacity": -1
     },
     {
       "id": "p_ready_move",
       "name": "P_ready_move",
-      "position": { "x": 2440, "y": 280 },
+      "position": {
+        "x": 2440,
+        "y": 280
+      },
       "tokens": 0,
       "capacity": -1
     },
     {
       "id": "p_end",
       "name": "Goods available for pick",
-      "position": { "x": 2740, "y": 280 },
+      "position": {
+        "x": 2740,
+        "y": 280
+      },
+      "tokens": 0,
+      "capacity": -1
+    },
+    {
+      "id": "C6J1cig-w06_wG83byOuj",
+      "name": "P17",
+      "position": {
+        "x": 1460,
+        "y": 160
+      },
+      "tokens": 0,
+      "capacity": -1
+    },
+    {
+      "id": "zzaZ70BWyta8te69Z7Vm5",
+      "name": "P18",
+      "position": {
+        "x": 1720,
+        "y": 260
+      },
       "tokens": 0,
       "capacity": -1
     }
@@ -119,7 +187,10 @@
     {
       "id": "t_decide_mode",
       "name": "Decide if normal post or special shipment",
-      "position": { "x": 450, "y": 200 },
+      "position": {
+        "x": 450,
+        "y": 200
+      },
       "triggers": [
         {
           "id": "tr_1",
@@ -130,7 +201,10 @@
     {
       "id": "t_req_quotes",
       "name": "Request quotes from carriers",
-      "position": { "x": 910, "y": 280 },
+      "position": {
+        "x": 910,
+        "y": 280
+      },
       "triggers": [
         {
           "id": "tr_2",
@@ -143,115 +217,365 @@
     {
       "id": "t_assign_carrier",
       "name": "Assign a carrier & prepare paperwork",
-      "position": { "x": 1350, "y": 280 }
+      "position": {
+        "x": 1350,
+        "y": 280
+      }
     },
     {
       "id": "t_check_ins",
       "name": "Check if extra insurance is necessary",
-      "position": { "x": 910, "y": 120 }
+      "position": {
+        "x": 910,
+        "y": 120
+      }
     },
     {
       "id": "t_ins_yes",
       "name": "Extra insurance required",
-      "position": { "x": 1170, "y": 60 }
+      "position": {
+        "x": 1170,
+        "y": 60
+      }
     },
     {
       "id": "t_take_ins",
       "name": "Take out extra insurance",
-      "position": { "x": 1430, "y": 60 }
+      "position": {
+        "x": 1430,
+        "y": 60
+      }
     },
     {
       "id": "t_ins_no",
       "name": "No extra insurance",
-      "position": { "x": 1430, "y": 160 }
+      "position": {
+        "x": 1300,
+        "y": 140
+      }
     },
     {
       "id": "t_fill_label",
       "name": "Fill in a Post label",
-      "position": { "x": 1870, "y": 120 }
+      "position": {
+        "x": 1870,
+        "y": 120
+      }
     },
     {
       "id": "t_package_goods",
       "name": "Package goods",
-      "position": { "x": 1150, "y": 420 }
+      "position": {
+        "x": 1150,
+        "y": 420
+      }
     },
     {
       "id": "t_move_package",
       "name": "Add paperwork and move package to pick area",
-      "position": { "x": 2590, "y": 280 }
+      "position": {
+        "x": 2590,
+        "y": 280
+      }
     }
   ],
   "operators": [
     {
       "id": "op_and_split",
       "name": "Split Shipping & Packaging",
-      "position": { "x": 190, "y": 280 },
+      "position": {
+        "x": 190,
+        "y": 280
+      },
       "operatorType": "and-split"
     },
     {
       "id": "op_xor_mode_split",
       "name": "Mode of delivery",
-      "position": { "x": 680, "y": 200 },
+      "position": {
+        "x": 680,
+        "y": 200
+      },
       "operatorType": "xor-split"
     },
     {
       "id": "op_xor_ins_join",
       "name": "Join Insurance Choice",
-      "position": { "x": 1650, "y": 120 },
+      "position": {
+        "x": 1650,
+        "y": 120
+      },
       "operatorType": "xor-join"
     },
     {
       "id": "op_xor_mode_join",
       "name": "Join Delivery Mode",
-      "position": { "x": 2100, "y": 200 },
+      "position": {
+        "x": 2100,
+        "y": 200
+      },
       "operatorType": "xor-join"
     },
     {
       "id": "op_and_join",
       "name": "Join Shipping & Packaging",
-      "position": { "x": 2320, "y": 280 },
+      "position": {
+        "x": 2320,
+        "y": 280
+      },
       "operatorType": "and-join"
     }
   ],
-
   "subProcesses": [],
   "arcs": [
-    { "id": "a1", "sourceId": "p_start", "targetId": "op_and_split", "weight": 1, "waypoints": [] },
-    { "id": "a2", "sourceId": "op_and_split", "targetId": "p_ship_branch", "weight": 1, "waypoints": [] },
-    { "id": "a3", "sourceId": "op_and_split", "targetId": "p_pack_branch", "weight": 1, "waypoints": [] },
-    { "id": "a4", "sourceId": "p_ship_branch", "targetId": "t_decide_mode", "weight": 1, "waypoints": [] },
-    { "id": "a5", "sourceId": "t_decide_mode", "targetId": "p_mode", "weight": 1, "waypoints": [] },
-    { "id": "a6", "sourceId": "p_mode", "targetId": "op_xor_mode_split", "weight": 1, "waypoints": [] },
-    { "id": "a7", "sourceId": "op_xor_mode_split", "targetId": "p_special_1", "weight": 1, "waypoints": [] },
-    { "id": "a8", "sourceId": "op_xor_mode_split", "targetId": "p_normal_1", "weight": 1, "waypoints": [] },
-    { "id": "a9", "sourceId": "p_special_1", "targetId": "t_req_quotes", "weight": 1, "waypoints": [] },
-    { "id": "a10", "sourceId": "t_req_quotes", "targetId": "p_special_2", "weight": 1, "waypoints": [] },
-    { "id": "a11", "sourceId": "p_special_2", "targetId": "t_assign_carrier", "weight": 1, "waypoints": [] },
-    { "id": "a12", "sourceId": "t_assign_carrier", "targetId": "op_xor_mode_join", "weight": 1, "waypoints": [] },
-    { "id": "a13", "sourceId": "p_normal_1", "targetId": "t_check_ins", "weight": 1, "waypoints": [] },
-    { "id": "a14", "sourceId": "t_check_ins", "targetId": "p_ins_check", "weight": 1, "waypoints": [] },
-    { "id": "a15", "sourceId": "p_ins_check", "targetId": "t_ins_yes", "weight": 1, "waypoints": [] },
-    { "id": "a16", "sourceId": "p_ins_check", "targetId": "t_ins_no", "weight": 1, "waypoints": [] },
-    { "id": "a17", "sourceId": "t_ins_yes", "targetId": "p_ins_req", "weight": 1, "waypoints": [] },
-    { "id": "a18", "sourceId": "p_ins_req", "targetId": "t_take_ins", "weight": 1, "waypoints": [] },
-    { "id": "a19", "sourceId": "t_take_ins", "targetId": "p_ins_done", "weight": 1, "waypoints": [] },
-    { "id": "a20", "sourceId": "p_ins_done", "targetId": "op_xor_ins_join", "weight": 1, "waypoints": [] },
-    { "id": "a21", "sourceId": "t_ins_no", "targetId": "op_xor_ins_join", "weight": 1, "waypoints": [] },
-    { "id": "a22", "sourceId": "op_xor_ins_join", "targetId": "p_label_ready", "weight": 1, "waypoints": [] },
-    { "id": "a23", "sourceId": "p_label_ready", "targetId": "t_fill_label", "weight": 1, "waypoints": [] },
-    { "id": "a24", "sourceId": "t_fill_label", "targetId": "p_normal_done", "weight": 1, "waypoints": [] },
-    { "id": "a25", "sourceId": "p_normal_done", "targetId": "op_xor_mode_join", "weight": 1, "waypoints": [] },
-    { "id": "a26", "sourceId": "op_xor_mode_join", "targetId": "p_paperwork_done", "weight": 1, "waypoints": [] },
-    { "id": "a27", "sourceId": "p_pack_branch", "targetId": "t_package_goods", "weight": 1, "waypoints": [] },
-    { "id": "a28", "sourceId": "t_package_goods", "targetId": "p_goods_packaged", "weight": 1, "waypoints": [] },
-    { "id": "a29", "sourceId": "p_paperwork_done", "targetId": "op_and_join", "weight": 1, "waypoints": [] },
-    { "id": "a30", "sourceId": "p_goods_packaged", "targetId": "op_and_join", "weight": 1, "waypoints": [] },
-    { "id": "a31", "sourceId": "op_and_join", "targetId": "p_ready_move", "weight": 1, "waypoints": [] },
-    { "id": "a32", "sourceId": "p_ready_move", "targetId": "t_move_package", "weight": 1, "waypoints": [] },
-    { "id": "a33", "sourceId": "t_move_package", "targetId": "p_end", "weight": 1, "waypoints": [] }
+    {
+      "id": "a1",
+      "sourceId": "p_start",
+      "targetId": "op_and_split",
+      "weight": 1,
+      "waypoints": []
+    },
+    {
+      "id": "a2",
+      "sourceId": "op_and_split",
+      "targetId": "p_ship_branch",
+      "weight": 1,
+      "waypoints": []
+    },
+    {
+      "id": "a3",
+      "sourceId": "op_and_split",
+      "targetId": "p_pack_branch",
+      "weight": 1,
+      "waypoints": []
+    },
+    {
+      "id": "a4",
+      "sourceId": "p_ship_branch",
+      "targetId": "t_decide_mode",
+      "weight": 1,
+      "waypoints": []
+    },
+    {
+      "id": "a5",
+      "sourceId": "t_decide_mode",
+      "targetId": "p_mode",
+      "weight": 1,
+      "waypoints": []
+    },
+    {
+      "id": "a6",
+      "sourceId": "p_mode",
+      "targetId": "op_xor_mode_split",
+      "weight": 1,
+      "waypoints": []
+    },
+    {
+      "id": "a7",
+      "sourceId": "op_xor_mode_split",
+      "targetId": "p_special_1",
+      "weight": 1,
+      "waypoints": []
+    },
+    {
+      "id": "a8",
+      "sourceId": "op_xor_mode_split",
+      "targetId": "p_normal_1",
+      "weight": 1,
+      "waypoints": []
+    },
+    {
+      "id": "a9",
+      "sourceId": "p_special_1",
+      "targetId": "t_req_quotes",
+      "weight": 1,
+      "waypoints": []
+    },
+    {
+      "id": "a10",
+      "sourceId": "t_req_quotes",
+      "targetId": "p_special_2",
+      "weight": 1,
+      "waypoints": []
+    },
+    {
+      "id": "a11",
+      "sourceId": "p_special_2",
+      "targetId": "t_assign_carrier",
+      "weight": 1,
+      "waypoints": []
+    },
+    {
+      "id": "a13",
+      "sourceId": "p_normal_1",
+      "targetId": "t_check_ins",
+      "weight": 1,
+      "waypoints": []
+    },
+    {
+      "id": "a14",
+      "sourceId": "t_check_ins",
+      "targetId": "p_ins_check",
+      "weight": 1,
+      "waypoints": []
+    },
+    {
+      "id": "a15",
+      "sourceId": "p_ins_check",
+      "targetId": "t_ins_yes",
+      "weight": 1,
+      "waypoints": []
+    },
+    {
+      "id": "a16",
+      "sourceId": "p_ins_check",
+      "targetId": "t_ins_no",
+      "weight": 1,
+      "waypoints": []
+    },
+    {
+      "id": "a17",
+      "sourceId": "t_ins_yes",
+      "targetId": "p_ins_req",
+      "weight": 1,
+      "waypoints": []
+    },
+    {
+      "id": "a18",
+      "sourceId": "p_ins_req",
+      "targetId": "t_take_ins",
+      "weight": 1,
+      "waypoints": []
+    },
+    {
+      "id": "a19",
+      "sourceId": "t_take_ins",
+      "targetId": "p_ins_done",
+      "weight": 1,
+      "waypoints": []
+    },
+    {
+      "id": "a20",
+      "sourceId": "p_ins_done",
+      "targetId": "op_xor_ins_join",
+      "weight": 1,
+      "waypoints": []
+    },
+    {
+      "id": "a22",
+      "sourceId": "op_xor_ins_join",
+      "targetId": "p_label_ready",
+      "weight": 1,
+      "waypoints": []
+    },
+    {
+      "id": "a23",
+      "sourceId": "p_label_ready",
+      "targetId": "t_fill_label",
+      "weight": 1,
+      "waypoints": []
+    },
+    {
+      "id": "a24",
+      "sourceId": "t_fill_label",
+      "targetId": "p_normal_done",
+      "weight": 1,
+      "waypoints": []
+    },
+    {
+      "id": "a25",
+      "sourceId": "p_normal_done",
+      "targetId": "op_xor_mode_join",
+      "weight": 1,
+      "waypoints": []
+    },
+    {
+      "id": "a26",
+      "sourceId": "op_xor_mode_join",
+      "targetId": "p_paperwork_done",
+      "weight": 1,
+      "waypoints": []
+    },
+    {
+      "id": "a27",
+      "sourceId": "p_pack_branch",
+      "targetId": "t_package_goods",
+      "weight": 1,
+      "waypoints": []
+    },
+    {
+      "id": "a28",
+      "sourceId": "t_package_goods",
+      "targetId": "p_goods_packaged",
+      "weight": 1,
+      "waypoints": []
+    },
+    {
+      "id": "a29",
+      "sourceId": "p_paperwork_done",
+      "targetId": "op_and_join",
+      "weight": 1,
+      "waypoints": []
+    },
+    {
+      "id": "a30",
+      "sourceId": "p_goods_packaged",
+      "targetId": "op_and_join",
+      "weight": 1,
+      "waypoints": []
+    },
+    {
+      "id": "a31",
+      "sourceId": "op_and_join",
+      "targetId": "p_ready_move",
+      "weight": 1,
+      "waypoints": []
+    },
+    {
+      "id": "a32",
+      "sourceId": "p_ready_move",
+      "targetId": "t_move_package",
+      "weight": 1,
+      "waypoints": []
+    },
+    {
+      "id": "a33",
+      "sourceId": "t_move_package",
+      "targetId": "p_end",
+      "weight": 1,
+      "waypoints": []
+    },
+    {
+      "id": "rznpcb3ejbOc0BJP6NRlJ",
+      "sourceId": "t_ins_no",
+      "targetId": "C6J1cig-w06_wG83byOuj",
+      "weight": 1,
+      "waypoints": []
+    },
+    {
+      "id": "79pcOA3XBf-vvt40Gq5Lw",
+      "sourceId": "C6J1cig-w06_wG83byOuj",
+      "targetId": "op_xor_ins_join",
+      "weight": 1,
+      "waypoints": []
+    },
+    {
+      "id": "pPr21k1ElxCDeuN238CCv",
+      "sourceId": "t_assign_carrier",
+      "targetId": "zzaZ70BWyta8te69Z7Vm5",
+      "weight": 1,
+      "waypoints": []
+    },
+    {
+      "id": "9Dz7D5_lQpDjNVlcLdkQG",
+      "sourceId": "zzaZ70BWyta8te69Z7Vm5",
+      "targetId": "op_xor_mode_join",
+      "weight": 1,
+      "waypoints": []
+    }
   ],
   "metadata": {
-    "exportedAt": "2026-12-07T14:16:00.000Z",
+    "exportedAt": "2026-12-08T12:49:53.957Z",
     "format": "woped-next",
     "version": "1.0"
   }
