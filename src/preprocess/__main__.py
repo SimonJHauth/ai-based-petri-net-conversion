@@ -1,6 +1,6 @@
 """Zeigt die IR einer Eingabedatei und die Größenreduktion an.
 
-Aufruf: python -m src.preprocess "benchmark-set/Loan Application.json" [--hierarchical] [--extras]
+Aufruf: python -m src.preprocess benchmark-set/LoanApplication.json [--hierarchical] [--extras]
 """
 
 import argparse

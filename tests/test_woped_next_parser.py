@@ -203,21 +203,31 @@ def test_missing_subnet():
 
 
 def test_extras_from_reference_are_collected():
-    """Ressourcen, Trigger und Zeiten aus dem Referenzbeispiel landen in den Extras."""
+    """Beschreibung, Trigger, Zeiten und Kapazitäten aus dem Referenzbeispiel landen in den Extras."""
     raw = parse_woped_next(ROOT / "lean-woped/reference-full-woped.json")
     validate = raw.transitions["t-validate"].extras
     assert validate.description == "Check customer and order"
     assert {"type": "time", "delay": 2, "timeUnit": "hours"} in validate.triggers
-    pack = raw.transitions["t-pack"].extras
-    assert pack.resources == [
-        {"resource": "r-warehouse", "units": 1, "name": "Warehouse station", "role": "Fulfilment"}
-    ]
-    assert pack.time == {"type": "constant", "params": [8]}
+    assert raw.transitions["t-pack"].extras.time == {"type": "constant", "params": [8]}
     assert raw.capacities == {"p-validated": 10}
 
 
+def test_resources_are_collected():
+    """WoPeD-Next unterstützt Ressourcen derzeit nicht; der Parser liest sie trotzdem, falls vorhanden."""
+    data = woped_next(places=["i", "o"], transitions=[("t", "Packen")], arcs=[("i", "t"), ("t", "o")])
+    data["resources"] = [{"id": "r1", "name": "Lager", "type": "machine", "capacity": 2, "roleId": "ro1"}]
+    data["roles"] = [{"id": "ro1", "name": "Versand"}]
+    data["allocations"] = [{"id": "al1", "resourceId": "r1", "transitionId": "t", "units": 1}]
+    data["simulation"] = {"resourceModel": {
+        "resources": [], "transitionResources": {"t": [{"resourceId": "r1", "units": 1}]},
+    }}
+    extras = parse_woped_next(data).transitions["t"].extras
+    # Doppelte Angabe (Allokation + Ressourcenmodell) erscheint nur einmal
+    assert extras.resources == [{"resource": "r1", "units": 1, "name": "Lager", "role": "Versand"}]
+
+
 def test_loan_application_benchmark():
-    net = load_ir(ROOT / "benchmark-set/Loan Application.json")
+    net = load_ir(ROOT / "benchmark-set/LoanApplication.json")
     assert net.name == "Loan Application"
     assert net.places[net.start] == "start" and net.places[net.end] == "end"
     assert len(net.places) == 16 and len(net.transitions) == 12 and len(net.arcs) == 31

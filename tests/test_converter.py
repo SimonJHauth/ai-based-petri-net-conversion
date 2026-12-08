@@ -8,7 +8,7 @@ from src.convert.llm_client import ScriptedClient
 from src.preprocess import load_ir
 
 ROOT = Path(__file__).resolve().parent.parent
-LOAN = ROOT / "benchmark-set/Loan Application.json"
+LOAN = ROOT / "benchmark-set/LoanApplication.json"
 
 
 @pytest.fixture
@@ -34,7 +34,9 @@ def test_task_prompt_contains_ir_without_mapping(net):
     prompt = task_prompt("bpmn", net)
     assert "into BPMN 2.0." in prompt
     assert net.to_llm_json() in prompt
-    assert "id_map" not in prompt and "56WitIX3fPsDn5sLgZu_1" in prompt
+    assert "id_map" not in prompt
+    # Original-IDs der Elemente (hier: die der Startstelle) erscheinen nicht im Prompt
+    assert f'"{net.id_map[net.start]}"' not in prompt
 
 
 @pytest.mark.parametrize(

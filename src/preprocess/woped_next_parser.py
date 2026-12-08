@@ -1,6 +1,6 @@
 """Parser für WoPeD-Next-JSON (Format siehe lean-woped/woped-next.schema.json).
 
-Analysiert an `benchmark-set/Loan Application.json` und `lean-woped/reference-full-woped.json`:
+Analysiert an `benchmark-set/LoanApplication.json` und `lean-woped/reference-full-woped.json`:
 - Operatoren stehen als *einzelne* Elemente in `operators[]` mit `operatorType`
   (z. B. "xor-split", "and-join-xor-split").
 - Unbenannte Stellen tragen ihre eigene ID als Namen ("name": "p2").
