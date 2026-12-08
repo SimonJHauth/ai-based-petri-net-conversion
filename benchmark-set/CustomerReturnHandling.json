@@ -160,13 +160,7 @@
       "position": {
         "x": 210,
         "y": 260
-      },
-      "triggers": [
-        {
-          "id": "tr_1",
-          "type": "user"
-        }
-      ]
+      }
     },
     {
       "id": "t_2",
@@ -178,7 +172,9 @@
       "triggers": [
         {
           "id": "tr_2",
-          "type": "message"
+          "type": "message",
+          "messageType": "Message",
+          "source": ""
         }
       ]
     },
@@ -206,7 +202,9 @@
       "triggers": [
         {
           "id": "tr_4",
-          "type": "message"
+          "type": "message",
+          "messageType": "Message",
+          "source": ""
         }
       ]
     },
@@ -264,7 +262,9 @@
       "triggers": [
         {
           "id": "tr_8",
-          "type": "message"
+          "type": "message",
+          "messageType": "Message",
+          "source": ""
         }
       ]
     },
@@ -278,7 +278,9 @@
       "triggers": [
         {
           "id": "tr_9",
-          "type": "message"
+          "type": "message",
+          "messageType": "Message",
+          "source": ""
         }
       ]
     },

@@ -190,13 +190,7 @@
       "position": {
         "x": 450,
         "y": 200
-      },
-      "triggers": [
-        {
-          "id": "tr_1",
-          "type": "user"
-        }
-      ]
+      }
     },
     {
       "id": "t_req_quotes",

@@ -49,13 +49,7 @@
     {
       "id": "t_log_ticket",
       "name": "Log Incident",
-      "position": { "x": 220, "y": 200 },
-      "triggers": [
-        {
-          "id": "tr_user_1",
-          "type": "user"
-        }
-      ]
+      "position": { "x": 220, "y": 200 }
     },
     {
       "id": "t_run_diag",
@@ -78,13 +72,7 @@
     {
       "id": "t_close_ticket",
       "name": "Apply Fix and Close",
-      "position": { "x": 1060, "y": 200 },
-      "triggers": [
-        {
-          "id": "tr_user_2",
-          "type": "user"
-        }
-      ]
+      "position": { "x": 1060, "y": 200 }
     }
   ],
   "operators": [
