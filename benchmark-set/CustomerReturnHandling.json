@@ -184,13 +184,7 @@
       "position": {
         "x": 710,
         "y": 350
-      },
-      "triggers": [
-        {
-          "id": "tr_3",
-          "type": "user"
-        }
-      ]
+      }
     },
     {
       "id": "t_4",
@@ -230,13 +224,7 @@
       "position": {
         "x": 1520,
         "y": 180
-      },
-      "triggers": [
-        {
-          "id": "tr_6",
-          "type": "user"
-        }
-      ]
+      }
     },
     {
       "id": "t_7",
@@ -244,13 +232,7 @@
       "position": {
         "x": 1790,
         "y": 70
-      },
-      "triggers": [
-        {
-          "id": "tr_7",
-          "type": "user"
-        }
-      ]
+      }
     },
     {
       "id": "t_8",
@@ -290,13 +272,7 @@
       "position": {
         "x": 2610,
         "y": 260
-      },
-      "triggers": [
-        {
-          "id": "tr_10",
-          "type": "user"
-        }
-      ]
+      }
     }
   ],
   "operators": [
