@@ -6,6 +6,7 @@ from pathlib import Path
 
 from src.ir import Net
 from src.preprocess.common import SubprocessMode, build_ir
+from src.preprocess.pnml_parser import parse_pnml
 from src.preprocess.woped_next_parser import parse_woped_next
 
 
@@ -16,7 +17,7 @@ def load_ir(path: str | Path, subprocess_mode: SubprocessMode = "flat") -> Net:
     if suffix == ".json":
         raw = parse_woped_next(path)
     elif suffix == ".pnml":
-        raise NotImplementedError("PNML-Parser folgt, sobald Beispieldateien vorliegen")
+        raw = parse_pnml(path)
     else:
         raise ValueError(f"Unbekanntes Eingabeformat: {path.name}")
     return build_ir(raw, subprocess_mode)
