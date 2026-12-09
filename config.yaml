@@ -24,3 +24,6 @@ llm:
   # anderes Modell, wird das in jedem Lauf als "model" protokolliert.
   refusal_fallback: true
   timeout_s: 600
+
+validation:
+  max_errors_reported: 20             # höchstens so viele Schema-Fehler an das LLM zurückgeben

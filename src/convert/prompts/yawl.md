@@ -22,17 +22,21 @@ possible in the YAWL net, and no other sequence.
   `<specificationSet xmlns="http://www.yawlfoundation.org/yawlschema"
   xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="4.0"
   xsi:schemaLocation="http://www.yawlfoundation.org/yawlschema http://www.yawlfoundation.org/yawlschema/YAWL_Schema4.0.xsd">`
-  with one `<specification uri="...">`, which contains the meta data and exactly one
+  with one `<specification uri="...">`, which contains `<metaData/>` (required) and exactly one
   `<decomposition id="..." isRootNet="true" xsi:type="NetFactsType">` with
   `<processControlElements>`.
 - `processControlElements` contains exactly one `inputCondition` (first), the tasks and
   conditions, and exactly one `outputCondition` (last). Flows are written as
   `<flowsInto><nextElementRef id="..."/></flowsInto>` inside the source element.
-- Every task has a `<join code="..."/>` and a `<split code="..."/>`. Only the codes `and` and
-  `xor` are allowed. Do not use OR joins or OR splits, cancellation regions (`removesTokens`) or
-  multiple-instance tasks.
-- For a task with an XOR split, give every outgoing flow a predicate and mark exactly one flow as
-  the default flow, as the schema requires.
+- The order of child elements is fixed by the schema. Task: `<name>`, then all `<flowsInto>`,
+  then `<join code="..."/>`, then `<split code="..."/>`. Inside `flowsInto`: `nextElementRef`,
+  then `predicate`, then `isDefaultFlow`.
+- Every task has a `join` and a `split`. Only the codes `and` and `xor` are allowed.
+  Do not use OR joins or OR splits, cancellation regions (`removesTokens`) or multiple-instance
+  tasks.
+- For a task with an XOR split, give every outgoing flow except one a predicate, e.g.
+  `<predicate ordering="0">true()</predicate>`, and mark the remaining flow with
+  `<isDefaultFlow/>`.
 - Every labelled transition becomes exactly one task whose `<name>` is exactly its label (same
   spelling, case and spaces). Create no additional named tasks.
 - All ids are unique and start with a letter.

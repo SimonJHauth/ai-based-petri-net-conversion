@@ -35,10 +35,15 @@ class LLMConfig(BaseModel):
     timeout_s: float = 600
 
 
+class ValidationConfig(BaseModel):
+    max_errors_reported: int = 20
+
+
 class Config(BaseModel):
     paths: PathsConfig = PathsConfig()
     preprocess: PreprocessConfig = PreprocessConfig()
     llm: LLMConfig = LLMConfig()
+    validation: ValidationConfig = ValidationConfig()
 
 
 def load_config(path: str | Path = DEFAULT_CONFIG) -> Config:
