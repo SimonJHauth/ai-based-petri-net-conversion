@@ -6,6 +6,7 @@ from src.config import ROOT, LLMConfig, load_config
 from src.convert.llm_client import (
     AnthropicClient,
     LLMRefusal,
+    OpenAIClient,
     ScriptedClient,
     create_client,
 )
@@ -108,3 +109,62 @@ def test_anthropic_refusal(anthropic_client):
     client, _ = anthropic_client(message=fake_message(stop_reason="refusal"))
     with pytest.raises(LLMRefusal, match="cyber"):
         client.complete("sys", [{"role": "user", "content": "IR"}])
+
+
+def fake_completion(content="<definitions/>", finish_reason="stop", refusal=None):
+    return SimpleNamespace(
+        choices=[SimpleNamespace(
+            message=SimpleNamespace(content=content, refusal=refusal), finish_reason=finish_reason
+        )],
+        usage=SimpleNamespace(prompt_tokens=120, completion_tokens=50),
+        model="gpt-test-2026",
+    )
+
+
+@pytest.fixture
+def openai_client(monkeypatch):
+    monkeypatch.setenv("OPENAI_API_KEY", "test-key")
+
+    def make(completion=None, **config):
+        client = OpenAIClient(LLMConfig(provider="openai", model="gpt-test", **config))
+        calls = []
+
+        def create(**kwargs):
+            calls.append(kwargs)
+            return completion or fake_completion()
+
+        client._client = SimpleNamespace(chat=SimpleNamespace(completions=SimpleNamespace(create=create)))
+        return client, calls
+
+    return make
+
+
+def test_openai_request_and_response(openai_client):
+    client, calls = openai_client(effort="low", max_tokens=16000)
+    response = client.complete("sys", [{"role": "user", "content": "IR"}])
+    assert calls == [{
+        "model": "gpt-test",
+        "max_completion_tokens": 16000,
+        "messages": [{"role": "system", "content": "sys"}, {"role": "user", "content": "IR"}],
+        "reasoning_effort": "low",
+    }]
+    assert response.text == "<definitions/>"
+    assert (response.tokens_input, response.tokens_output) == (120, 50)
+    assert response.model == "gpt-test-2026" and response.stop_reason == "stop"
+
+
+def test_openai_optional_parameters(openai_client):
+    client, calls = openai_client(effort=None, temperature=0.0)
+    client.complete("sys", [{"role": "user", "content": "IR"}])
+    assert "reasoning_effort" not in calls[0] and calls[0]["temperature"] == 0.0
+
+
+def test_openai_refusal(openai_client):
+    client, _ = openai_client(completion=fake_completion(content=None, refusal="I can't help"))
+    with pytest.raises(LLMRefusal, match="can't help"):
+        client.complete("sys", [{"role": "user", "content": "IR"}])
+
+
+def test_openai_provider_is_registered(monkeypatch):
+    monkeypatch.setenv("OPENAI_API_KEY", "test-key")
+    assert isinstance(create_client(LLMConfig(provider="openai")), OpenAIClient)

@@ -30,9 +30,11 @@ class LLMConfig(BaseModel):
     model: str = "claude-opus-5-5"
     max_tokens: int = 64000
     temperature: float | None = None
-    effort: Literal["low", "medium", "high", "xhigh", "max"] | None = "high"
-    refusal_fallback: bool = True
+    # Gültige Werte hängen vom Anbieter ab ("none"/"minimal" gibt es z. B. nur bei OpenAI).
+    effort: Literal["none", "minimal", "low", "medium", "high", "xhigh", "max"] | None = "high"
+    refusal_fallback: bool = True  # nur Anthropic
     timeout_s: float = 600
+    base_url: str | None = None  # nur OpenAI-kompatible Anbieter; null = api.openai.com
 
 
 class ValidationConfig(BaseModel):

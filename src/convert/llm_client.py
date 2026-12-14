@@ -111,6 +111,56 @@ class AnthropicClient(LLMClient):
         )
 
 
+class OpenAIClient(LLMClient):
+    """OpenAI über das offizielle `openai`-SDK (Chat Completions). Schlüssel: OPENAI_API_KEY.
+
+    Mit `llm.base_url` lassen sich auch andere Anbieter mit OpenAI-kompatibler Schnittstelle
+    ansprechen (z. B. ein lokales Ollama).
+    """
+
+    def __init__(self, config: LLMConfig):
+        super().__init__(config)
+        import openai  # erst hier, damit andere Anbieter das Paket nicht brauchen
+
+        self._openai = openai
+        self._client = openai.OpenAI(base_url=config.base_url, timeout=config.timeout_s)
+
+    def complete(self, system: str, messages: list[Message]) -> LLMResponse:
+        kwargs = dict(
+            model=self.config.model,
+            # max_completion_tokens zählt die Denk-Tokens mit; max_tokens lehnen Reasoning-Modelle ab.
+            max_completion_tokens=self.config.max_tokens,
+            messages=[{"role": "system", "content": system}, *messages],
+        )
+        if self.config.effort:
+            kwargs["reasoning_effort"] = self.config.effort
+        if self.config.temperature is not None:
+            kwargs["temperature"] = self.config.temperature
+
+        start = time.perf_counter()
+        try:
+            completion = self._client.chat.completions.create(**kwargs)
+        except self._openai.APIStatusError as e:
+            raise LLMError(f"OpenAI-API meldet {e.status_code}: {e.message}") from e
+        except self._openai.APIConnectionError as e:
+            raise LLMError(f"Keine Verbindung zur OpenAI-API: {e}") from e
+        duration = time.perf_counter() - start
+
+        choice = completion.choices[0]
+        if choice.message.refusal or choice.finish_reason == "content_filter":
+            raise LLMRefusal(f"Anfrage abgelehnt: {choice.message.refusal or choice.finish_reason}")
+
+        usage = completion.usage
+        return LLMResponse(
+            text=choice.message.content or "",
+            tokens_input=usage.prompt_tokens if usage else 0,
+            tokens_output=usage.completion_tokens if usage else 0,
+            model=completion.model,
+            stop_reason=choice.finish_reason,
+            duration_s=duration,
+        )
+
+
 class ScriptedClient(LLMClient):
     """Gibt vorher festgelegte Antworten zurück, für Tests ohne API-Aufruf.
 
@@ -140,6 +190,7 @@ class ScriptedClient(LLMClient):
 
 PROVIDERS: dict[str, Callable[[LLMConfig], LLMClient]] = {
     "anthropic": AnthropicClient,
+    "openai": OpenAIClient,
     "scripted": ScriptedClient,
 }
 

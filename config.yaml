@@ -12,9 +12,9 @@ preprocess:
   include_extras_in_prompt: false     # Ressourcen, Trigger, Zeiten an das LLM übergeben?
 
 llm:
-  provider: anthropic                 # Schlüssel in src/convert/llm_client.py (PROVIDERS)
-  model: claude-opus-5-5
-  max_tokens: 64000
+  provider: openai                 # Schlüssel in src/convert/llm_client.py (PROVIDERS)
+  model: gpt-6-luna
+  max_tokens: 32000
   # Aktuelle Claude-Modelle lehnen "temperature" ab (HTTP 400). Nur für Anbieter/Modelle setzen,
   # die den Parameter unterstützen; null = nicht senden.
   temperature: null
@@ -22,8 +22,11 @@ llm:
   effort: high
   # Serverseitiger Ausweichmodus bei Ablehnung durch Sicherheitsfilter. Antwortet dann ein
   # anderes Modell, wird das in jedem Lauf als "model" protokolliert.
-  refusal_fallback: true
+  refusal_fallback: true              # nur Anthropic
   timeout_s: 600
+  # Nur provider "openai": anderer Server mit OpenAI-kompatibler Schnittstelle, z. B.
+  # http://localhost:11434/v1 für Ollama. null = api.openai.com (Schlüssel: OPENAI_API_KEY).
+  base_url: null
 
 validation:
   max_errors_reported: 20             # höchstens so viele Schema-Fehler an das LLM zurückgeben
