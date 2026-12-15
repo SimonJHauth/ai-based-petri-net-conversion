@@ -39,6 +39,7 @@ class LLMConfig(BaseModel):
 
 class ValidationConfig(BaseModel):
     max_errors_reported: int = 20
+    max_refinement_iterations: int = 3
 
 
 class Config(BaseModel):

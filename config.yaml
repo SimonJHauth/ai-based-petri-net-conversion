@@ -30,3 +30,4 @@ llm:
 
 validation:
   max_errors_reported: 20             # höchstens so viele Schema-Fehler an das LLM zurückgeben
+  max_refinement_iterations: 3        # Self-Refinement: höchstens so viele Korrekturrunden

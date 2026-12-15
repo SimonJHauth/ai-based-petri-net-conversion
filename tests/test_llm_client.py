@@ -6,6 +6,7 @@ from src.config import ROOT, LLMConfig, load_config
 from src.convert.llm_client import (
     AnthropicClient,
     LLMRefusal,
+    PROVIDERS,
     OpenAIClient,
     ScriptedClient,
     create_client,
@@ -14,7 +15,7 @@ from src.convert.llm_client import (
 
 def test_config_file_loads():
     config = load_config()
-    assert config.llm.provider == "anthropic"
+    assert config.llm.provider in PROVIDERS  # Anbieter ist frei wählbar, muss aber registriert sein
     assert config.paths.benchmark_json == ROOT / "benchmark-set"
 
 
