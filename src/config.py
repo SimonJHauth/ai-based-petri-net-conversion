@@ -42,11 +42,16 @@ class ValidationConfig(BaseModel):
     max_refinement_iterations: int = 3
 
 
+class RenderConfig(BaseModel):
+    bpmn_layout: bool = True
+
+
 class Config(BaseModel):
     paths: PathsConfig = PathsConfig()
     preprocess: PreprocessConfig = PreprocessConfig()
     llm: LLMConfig = LLMConfig()
     validation: ValidationConfig = ValidationConfig()
+    render: RenderConfig = RenderConfig()
 
 
 def load_config(path: str | Path = DEFAULT_CONFIG) -> Config:

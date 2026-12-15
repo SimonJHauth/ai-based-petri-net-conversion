@@ -56,7 +56,7 @@ def validate(xml: str, target: Target, max_errors: int = 20) -> ValidationResult
         document = etree.fromstring(xml.encode("utf-8"), parser)
     except etree.XMLSyntaxError as error:
         messages = [_format(e.line, e.message) for e in error.error_log] or [str(error)]
-        return ValidationResult(False, False, _compact(messages, max_errors))
+        return ValidationResult(False, False, compact_errors(messages, max_errors))
 
     schema = load_schema(target)
     schema.validate(document)
@@ -64,7 +64,7 @@ def validate(xml: str, target: Target, max_errors: int = 20) -> ValidationResult
     messages += _unresolved_idrefs(document, target)
     if not messages:
         return ValidationResult(True, True)
-    return ValidationResult(True, False, _compact(messages, max_errors))
+    return ValidationResult(True, False, compact_errors(messages, max_errors))
 
 
 # --- ID/IDREF ---
@@ -117,7 +117,7 @@ def _format(line: int, message: str) -> str:
     return f"Line {line}: {message}" if line else message
 
 
-def _compact(messages: list[str], max_errors: int) -> list[str]:
+def compact_errors(messages: list[str], max_errors: int) -> list[str]:
     unique = list(dict.fromkeys(messages))
     if len(unique) > max_errors:
         rest = len(unique) - max_errors

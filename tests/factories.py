@@ -39,3 +39,17 @@ def woped_next(
         ],
         **extra,
     }
+
+
+def xor_choice_net():
+    """IR passend zu den Beispieldokumenten BPMN/YAWL in test_schema.py:
+    Prüfen (XOR-Split) -> Annehmen | Ablehnen -> Ende."""
+    from src.preprocess.common import build_ir
+    from src.preprocess.woped_next_parser import parse_woped_next
+
+    return build_ir(parse_woped_next(woped_next(
+        places=["i", "a", "b", "o"],
+        transitions=[("t2", "Annehmen"), ("t3", "Ablehnen")],
+        operators={"t1": ("Prüfen", "xor-split")},
+        arcs=[("i", "t1"), ("t1", "a"), ("t1", "b"), ("a", "t2"), ("b", "t3"), ("t2", "o"), ("t3", "o")],
+    )))

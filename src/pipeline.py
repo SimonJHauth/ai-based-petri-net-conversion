@@ -1,18 +1,22 @@
 """Ein Lauf der Pipeline: Netz -> IR -> LLM -> Prüfung, mit Self-Refinement.
 
-Self-Refinement (Stufe 3): Ist das erzeugte XML nicht wohlgeformt oder nicht schema-valide,
-gehen die Fehlermeldungen im selben Gespräch an das LLM zurück, und es erzeugt das Dokument neu.
-Das wiederholt sich, bis das XML valide ist oder `max_iterations` Refinement-Runden erreicht sind.
+Self-Refinement (Stufe 3): Ist das erzeugte XML nicht wohlgeformt, nicht schema-valide oder
+strukturell fehlerhaft (src/validate/structure.py), gehen die Fehlermeldungen im selben Gespräch
+an das LLM zurück, und es erzeugt das Dokument neu. Das wiederholt sich, bis das XML alle
+Prüfungen besteht oder `max_iterations` Refinement-Runden erreicht sind.
 Jede Runde wird mit Tokens, Fehlern und Laufzeit protokolliert.
 
-Aufruf:
+Aufruf (eine Datei oder ein ganzer Ordner):
   python -m src.pipeline --input benchmark-set/LoanApplication.json --target bpmn
+  python -m src.pipeline --input benchmark-set --target bpmn
 """
 
 from __future__ import annotations
 
 import argparse
 import json
+import subprocess
+import sys
 from dataclasses import asdict, dataclass, field
 from pathlib import Path
 
@@ -21,7 +25,9 @@ from src.convert.converter import Conversation, Target
 from src.convert.llm_client import LLMClient, LLMError, create_client
 from src.ir import Net
 from src.preprocess import load_ir
-from src.validate.schema import validate
+from src.render.bpmn_layout import LayoutError, LayoutUnavailable, layout_bpmn
+from src.validate.schema import compact_errors, validate
+from src.validate.structure import check_structure
 
 # stop_reason, mit dem Anthropic bzw. OpenAI eine am Token-Limit abgeschnittene Antwort melden
 TRUNCATED = {"max_tokens", "length"}
@@ -34,6 +40,8 @@ class Round:
     index: int
     well_formed: bool
     schema_valid: bool
+    # None: nicht geprüft, weil das XML schon an der Schema-Prüfung scheitert
+    structure_valid: bool | None
     only_xml: bool
     errors: list[str]
     tokens_input: int
@@ -44,7 +52,7 @@ class Round:
 
     @property
     def valid(self) -> bool:
-        return self.well_formed and self.schema_valid
+        return self.well_formed and self.schema_valid and self.structure_valid is True
 
 
 @dataclass
@@ -57,10 +65,19 @@ class ConversionResult:
 
     @property
     def syntactic_valid_first(self) -> bool:
-        return bool(self.rounds) and self.rounds[0].valid
+        return bool(self.rounds) and self.rounds[0].schema_valid
 
     @property
     def syntactic_valid_final(self) -> bool:
+        return bool(self.rounds) and self.rounds[-1].schema_valid
+
+    @property
+    def valid_first(self) -> bool:
+        """Schema und Struktur in Ordnung, ohne Refinement."""
+        return bool(self.rounds) and self.rounds[0].valid
+
+    @property
+    def valid_final(self) -> bool:
         return bool(self.rounds) and self.rounds[-1].valid
 
     @property
@@ -85,6 +102,8 @@ class ConversionResult:
             "target": self.target,
             "syntactic_valid_first": self.syntactic_valid_first,
             "syntactic_valid_final": self.syntactic_valid_final,
+            "valid_first": self.valid_first,
+            "valid_final": self.valid_final,
             "refinement_iterations": self.refinement_iterations,
             "tokens_input": self.tokens_input,
             "tokens_output": self.tokens_output,
@@ -113,12 +132,17 @@ def convert_with_refinement(
                 # Sonst sähe das LLM nur "Dokument endet unerwartet" ohne den Grund.
                 errors.insert(0, "Your response was cut off at the output token limit. "
                                  "Produce a more compact document.")
+            structure_valid = None
+            if check.valid:
+                errors = compact_errors(check_structure(attempt.xml, target, net), max_errors)
+                structure_valid = not errors
             r = attempt.response
             result.xml = attempt.xml
             result.rounds.append(Round(
                 index=len(result.rounds),
                 well_formed=check.well_formed,
                 schema_valid=check.schema_valid,
+                structure_valid=structure_valid,
                 only_xml=attempt.only_xml,
                 errors=errors,
                 tokens_input=r.tokens_input,
@@ -127,7 +151,7 @@ def convert_with_refinement(
                 model=r.model,
                 stop_reason=r.stop_reason,
             ))
-            if check.valid or result.refinement_iterations >= max_iterations:
+            if result.rounds[-1].valid or result.refinement_iterations >= max_iterations:
                 return result
             attempt = conversation.refine(errors)
     except LLMError as e:
@@ -148,19 +172,13 @@ def run(input_path: Path, target: Target, config: Config) -> ConversionResult:
     )
 
 
-def main() -> None:
-    parser = argparse.ArgumentParser(description="Ein Netz nach BPMN oder YAWL konvertieren")
-    parser.add_argument("--input", required=True, type=Path, help=".json (WoPeD-Next) oder .pnml")
-    parser.add_argument("--target", required=True, choices=["bpmn", "yawl"])
-    parser.add_argument("--config", default=None, help="andere Konfigurationsdatei")
-    args = parser.parse_args()
-
-    config = load_config(args.config) if args.config else load_config()
-    print(f"{args.input.name} -> {args.target} | {config.llm.provider}:{config.llm.model}")
-    result = run(args.input, args.target, config)
+def convert_file(input_path: Path, target: Target, config: Config) -> bool:
+    """Konvertiert eine Datei, schreibt die Ausgabe und gibt zurück, ob alles fehlerfrei war."""
+    print(f"\n{input_path.name} -> {target} | {config.llm.provider}:{config.llm.model}")
+    result = run(input_path, target, config)
 
     for r in result.rounds:
-        print(f"Runde {r.index}: valide={r.valid} (wohlgeformt={r.well_formed}) nur_XML={r.only_xml} | "
+        print(f"Runde {r.index}: valide={r.valid} (Schema={r.schema_valid}, Struktur={r.structure_valid}) | "
               f"Tokens {r.tokens_input}/{r.tokens_output} | {r.duration_s:.1f}s | {r.model}")
         for error in r.errors:
             print("   ", error)
@@ -169,13 +187,46 @@ def main() -> None:
 
     out_dir = config.paths.output
     out_dir.mkdir(parents=True, exist_ok=True)
-    stem = f"{args.input.stem}.{args.target}"
+    stem = f"{input_path.stem}.{target}"
     if result.xml:
         (out_dir / stem).write_text(result.xml, encoding="utf-8")
     (out_dir / f"{stem}.log.json").write_text(
         json.dumps(result.summary(), indent=2, ensure_ascii=False), encoding="utf-8"
     )
     print(f"Ausgabe: {out_dir / stem} (+ .log.json)")
+    ok = result.valid_final
+
+    # Nach der Prüfung: Layout für die grafische Darstellung (ändert die Logik nicht)
+    if target == "bpmn" and config.render.bpmn_layout and result.rounds and result.rounds[-1].schema_valid:
+        layout_file = out_dir / f"{input_path.stem}.layout.bpmn"
+        try:
+            layout_file.write_text(layout_bpmn(result.xml), encoding="utf-8")
+            print(f"Diagramm: {layout_file}")
+        except (LayoutUnavailable, LayoutError, subprocess.TimeoutExpired) as e:
+            print(f"Kein Diagramm erzeugt: {e}")
+            ok = False
+    return ok
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description="Netze nach BPMN oder YAWL konvertieren")
+    parser.add_argument("--input", required=True, type=Path,
+                        help=".json (WoPeD-Next), .pnml oder ein Ordner mit solchen Dateien")
+    parser.add_argument("--target", required=True, choices=["bpmn", "yawl"])
+    parser.add_argument("--config", default=None, help="andere Konfigurationsdatei")
+    args = parser.parse_args()
+
+    config = load_config(args.config) if args.config else load_config()
+    if args.input.is_dir():
+        inputs = sorted(p for p in args.input.iterdir() if p.suffix.lower() in (".json", ".pnml"))
+    else:
+        inputs = [args.input]
+
+    failed = [p.name for p in inputs if not convert_file(p, args.target, config)]
+    print(f"\n{len(inputs) - len(failed)}/{len(inputs)} fehlerfrei konvertiert.")
+    if failed:
+        print("Fehlerhaft:", ", ".join(failed))
+        sys.exit(1)
 
 
 if __name__ == "__main__":

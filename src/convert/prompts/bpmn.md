@@ -32,5 +32,8 @@ possible in the BPMN model, and no other sequence.
   label (same spelling, case and spaces). Create no task for unlabelled transitions and no
   additional tasks.
 - Every `sequenceFlow` has `sourceRef` and `targetRef`. All ids are unique and start with a letter.
+  Do not write `<incoming>` / `<outgoing>` elements; the sequence flows define the connections.
+- Every task has exactly one incoming and one outgoing sequence flow; splitting and merging is
+  done only by gateways. Every element lies on a path from the start event to the end event.
 - A gateway either splits (one incoming, several outgoing flows) or merges (several incoming, one
   outgoing flow), never both.

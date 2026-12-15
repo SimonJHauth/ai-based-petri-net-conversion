@@ -2,7 +2,7 @@
 
 import pytest
 
-from src.validate.schema import SCHEMA_FILES, _compact, validate
+from src.validate.schema import SCHEMA_FILES, compact_errors, validate
 
 # Sequenz mit XOR-Verzweigung: Start -> Prüfen -> (Annehmen | Ablehnen) -> Ende
 BPMN = """<?xml version="1.0" encoding="UTF-8"?>
@@ -143,4 +143,4 @@ def test_entities_are_not_resolved(tmp_path):
 
 
 def test_errors_are_deduplicated_and_limited():
-    assert _compact(["a", "b", "a", "c"], max_errors=2) == ["a", "b", "... and 1 more errors"]
+    assert compact_errors(["a", "b", "a", "c"], max_errors=2) == ["a", "b", "... and 1 more errors"]
