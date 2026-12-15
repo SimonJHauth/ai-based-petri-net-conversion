@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<specificationSet xmlns="http://www.yawlfoundation.org/yawlschema"
+                  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                  version="4.0"
+                  xsi:schemaLocation="http://www.yawlfoundation.org/yawlschema http://www.yawlfoundation.org/yawlschema/YAWL_Schema4.0.xsd">
+  <specification uri="IT-incident-triage">
+    <metaData/>
+    <decomposition id="IncidentTriageNet" isRootNet="true" xsi:type="NetFactsType">
+      <processControlElements>
+        <inputCondition id="input">
+          <name>Ticket Received</name>
+          <flowsInto>
+            <nextElementRef id="LogIncident"/>
+          </flowsInto>
+        </inputCondition>
+        <task id="LogIncident">
+          <name>Log Incident</name>
+          <flowsInto>
+            <nextElementRef id="ReadyForDiagnosis"/>
+          </flowsInto>
+          <join code="and"/>
+          <split code="and"/>
+        </task>
+        <task id="RunDiagnostics">
+          <name>Run System Diagnostics</name>
+          <flowsInto>
+            <nextElementRef id="DiagnosisComplete"/>
+          </flowsInto>
+          <join code="and"/>
+          <split code="and"/>
+        </task>
+        <task id="TransitionT4">
+          <name>T4</name>
+          <flowsInto>
+            <nextElementRef id="ApplyFix"/>
+          </flowsInto>
+          <join code="and"/>
+          <split code="and"/>
+        </task>
+        <task id="TransitionT3">
+          <name>T3</name>
+          <flowsInto>
+            <nextElementRef id="MergeDiagnosisAttempt"/>
+          </flowsInto>
+          <join code="and"/>
+          <split code="and"/>
+        </task>
+        <task id="ApplyFix">
+          <name>Apply Fix and Close</name>
+          <flowsInto>
+            <nextElementRef id="output"/>
+          </flowsInto>
+          <join code="and"/>
+          <split code="and"/>
+        </task>
+        <task id="MergeDiagnosisAttempt">
+          <name>Merge Diagnosis Attempt</name>
+          <flowsInto>
+            <nextElementRef id="ReadyForDiagnosis"/>
+          </flowsInto>
+          <join code="xor"/>
+          <split code="and"/>
+        </task>
+        <condition id="ReadyForDiagnosis">
+          <name>Ready for Diagnosis</name>
+          <flowsInto>
+            <nextElementRef id="RunDiagnostics"/>
+          </flowsInto>
+        </condition>
+        <condition id="DiagnosisComplete">
+          <name>Diagnosis Complete</name>
+          <flowsInto>
+            <nextElementRef id="TransitionT4"/>
+          </flowsInto>
+          <flowsInto>
+            <nextElementRef id="TransitionT3"/>
+          </flowsInto>
+        </condition>
+        <outputCondition id="output">
+          <name>Ticket Closed</name>
+        </outputCondition>
+      </processControlElements>
+    </decomposition>
+  </specification>
+</specificationSet>

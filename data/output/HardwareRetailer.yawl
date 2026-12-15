@@ -1,0 +1,245 @@
+<specificationSet xmlns="http://www.yawlfoundation.org/yawlschema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="4.0" xsi:schemaLocation="http://www.yawlfoundation.org/yawlschema http://www.yawlfoundation.org/yawlschema/YAWL_Schema4.0.xsd">
+  <specification uri="hardware-retailer">
+    <metaData/>
+    <decomposition id="hardwareRetailer" isRootNet="true" xsi:type="NetFactsType">
+      <processControlElements>
+        <inputCondition id="p1">
+          <name>Goods to ship</name>
+          <flowsInto>
+            <nextElementRef id="t1"/>
+          </flowsInto>
+        </inputCondition>
+        <task id="t1">
+          <name>Split Shipping &amp; Packaging</name>
+          <flowsInto>
+            <nextElementRef id="p2"/>
+          </flowsInto>
+          <flowsInto>
+            <nextElementRef id="p3"/>
+          </flowsInto>
+          <join code="and"/>
+          <split code="and"/>
+        </task>
+        <task id="t2">
+          <name>Decide if normal post or special shipment</name>
+          <flowsInto>
+            <nextElementRef id="p4"/>
+          </flowsInto>
+          <join code="and"/>
+          <split code="and"/>
+        </task>
+        <task id="t3">
+          <name>Package goods</name>
+          <flowsInto>
+            <nextElementRef id="p5"/>
+          </flowsInto>
+          <join code="and"/>
+          <split code="and"/>
+        </task>
+        <task id="t4">
+          <name>Mode of delivery</name>
+          <flowsInto>
+            <nextElementRef id="p6"/>
+            <predicate ordering="0">true()</predicate>
+          </flowsInto>
+          <flowsInto>
+            <nextElementRef id="p7"/>
+            <isDefaultFlow/>
+          </flowsInto>
+          <join code="and"/>
+          <split code="xor"/>
+        </task>
+        <task id="t5">
+          <name>Join Shipping &amp; Packaging</name>
+          <flowsInto>
+            <nextElementRef id="p8"/>
+          </flowsInto>
+          <join code="and"/>
+          <split code="and"/>
+        </task>
+        <task id="t6">
+          <name>Request quotes from carriers</name>
+          <flowsInto>
+            <nextElementRef id="p9"/>
+          </flowsInto>
+          <join code="and"/>
+          <split code="and"/>
+        </task>
+        <task id="t7">
+          <name>Check if extra insurance is necessary</name>
+          <flowsInto>
+            <nextElementRef id="p10"/>
+          </flowsInto>
+          <join code="and"/>
+          <split code="and"/>
+        </task>
+        <task id="t8">
+          <name>Add paperwork and move package to pick area</name>
+          <flowsInto>
+            <nextElementRef id="p11"/>
+          </flowsInto>
+          <join code="and"/>
+          <split code="and"/>
+        </task>
+        <task id="t9">
+          <name>Assign a carrier &amp; prepare paperwork</name>
+          <flowsInto>
+            <nextElementRef id="p12"/>
+          </flowsInto>
+          <join code="and"/>
+          <split code="and"/>
+        </task>
+        <task id="t10">
+          <name>Extra insurance required</name>
+          <flowsInto>
+            <nextElementRef id="p13"/>
+          </flowsInto>
+          <join code="and"/>
+          <split code="and"/>
+        </task>
+        <task id="t11">
+          <name>No extra insurance</name>
+          <flowsInto>
+            <nextElementRef id="p14"/>
+          </flowsInto>
+          <join code="and"/>
+          <split code="and"/>
+        </task>
+        <task id="t12">
+          <name>Join Delivery Mode</name>
+          <flowsInto>
+            <nextElementRef id="p15"/>
+          </flowsInto>
+          <join code="xor"/>
+          <split code="and"/>
+        </task>
+        <task id="t13">
+          <name>Take out extra insurance</name>
+          <flowsInto>
+            <nextElementRef id="p16"/>
+          </flowsInto>
+          <join code="and"/>
+          <split code="and"/>
+        </task>
+        <task id="t14">
+          <name>Join Insurance Choice</name>
+          <flowsInto>
+            <nextElementRef id="p17"/>
+          </flowsInto>
+          <join code="xor"/>
+          <split code="and"/>
+        </task>
+        <task id="t15">
+          <name>Fill in a Post label</name>
+          <flowsInto>
+            <nextElementRef id="p18"/>
+          </flowsInto>
+          <join code="and"/>
+          <split code="and"/>
+        </task>
+        <condition id="p2">
+          <name>P_ship_branch</name>
+          <flowsInto>
+            <nextElementRef id="t2"/>
+          </flowsInto>
+        </condition>
+        <condition id="p3">
+          <name>P_pack_branch</name>
+          <flowsInto>
+            <nextElementRef id="t3"/>
+          </flowsInto>
+        </condition>
+        <condition id="p4">
+          <name>Mode of delivery</name>
+          <flowsInto>
+            <nextElementRef id="t4"/>
+          </flowsInto>
+        </condition>
+        <condition id="p5">
+          <name>P_goods_packaged</name>
+          <flowsInto>
+            <nextElementRef id="t5"/>
+          </flowsInto>
+        </condition>
+        <condition id="p6">
+          <name>P_special_1</name>
+          <flowsInto>
+            <nextElementRef id="t6"/>
+          </flowsInto>
+        </condition>
+        <condition id="p7">
+          <name>P_normal_1</name>
+          <flowsInto>
+            <nextElementRef id="t7"/>
+          </flowsInto>
+        </condition>
+        <condition id="p8">
+          <name>P_ready_move</name>
+          <flowsInto>
+            <nextElementRef id="t8"/>
+          </flowsInto>
+        </condition>
+        <condition id="p9">
+          <name>P_special_2</name>
+          <flowsInto>
+            <nextElementRef id="t9"/>
+          </flowsInto>
+        </condition>
+        <condition id="p10">
+          <name>Extra insurance necessary?</name>
+          <flowsInto>
+            <nextElementRef id="t10"/>
+          </flowsInto>
+          <flowsInto>
+            <nextElementRef id="t11"/>
+          </flowsInto>
+        </condition>
+        <condition id="p12">
+          <name>P18</name>
+          <flowsInto>
+            <nextElementRef id="t12"/>
+          </flowsInto>
+        </condition>
+        <condition id="p13">
+          <name>P_ins_req</name>
+          <flowsInto>
+            <nextElementRef id="t13"/>
+          </flowsInto>
+        </condition>
+        <condition id="p14">
+          <name>P17</name>
+          <flowsInto>
+            <nextElementRef id="t14"/>
+          </flowsInto>
+        </condition>
+        <condition id="p15">
+          <name>P_paperwork_done</name>
+          <flowsInto>
+            <nextElementRef id="t5"/>
+          </flowsInto>
+        </condition>
+        <condition id="p16">
+          <name>P_ins_done</name>
+          <flowsInto>
+            <nextElementRef id="t14"/>
+          </flowsInto>
+        </condition>
+        <condition id="p17">
+          <name>P_label_ready</name>
+          <flowsInto>
+            <nextElementRef id="t15"/>
+          </flowsInto>
+        </condition>
+        <condition id="p18">
+          <name>P_normal_done</name>
+          <flowsInto>
+            <nextElementRef id="t12"/>
+          </flowsInto>
+        </condition>
+        <outputCondition id="p11">
+          <name>Goods available for pick</name>
+        </outputCondition>
+      </processControlElements>
+    </decomposition>
+  </specification>
+</specificationSet>

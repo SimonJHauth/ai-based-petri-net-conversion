@@ -1,0 +1,249 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<specificationSet xmlns="http://www.yawlfoundation.org/yawlschema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="4.0" xsi:schemaLocation="http://www.yawlfoundation.org/yawlschema http://www.yawlfoundation.org/yawlschema/YAWL_Schema4.0.xsd">
+  <specification uri="travel-booking">
+    <metaData/>
+    <decomposition id="TravelBooking" isRootNet="true" xsi:type="NetFactsType">
+      <processControlElements>
+        <inputCondition id="Input">
+          <name>Start</name>
+          <flowsInto><nextElementRef id="T1"/></flowsInto>
+        </inputCondition>
+        <task id="T1">
+          <name>Receive Customer Flight and Hotel Request</name>
+          <flowsInto><nextElementRef id="C2"/></flowsInto>
+          <join code="and"/>
+          <split code="and"/>
+        </task>
+        <task id="T2">
+          <name>Split Search</name>
+          <flowsInto><nextElementRef id="C3"/></flowsInto>
+          <flowsInto><nextElementRef id="C4"/></flowsInto>
+          <join code="and"/>
+          <split code="and"/>
+        </task>
+        <task id="T3">
+          <name>Search Flights</name>
+          <flowsInto><nextElementRef id="C5"/></flowsInto>
+          <join code="and"/>
+          <split code="and"/>
+        </task>
+        <task id="T4">
+          <name>Search Hotel Rooms</name>
+          <flowsInto><nextElementRef id="C6"/></flowsInto>
+          <join code="and"/>
+          <split code="and"/>
+        </task>
+        <task id="T5">
+          <name>Evaluate Flights</name>
+          <flowsInto><nextElementRef id="C7"/></flowsInto>
+          <join code="and"/>
+          <split code="and"/>
+        </task>
+        <task id="T6">
+          <name>Evaluate Hotel Rooms</name>
+          <flowsInto><nextElementRef id="C8"/></flowsInto>
+          <join code="and"/>
+          <split code="and"/>
+        </task>
+        <task id="T7">
+          <name>Join Search</name>
+          <flowsInto><nextElementRef id="C9"/></flowsInto>
+          <join code="and"/>
+          <split code="and"/>
+        </task>
+        <task id="T8">
+          <name>Package Alternatives</name>
+          <flowsInto><nextElementRef id="C10"/></flowsInto>
+          <join code="and"/>
+          <split code="and"/>
+        </task>
+        <task id="T9">
+          <name>Present Alternatives to Customer</name>
+          <flowsInto><nextElementRef id="C11"/></flowsInto>
+          <join code="and"/>
+          <split code="and"/>
+        </task>
+        <task id="T10">
+          <name>24 Hours Timeout</name>
+          <flowsInto><nextElementRef id="C12"/></flowsInto>
+          <join code="and"/>
+          <split code="and"/>
+        </task>
+        <task id="T11">
+          <name>Receive Cancel Request</name>
+          <flowsInto><nextElementRef id="C13"/></flowsInto>
+          <join code="and"/>
+          <split code="and"/>
+        </task>
+        <task id="T12">
+          <name>Customer Makes Selection</name>
+          <flowsInto><nextElementRef id="C14"/></flowsInto>
+          <join code="and"/>
+          <split code="and"/>
+        </task>
+        <task id="T13">
+          <name>Notify Customer to Start Again</name>
+          <flowsInto><nextElementRef id="C13"/></flowsInto>
+          <join code="and"/>
+          <split code="and"/>
+        </task>
+        <task id="T14">
+          <name>Update Customer Record (Cancelled)</name>
+          <flowsInto><nextElementRef id="Output"/></flowsInto>
+          <join code="and"/>
+          <split code="and"/>
+        </task>
+        <task id="T15">
+          <name>Request Credit Card Info</name>
+          <flowsInto><nextElementRef id="C16"/></flowsInto>
+          <join code="and"/>
+          <split code="and"/>
+        </task>
+        <task id="T16">
+          <name>CC 24 Hours Timeout</name>
+          <flowsInto><nextElementRef id="C12"/></flowsInto>
+          <join code="and"/>
+          <split code="and"/>
+        </task>
+        <task id="T17">
+          <name>Credit Card Info Received</name>
+          <flowsInto><nextElementRef id="C17"/></flowsInto>
+          <join code="and"/>
+          <split code="and"/>
+        </task>
+        <task id="T18">
+          <name>Split Booking</name>
+          <flowsInto><nextElementRef id="C18"/></flowsInto>
+          <flowsInto><nextElementRef id="C19"/></flowsInto>
+          <join code="and"/>
+          <split code="and"/>
+        </task>
+        <task id="T19">
+          <name>Book Flight</name>
+          <flowsInto><nextElementRef id="C20"/></flowsInto>
+          <join code="and"/>
+          <split code="and"/>
+        </task>
+        <task id="T20">
+          <name>Book Hotel</name>
+          <flowsInto><nextElementRef id="C21"/></flowsInto>
+          <join code="and"/>
+          <split code="and"/>
+        </task>
+        <task id="T21">
+          <name>Join Booking</name>
+          <flowsInto><nextElementRef id="C22"/></flowsInto>
+          <join code="and"/>
+          <split code="and"/>
+        </task>
+        <task id="T22">
+          <name>Booking Succeeded</name>
+          <flowsInto><nextElementRef id="C23"/></flowsInto>
+          <join code="and"/>
+          <split code="and"/>
+        </task>
+        <task id="T23">
+          <name>Booking Error</name>
+          <flowsInto><nextElementRef id="C24"/></flowsInto>
+          <join code="and"/>
+          <split code="and"/>
+        </task>
+        <task id="T24">
+          <name>Charge Credit Card</name>
+          <flowsInto><nextElementRef id="C25"/></flowsInto>
+          <join code="and"/>
+          <split code="and"/>
+        </task>
+        <task id="T25">
+          <name>Cancel Flight (Booking Error)</name>
+          <flowsInto><nextElementRef id="C26"/></flowsInto>
+          <join code="and"/>
+          <split code="and"/>
+        </task>
+        <task id="T26">
+          <name>Payment Succeeded</name>
+          <flowsInto><nextElementRef id="Output"/></flowsInto>
+          <join code="and"/>
+          <split code="and"/>
+        </task>
+        <task id="T27">
+          <name>Credit Card Error</name>
+          <flowsInto><nextElementRef id="C27"/></flowsInto>
+          <join code="and"/>
+          <split code="and"/>
+        </task>
+        <task id="T28">
+          <name>Cancel Hotel (Booking Error)</name>
+          <flowsInto><nextElementRef id="C28"/></flowsInto>
+          <join code="and"/>
+          <split code="and"/>
+        </task>
+        <task id="T29">
+          <name>Cancel Flight (Payment Error)</name>
+          <flowsInto><nextElementRef id="C29"/></flowsInto>
+          <join code="and"/>
+          <split code="and"/>
+        </task>
+        <task id="T30">
+          <name>Retry Booking (Limit Not Exceeded)</name>
+          <flowsInto><nextElementRef id="C17"/></flowsInto>
+          <join code="and"/>
+          <split code="and"/>
+        </task>
+        <task id="T31">
+          <name>Notify Customer Failed Booking</name>
+          <flowsInto><nextElementRef id="Output"/></flowsInto>
+          <join code="and"/>
+          <split code="and"/>
+        </task>
+        <task id="T32">
+          <name>Cancel Hotel (Payment Error)</name>
+          <flowsInto><nextElementRef id="C30"/></flowsInto>
+          <join code="and"/>
+          <split code="and"/>
+        </task>
+        <task id="T33">
+          <name>Retry CC (Limit Not Exceeded)</name>
+          <flowsInto><nextElementRef id="C14"/></flowsInto>
+          <join code="and"/>
+          <split code="and"/>
+        </task>
+        <task id="T34">
+          <name>Notify Customer Invalid Credit Card</name>
+          <flowsInto><nextElementRef id="Output"/></flowsInto>
+          <join code="and"/>
+          <split code="and"/>
+        </task>
+        <condition id="C2"><name/><flowsInto><nextElementRef id="T2"/></flowsInto></condition>
+        <condition id="C3"><name/><flowsInto><nextElementRef id="T3"/></flowsInto></condition>
+        <condition id="C4"><name/><flowsInto><nextElementRef id="T4"/></flowsInto></condition>
+        <condition id="C5"><name/><flowsInto><nextElementRef id="T5"/></flowsInto></condition>
+        <condition id="C6"><name/><flowsInto><nextElementRef id="T6"/></flowsInto></condition>
+        <condition id="C7"><name/><flowsInto><nextElementRef id="T7"/></flowsInto></condition>
+        <condition id="C8"><name/><flowsInto><nextElementRef id="T7"/></flowsInto></condition>
+        <condition id="C9"><name/><flowsInto><nextElementRef id="T8"/></flowsInto></condition>
+        <condition id="C10"><name/><flowsInto><nextElementRef id="T9"/></flowsInto></condition>
+        <condition id="C11"><name>Wait for Customer</name><flowsInto><nextElementRef id="T10"/></flowsInto><flowsInto><nextElementRef id="T11"/></flowsInto><flowsInto><nextElementRef id="T12"/></flowsInto></condition>
+        <condition id="C12"><name/><flowsInto><nextElementRef id="T13"/></flowsInto></condition>
+        <condition id="C13"><name>p_cancel</name><flowsInto><nextElementRef id="T14"/></flowsInto></condition>
+        <condition id="C14"><name>Ready for CC</name><flowsInto><nextElementRef id="T15"/></flowsInto></condition>
+        <condition id="C16"><name>CC Requested</name><flowsInto><nextElementRef id="T16"/></flowsInto><flowsInto><nextElementRef id="T17"/></flowsInto></condition>
+        <condition id="C17"><name>Ready to Book</name><flowsInto><nextElementRef id="T18"/></flowsInto></condition>
+        <condition id="C18"><name/><flowsInto><nextElementRef id="T19"/></flowsInto></condition>
+        <condition id="C19"><name/><flowsInto><nextElementRef id="T20"/></flowsInto></condition>
+        <condition id="C20"><name/><flowsInto><nextElementRef id="T21"/></flowsInto></condition>
+        <condition id="C21"><name/><flowsInto><nextElementRef id="T21"/></flowsInto></condition>
+        <condition id="C22"><name>Booking Result</name><flowsInto><nextElementRef id="T22"/></flowsInto><flowsInto><nextElementRef id="T23"/></flowsInto></condition>
+        <condition id="C23"><name>Ready to Charge</name><flowsInto><nextElementRef id="T24"/></flowsInto></condition>
+        <condition id="C24"><name/><flowsInto><nextElementRef id="T25"/></flowsInto></condition>
+        <condition id="C25"><name>Payment Result</name><flowsInto><nextElementRef id="T26"/></flowsInto><flowsInto><nextElementRef id="T27"/></flowsInto></condition>
+        <condition id="C26"><name/><flowsInto><nextElementRef id="T28"/></flowsInto></condition>
+        <condition id="C27"><name/><flowsInto><nextElementRef id="T29"/></flowsInto></condition>
+        <condition id="C28"><name>Retry Booking?</name><flowsInto><nextElementRef id="T30"/></flowsInto><flowsInto><nextElementRef id="T31"/></flowsInto></condition>
+        <condition id="C29"><name/><flowsInto><nextElementRef id="T32"/></flowsInto></condition>
+        <condition id="C30"><name>Retry Payment?</name><flowsInto><nextElementRef id="T33"/></flowsInto><flowsInto><nextElementRef id="T34"/></flowsInto></condition>
+        <outputCondition id="Output"><name>End</name></outputCondition>
+      </processControlElements>
+    </decomposition>
+  </specification>
+</specificationSet>

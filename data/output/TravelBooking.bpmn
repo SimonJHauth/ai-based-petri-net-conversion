@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<definitions xmlns="http://www.omg.org/spec/BPMN/20100524/MODEL" id="travelBookingDefinitions" targetNamespace="http://woped.org/llm-conversion">
+  <process id="travelBookingProcess" isExecutable="false">
+    <startEvent id="startEvent"/>
+    <endEvent id="endEvent"/>
+    <task id="t1" name="Receive Customer Flight and Hotel Request"/>
+    <task id="t2" name="Split Search"/>
+    <task id="t3" name="Search Flights"/>
+    <task id="t4" name="Search Hotel Rooms"/>
+    <task id="t5" name="Evaluate Flights"/>
+    <task id="t6" name="Evaluate Hotel Rooms"/>
+    <task id="t7" name="Join Search"/>
+    <task id="t8" name="Package Alternatives"/>
+    <task id="t9" name="Present Alternatives to Customer"/>
+    <task id="t10" name="24 Hours Timeout"/>
+    <task id="t11" name="Receive Cancel Request"/>
+    <task id="t12" name="Customer Makes Selection"/>
+    <task id="t13" name="Notify Customer to Start Again"/>
+    <task id="t14" name="Update Customer Record (Cancelled)"/>
+    <task id="t15" name="Request Credit Card Info"/>
+    <task id="t16" name="CC 24 Hours Timeout"/>
+    <task id="t17" name="Credit Card Info Received"/>
+    <task id="t18" name="Split Booking"/>
+    <task id="t19" name="Book Flight"/>
+    <task id="t20" name="Book Hotel"/>
+    <task id="t21" name="Join Booking"/>
+    <task id="t22" name="Booking Succeeded"/>
+    <task id="t23" name="Booking Error"/>
+    <task id="t24" name="Charge Credit Card"/>
+    <task id="t25" name="Cancel Flight (Booking Error)"/>
+    <task id="t26" name="Payment Succeeded"/>
+    <task id="t27" name="Credit Card Error"/>
+    <task id="t28" name="Cancel Hotel (Booking Error)"/>
+    <task id="t29" name="Cancel Flight (Payment Error)"/>
+    <task id="t30" name="Retry Booking (Limit Not Exceeded)"/>
+    <task id="t31" name="Notify Customer Failed Booking"/>
+    <task id="t32" name="Cancel Hotel (Payment Error)"/>
+    <task id="t33" name="Retry CC (Limit Not Exceeded)"/>
+    <task id="t34" name="Notify Customer Invalid Credit Card"/>
+    <parallelGateway id="gwSearchSplit" gatewayDirection="Diverging"/>
+    <parallelGateway id="gwSearchJoin" gatewayDirection="Converging"/>
+    <exclusiveGateway id="gwWaitChoice" gatewayDirection="Diverging"/>
+    <exclusiveGateway id="gwTimeoutMerge" gatewayDirection="Converging"/>
+    <exclusiveGateway id="gwCancelMerge" gatewayDirection="Converging"/>
+    <exclusiveGateway id="gwCCMerge" gatewayDirection="Converging"/>
+    <exclusiveGateway id="gwCCChoice" gatewayDirection="Diverging"/>
+    <exclusiveGateway id="gwBookingMerge" gatewayDirection="Converging"/>
+    <parallelGateway id="gwBookingSplit" gatewayDirection="Diverging"/>
+    <parallelGateway id="gwBookingJoin" gatewayDirection="Converging"/>
+    <exclusiveGateway id="gwBookingResultChoice" gatewayDirection="Diverging"/>
+    <exclusiveGateway id="gwPaymentChoice" gatewayDirection="Diverging"/>
+    <exclusiveGateway id="gwRetryBookingChoice" gatewayDirection="Diverging"/>
+    <exclusiveGateway id="gwRetryPaymentChoice" gatewayDirection="Diverging"/>
+    <exclusiveGateway id="gwEndMerge" gatewayDirection="Converging"/>
+    <sequenceFlow id="flow1" sourceRef="startEvent" targetRef="t1"/>
+    <sequenceFlow id="flow2" sourceRef="t1" targetRef="t2"/>
+    <sequenceFlow id="flow3" sourceRef="t2" targetRef="gwSearchSplit"/>
+    <sequenceFlow id="flow4" sourceRef="gwSearchSplit" targetRef="t3"/>
+    <sequenceFlow id="flow5" sourceRef="gwSearchSplit" targetRef="t4"/>
+    <sequenceFlow id="flow6" sourceRef="t3" targetRef="t5"/>
+    <sequenceFlow id="flow7" sourceRef="t4" targetRef="t6"/>
+    <sequenceFlow id="flow8" sourceRef="t5" targetRef="gwSearchJoin"/>
+    <sequenceFlow id="flow9" sourceRef="t6" targetRef="gwSearchJoin"/>
+    <sequenceFlow id="flow10" sourceRef="gwSearchJoin" targetRef="t7"/>
+    <sequenceFlow id="flow11" sourceRef="t7" targetRef="t8"/>
+    <sequenceFlow id="flow12" sourceRef="t8" targetRef="t9"/>
+    <sequenceFlow id="flow13" sourceRef="t9" targetRef="gwWaitChoice"/>
+    <sequenceFlow id="flow14" sourceRef="gwWaitChoice" targetRef="t10"/>
+    <sequenceFlow id="flow15" sourceRef="gwWaitChoice" targetRef="t11"/>
+    <sequenceFlow id="flow16" sourceRef="gwWaitChoice" targetRef="t12"/>
+    <sequenceFlow id="flow17" sourceRef="t10" targetRef="gwTimeoutMerge"/>
+    <sequenceFlow id="flow18" sourceRef="t16" targetRef="gwTimeoutMerge"/>
+    <sequenceFlow id="flow19" sourceRef="gwTimeoutMerge" targetRef="t13"/>
+    <sequenceFlow id="flow20" sourceRef="t13" targetRef="gwCancelMerge"/>
+    <sequenceFlow id="flow21" sourceRef="t11" targetRef="gwCancelMerge"/>
+    <sequenceFlow id="flow22" sourceRef="gwCancelMerge" targetRef="t14"/>
+    <sequenceFlow id="flow23" sourceRef="t14" targetRef="gwEndMerge"/>
+    <sequenceFlow id="flow24" sourceRef="t12" targetRef="gwCCMerge"/>
+    <sequenceFlow id="flow25" sourceRef="t33" targetRef="gwCCMerge"/>
+    <sequenceFlow id="flow26" sourceRef="gwCCMerge" targetRef="t15"/>
+    <sequenceFlow id="flow27" sourceRef="t15" targetRef="gwCCChoice"/>
+    <sequenceFlow id="flow28" sourceRef="gwCCChoice" targetRef="t16"/>
+    <sequenceFlow id="flow29" sourceRef="gwCCChoice" targetRef="t17"/>
+    <sequenceFlow id="flow30" sourceRef="t17" targetRef="gwBookingMerge"/>
+    <sequenceFlow id="flow31" sourceRef="t30" targetRef="gwBookingMerge"/>
+    <sequenceFlow id="flow32" sourceRef="gwBookingMerge" targetRef="t18"/>
+    <sequenceFlow id="flow33" sourceRef="t18" targetRef="gwBookingSplit"/>
+    <sequenceFlow id="flow34" sourceRef="gwBookingSplit" targetRef="t19"/>
+    <sequenceFlow id="flow35" sourceRef="gwBookingSplit" targetRef="t20"/>
+    <sequenceFlow id="flow36" sourceRef="t19" targetRef="gwBookingJoin"/>
+    <sequenceFlow id="flow37" sourceRef="t20" targetRef="gwBookingJoin"/>
+    <sequenceFlow id="flow38" sourceRef="gwBookingJoin" targetRef="t21"/>
+    <sequenceFlow id="flow39" sourceRef="t21" targetRef="gwBookingResultChoice"/>
+    <sequenceFlow id="flow40" sourceRef="gwBookingResultChoice" targetRef="t22"/>
+    <sequenceFlow id="flow41" sourceRef="gwBookingResultChoice" targetRef="t23"/>
+    <sequenceFlow id="flow42" sourceRef="t22" targetRef="t24"/>
+    <sequenceFlow id="flow43" sourceRef="t23" targetRef="t25"/>
+    <sequenceFlow id="flow44" sourceRef="t24" targetRef="gwPaymentChoice"/>
+    <sequenceFlow id="flow45" sourceRef="gwPaymentChoice" targetRef="t26"/>
+    <sequenceFlow id="flow46" sourceRef="gwPaymentChoice" targetRef="t27"/>
+    <sequenceFlow id="flow47" sourceRef="t25" targetRef="t28"/>
+    <sequenceFlow id="flow48" sourceRef="t26" targetRef="gwEndMerge"/>
+    <sequenceFlow id="flow49" sourceRef="t27" targetRef="t29"/>
+    <sequenceFlow id="flow50" sourceRef="t28" targetRef="gwRetryBookingChoice"/>
+    <sequenceFlow id="flow51" sourceRef="gwRetryBookingChoice" targetRef="t30"/>
+    <sequenceFlow id="flow52" sourceRef="gwRetryBookingChoice" targetRef="t31"/>
+    <sequenceFlow id="flow53" sourceRef="t30" targetRef="gwBookingMerge"/>
+    <sequenceFlow id="flow54" sourceRef="t31" targetRef="gwEndMerge"/>
+    <sequenceFlow id="flow55" sourceRef="t29" targetRef="t32"/>
+    <sequenceFlow id="flow56" sourceRef="t32" targetRef="gwRetryPaymentChoice"/>
+    <sequenceFlow id="flow57" sourceRef="gwRetryPaymentChoice" targetRef="t33"/>
+    <sequenceFlow id="flow58" sourceRef="gwRetryPaymentChoice" targetRef="t34"/>
+    <sequenceFlow id="flow59" sourceRef="t33" targetRef="gwCCMerge"/>
+    <sequenceFlow id="flow60" sourceRef="t34" targetRef="gwEndMerge"/>
+    <sequenceFlow id="flow61" sourceRef="gwEndMerge" targetRef="endEvent"/>
+  </process>
+</definitions>

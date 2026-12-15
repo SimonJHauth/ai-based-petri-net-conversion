@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<definitions xmlns="http://www.omg.org/spec/BPMN/20100524/MODEL" id="Definitions_CapacityPlanning" targetNamespace="http://woped.org/llm-conversion">
+  <process id="Process_CapacityPlanning" isExecutable="false">
+    <startEvent id="Start_p1"/>
+    <task id="Task_t1" name="register"/>
+    <parallelGateway id="Gateway_AndSplit" gatewayDirection="Diverging"/>
+    <task id="Task_t2" name="contact client"/>
+    <task id="Task_t3" name="contact department"/>
+    <parallelGateway id="Gateway_AndJoin" gatewayDirection="Converging"/>
+    <task id="Task_t4" name="collect"/>
+    <exclusiveGateway id="Gateway_P6Merge" gatewayDirection="Converging"/>
+    <task id="Task_t5" name="check"/>
+    <exclusiveGateway id="Gateway_XorSplit" gatewayDirection="Diverging"/>
+    <task id="Task_t6" name="send letter"/>
+    <task id="Task_t7" name="pay"/>
+    <task id="Task_t8" name="redo"/>
+    <exclusiveGateway id="Gateway_P10Merge" gatewayDirection="Converging"/>
+    <task id="Task_t9" name="file"/>
+    <endEvent id="End_p11"/>
+    <sequenceFlow id="Flow_01" sourceRef="Start_p1" targetRef="Task_t1"/>
+    <sequenceFlow id="Flow_02" sourceRef="Task_t1" targetRef="Gateway_AndSplit"/>
+    <sequenceFlow id="Flow_03" sourceRef="Gateway_AndSplit" targetRef="Task_t2"/>
+    <sequenceFlow id="Flow_04" sourceRef="Gateway_AndSplit" targetRef="Task_t3"/>
+    <sequenceFlow id="Flow_05" sourceRef="Task_t2" targetRef="Gateway_AndJoin"/>
+    <sequenceFlow id="Flow_06" sourceRef="Task_t3" targetRef="Gateway_AndJoin"/>
+    <sequenceFlow id="Flow_07" sourceRef="Gateway_AndJoin" targetRef="Task_t4"/>
+    <sequenceFlow id="Flow_08" sourceRef="Task_t4" targetRef="Gateway_P6Merge"/>
+    <sequenceFlow id="Flow_09" sourceRef="Gateway_P6Merge" targetRef="Task_t5"/>
+    <sequenceFlow id="Flow_10" sourceRef="Task_t5" targetRef="Gateway_XorSplit"/>
+    <sequenceFlow id="Flow_11" sourceRef="Gateway_XorSplit" targetRef="Task_t6"/>
+    <sequenceFlow id="Flow_12" sourceRef="Gateway_XorSplit" targetRef="Task_t7"/>
+    <sequenceFlow id="Flow_13" sourceRef="Gateway_XorSplit" targetRef="Task_t8"/>
+    <sequenceFlow id="Flow_14" sourceRef="Task_t6" targetRef="Gateway_P10Merge"/>
+    <sequenceFlow id="Flow_15" sourceRef="Task_t7" targetRef="Gateway_P10Merge"/>
+    <sequenceFlow id="Flow_16" sourceRef="Task_t8" targetRef="Gateway_P6Merge"/>
+    <sequenceFlow id="Flow_17" sourceRef="Gateway_P10Merge" targetRef="Task_t9"/>
+    <sequenceFlow id="Flow_18" sourceRef="Task_t9" targetRef="End_p11"/>
+  </process>
+</definitions>

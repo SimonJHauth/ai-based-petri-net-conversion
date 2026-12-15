@@ -1,0 +1,24 @@
+<definitions xmlns="http://www.omg.org/spec/BPMN/20100524/MODEL" id="Definitions_ITIncidentTriage" targetNamespace="http://woped.org/llm-conversion">
+  <process id="Process_ITIncidentTriage" isExecutable="false">
+    <startEvent id="Start_TicketReceived"/>
+    <endEvent id="End_TicketClosed"/>
+    <task id="Task_LogIncident" name="Log Incident"/>
+    <task id="Task_RunSystemDiagnostics" name="Run System Diagnostics"/>
+    <task id="Task_T4" name="T4"/>
+    <task id="Task_T3" name="T3"/>
+    <task id="Task_ApplyFixAndClose" name="Apply Fix and Close"/>
+    <task id="Task_MergeDiagnosisAttempt" name="Merge Diagnosis Attempt"/>
+    <exclusiveGateway id="Gateway_P2Merge" gatewayDirection="Converging"/>
+    <exclusiveGateway id="Gateway_DiagnosisChoice" gatewayDirection="Diverging"/>
+    <sequenceFlow id="Flow_Start_LogIncident" sourceRef="Start_TicketReceived" targetRef="Task_LogIncident"/>
+    <sequenceFlow id="Flow_LogIncident_P2Merge" sourceRef="Task_LogIncident" targetRef="Gateway_P2Merge"/>
+    <sequenceFlow id="Flow_P2Merge_Diagnostics" sourceRef="Gateway_P2Merge" targetRef="Task_RunSystemDiagnostics"/>
+    <sequenceFlow id="Flow_Diagnostics_Choice" sourceRef="Task_RunSystemDiagnostics" targetRef="Gateway_DiagnosisChoice"/>
+    <sequenceFlow id="Flow_Choice_T4" sourceRef="Gateway_DiagnosisChoice" targetRef="Task_T4"/>
+    <sequenceFlow id="Flow_Choice_T3" sourceRef="Gateway_DiagnosisChoice" targetRef="Task_T3"/>
+    <sequenceFlow id="Flow_T4_MergeAttempt" sourceRef="Task_T4" targetRef="Task_MergeDiagnosisAttempt"/>
+    <sequenceFlow id="Flow_MergeAttempt_P2Merge" sourceRef="Task_MergeDiagnosisAttempt" targetRef="Gateway_P2Merge"/>
+    <sequenceFlow id="Flow_T3_ApplyFix" sourceRef="Task_T3" targetRef="Task_ApplyFixAndClose"/>
+    <sequenceFlow id="Flow_ApplyFix_End" sourceRef="Task_ApplyFixAndClose" targetRef="End_TicketClosed"/>
+  </process>
+</definitions>

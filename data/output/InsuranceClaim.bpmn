@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<definitions xmlns="http://www.omg.org/spec/BPMN/20100524/MODEL" id="definitionsInsuranceClaim" targetNamespace="http://woped.org/llm-conversion">
+  <process id="processInsuranceClaim" isExecutable="false">
+    <startEvent id="startClaim"/>
+    <task id="taskRouteIntake" name="Route Intake Channel"/>
+    <exclusiveGateway id="gatewayRouteSplit" gatewayDirection="Diverging"/>
+    <exclusiveGateway id="gatewayRegisterJoin" gatewayDirection="Converging"/>
+    <task id="taskRegisterDispatch" name="Register &amp; Dispatch Checks"/>
+    <parallelGateway id="gatewayRegisterSplit" gatewayDirection="Diverging"/>
+    <task id="taskAssessDamage" name="Assess Damage Report"/>
+    <task id="taskVerifyPolicy" name="Verify Policy Coverage"/>
+    <parallelGateway id="gatewayDecisionJoin" gatewayDirection="Converging"/>
+    <task id="taskEvaluateDecision" name="Evaluate Claim Decision"/>
+    <exclusiveGateway id="gatewayDecisionSplit" gatewayDirection="Diverging"/>
+    <task id="taskSendRejection" name="Send Rejection Notice"/>
+    <task id="taskStartSettlement" name="Start Settlement Prep"/>
+    <parallelGateway id="gatewaySettlementSplit" gatewayDirection="Diverging"/>
+    <task id="taskCalculateSettlement" name="Calculate Settlement Amount"/>
+    <task id="taskClearAntiFraud" name="Clear Anti-Fraud Check"/>
+    <parallelGateway id="gatewayAuthorizeJoin" gatewayDirection="Converging"/>
+    <task id="taskAuthorizePayout" name="Authorize Payout &amp; Notice"/>
+    <parallelGateway id="gatewayAuthorizeSplit" gatewayDirection="Diverging"/>
+    <task id="taskBankTransfer" name="Execute Bank Transfer"/>
+    <task id="taskSettlementLetter" name="Send Settlement Letter"/>
+    <parallelGateway id="gatewayConfirmJoin" gatewayDirection="Converging"/>
+    <task id="taskConfirmPayoutLetter" name="Confirm Payout &amp; Letter"/>
+    <exclusiveGateway id="gatewayArchiveJoin" gatewayDirection="Converging"/>
+    <task id="taskSelectArchiving" name="Select Archiving Mode"/>
+    <exclusiveGateway id="gatewayArchiveSplit" gatewayDirection="Diverging"/>
+    <task id="taskArchiveStandard" name="Archive Standard Case"/>
+    <task id="taskArchiveAudit" name="Archive With Audit Log"/>
+    <exclusiveGateway id="gatewayEndJoin" gatewayDirection="Converging"/>
+    <endEvent id="endCaseClosed"/>
+
+    <sequenceFlow id="flowStartRoute" sourceRef="startClaim" targetRef="taskRouteIntake"/>
+    <sequenceFlow id="flowRouteSplit" sourceRef="taskRouteIntake" targetRef="gatewayRouteSplit"/>
+    <sequenceFlow id="flowOnlineChoice" sourceRef="gatewayRouteSplit" targetRef="gatewayRegisterJoin"/>
+    <sequenceFlow id="flowPhoneChoice" sourceRef="gatewayRouteSplit" targetRef="gatewayRegisterJoin"/>
+    <sequenceFlow id="flowRegisterJoin" sourceRef="gatewayRegisterJoin" targetRef="taskRegisterDispatch"/>
+    <sequenceFlow id="flowRegisterSplit" sourceRef="taskRegisterDispatch" targetRef="gatewayRegisterSplit"/>
+    <sequenceFlow id="flowDamageBranch" sourceRef="gatewayRegisterSplit" targetRef="taskAssessDamage"/>
+    <sequenceFlow id="flowPolicyBranch" sourceRef="gatewayRegisterSplit" targetRef="taskVerifyPolicy"/>
+    <sequenceFlow id="flowDamageJoin" sourceRef="taskAssessDamage" targetRef="gatewayDecisionJoin"/>
+    <sequenceFlow id="flowPolicyJoin" sourceRef="taskVerifyPolicy" targetRef="gatewayDecisionJoin"/>
+    <sequenceFlow id="flowDecisionJoin" sourceRef="gatewayDecisionJoin" targetRef="taskEvaluateDecision"/>
+    <sequenceFlow id="flowDecisionSplit" sourceRef="taskEvaluateDecision" targetRef="gatewayDecisionSplit"/>
+    <sequenceFlow id="flowRejectBranch" sourceRef="gatewayDecisionSplit" targetRef="taskSendRejection"/>
+    <sequenceFlow id="flowApproveBranch" sourceRef="gatewayDecisionSplit" targetRef="taskStartSettlement"/>
+    <sequenceFlow id="flowRejectionToArchiveJoin" sourceRef="taskSendRejection" targetRef="gatewayArchiveJoin"/>
+    <sequenceFlow id="flowSettlementSplit" sourceRef="taskStartSettlement" targetRef="gatewaySettlementSplit"/>
+    <sequenceFlow id="flowCalculateBranch" sourceRef="gatewaySettlementSplit" targetRef="taskCalculateSettlement"/>
+    <sequenceFlow id="flowComplianceBranch" sourceRef="gatewaySettlementSplit" targetRef="taskClearAntiFraud"/>
+    <sequenceFlow id="flowCalculateJoin" sourceRef="taskCalculateSettlement" targetRef="gatewayAuthorizeJoin"/>
+    <sequenceFlow id="flowComplianceJoin" sourceRef="taskClearAntiFraud" targetRef="gatewayAuthorizeJoin"/>
+    <sequenceFlow id="flowAuthorizeJoin" sourceRef="gatewayAuthorizeJoin" targetRef="taskAuthorizePayout"/>
+    <sequenceFlow id="flowAuthorizeSplit" sourceRef="taskAuthorizePayout" targetRef="gatewayAuthorizeSplit"/>
+    <sequenceFlow id="flowTransferBranch" sourceRef="gatewayAuthorizeSplit" targetRef="taskBankTransfer"/>
+    <sequenceFlow id="flowLetterBranch" sourceRef="gatewayAuthorizeSplit" targetRef="taskSettlementLetter"/>
+    <sequenceFlow id="flowTransferJoin" sourceRef="taskBankTransfer" targetRef="gatewayConfirmJoin"/>
+    <sequenceFlow id="flowLetterJoin" sourceRef="taskSettlementLetter" targetRef="gatewayConfirmJoin"/>
+    <sequenceFlow id="flowConfirmJoin" sourceRef="gatewayConfirmJoin" targetRef="taskConfirmPayoutLetter"/>
+    <sequenceFlow id="flowPayoutToArchiveJoin" sourceRef="taskConfirmPayoutLetter" targetRef="gatewayArchiveJoin"/>
+    <sequenceFlow id="flowArchiveJoin" sourceRef="gatewayArchiveJoin" targetRef="taskSelectArchiving"/>
+    <sequenceFlow id="flowArchiveSplit" sourceRef="taskSelectArchiving" targetRef="gatewayArchiveSplit"/>
+    <sequenceFlow id="flowStandardArchive" sourceRef="gatewayArchiveSplit" targetRef="taskArchiveStandard"/>
+    <sequenceFlow id="flowAuditArchive" sourceRef="gatewayArchiveSplit" targetRef="taskArchiveAudit"/>
+    <sequenceFlow id="flowStandardToEndJoin" sourceRef="taskArchiveStandard" targetRef="gatewayEndJoin"/>
+    <sequenceFlow id="flowAuditToEndJoin" sourceRef="taskArchiveAudit" targetRef="gatewayEndJoin"/>
+    <sequenceFlow id="flowEndJoin" sourceRef="gatewayEndJoin" targetRef="endCaseClosed"/>
+  </process>
+</definitions>

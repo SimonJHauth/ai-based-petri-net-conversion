@@ -1,0 +1,230 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<specificationSet xmlns="http://www.yawlfoundation.org/yawlschema"
+                  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                  version="4.0"
+                  xsi:schemaLocation="http://www.yawlfoundation.org/yawlschema http://www.yawlfoundation.org/yawlschema/YAWL_Schema4.0.xsd">
+  <specification uri="insurance-claim">
+    <metaData/>
+    <decomposition id="insuranceClaimNet" isRootNet="true" xsi:type="NetFactsType">
+      <processControlElements>
+        <inputCondition id="p1">
+          <name>Claim Submitted</name>
+          <flowsInto><nextElementRef id="t1"/></flowsInto>
+        </inputCondition>
+
+        <task id="t1">
+          <name>Route Intake Channel</name>
+          <flowsInto>
+            <nextElementRef id="p2"/>
+            <predicate ordering="0">true()</predicate>
+          </flowsInto>
+          <flowsInto>
+            <nextElementRef id="p3"/>
+            <isDefaultFlow/>
+          </flowsInto>
+          <join code="and"/>
+          <split code="xor"/>
+        </task>
+        <condition id="p2">
+          <name>Online Channel</name>
+          <flowsInto><nextElementRef id="t2"/></flowsInto>
+        </condition>
+        <condition id="p3">
+          <name>Phone Channel</name>
+          <flowsInto><nextElementRef id="t2"/></flowsInto>
+        </condition>
+
+        <task id="t2">
+          <name>Register &amp; Dispatch Checks</name>
+          <flowsInto><nextElementRef id="p4"/></flowsInto>
+          <flowsInto><nextElementRef id="p5"/></flowsInto>
+          <join code="xor"/>
+          <split code="and"/>
+        </task>
+        <condition id="p4">
+          <name>Damage Ready</name>
+          <flowsInto><nextElementRef id="t3"/></flowsInto>
+        </condition>
+        <condition id="p5">
+          <name>Policy Ready</name>
+          <flowsInto><nextElementRef id="t4"/></flowsInto>
+        </condition>
+
+        <task id="t3">
+          <name>Assess Damage Report</name>
+          <flowsInto><nextElementRef id="p6"/></flowsInto>
+          <join code="and"/>
+          <split code="and"/>
+        </task>
+        <task id="t4">
+          <name>Verify Policy Coverage</name>
+          <flowsInto><nextElementRef id="p7"/></flowsInto>
+          <join code="and"/>
+          <split code="and"/>
+        </task>
+        <condition id="p6">
+          <name/>
+          <flowsInto><nextElementRef id="t5"/></flowsInto>
+        </condition>
+        <condition id="p7">
+          <name/>
+          <flowsInto><nextElementRef id="t5"/></flowsInto>
+        </condition>
+
+        <task id="t5">
+          <name>Evaluate Claim Decision</name>
+          <flowsInto>
+            <nextElementRef id="p8"/>
+            <predicate ordering="0">true()</predicate>
+          </flowsInto>
+          <flowsInto>
+            <nextElementRef id="p9"/>
+            <isDefaultFlow/>
+          </flowsInto>
+          <join code="and"/>
+          <split code="xor"/>
+        </task>
+        <condition id="p8">
+          <name>Claim Rejected</name>
+          <flowsInto><nextElementRef id="t6"/></flowsInto>
+        </condition>
+        <condition id="p9">
+          <name>Claim Approved</name>
+          <flowsInto><nextElementRef id="t7"/></flowsInto>
+        </condition>
+
+        <task id="t6">
+          <name>Send Rejection Notice</name>
+          <flowsInto><nextElementRef id="p10"/></flowsInto>
+          <join code="and"/>
+          <split code="and"/>
+        </task>
+        <task id="t7">
+          <name>Start Settlement Prep</name>
+          <flowsInto><nextElementRef id="p11"/></flowsInto>
+          <flowsInto><nextElementRef id="p12"/></flowsInto>
+          <join code="and"/>
+          <split code="and"/>
+        </task>
+        <condition id="p10">
+          <name/>
+          <flowsInto><nextElementRef id="t8"/></flowsInto>
+        </condition>
+        <condition id="p11">
+          <name>Payout Calculation Ready</name>
+          <flowsInto><nextElementRef id="t9"/></flowsInto>
+        </condition>
+        <condition id="p12">
+          <name>Compliance Clearance Ready</name>
+          <flowsInto><nextElementRef id="t10"/></flowsInto>
+        </condition>
+
+        <task id="t8">
+          <name>Select Archiving Mode</name>
+          <flowsInto>
+            <nextElementRef id="p13"/>
+            <predicate ordering="0">true()</predicate>
+          </flowsInto>
+          <flowsInto>
+            <nextElementRef id="p14"/>
+            <isDefaultFlow/>
+          </flowsInto>
+          <join code="xor"/>
+          <split code="xor"/>
+        </task>
+        <task id="t9">
+          <name>Calculate Settlement Amount</name>
+          <flowsInto><nextElementRef id="p15"/></flowsInto>
+          <join code="and"/>
+          <split code="and"/>
+        </task>
+        <task id="t10">
+          <name>Clear Anti-Fraud Check</name>
+          <flowsInto><nextElementRef id="p16"/></flowsInto>
+          <join code="and"/>
+          <split code="and"/>
+        </task>
+        <condition id="p13">
+          <name>Standard Archive</name>
+          <flowsInto><nextElementRef id="t11"/></flowsInto>
+        </condition>
+        <condition id="p14">
+          <name>Audit Archive</name>
+          <flowsInto><nextElementRef id="t12"/></flowsInto>
+        </condition>
+        <condition id="p15">
+          <name/>
+          <flowsInto><nextElementRef id="t13"/></flowsInto>
+        </condition>
+        <condition id="p16">
+          <name/>
+          <flowsInto><nextElementRef id="t13"/></flowsInto>
+        </condition>
+
+        <task id="t11">
+          <name>Archive Standard Case</name>
+          <flowsInto><nextElementRef id="p17"/></flowsInto>
+          <join code="and"/>
+          <split code="and"/>
+        </task>
+        <task id="t12">
+          <name>Archive With Audit Log</name>
+          <flowsInto><nextElementRef id="p17"/></flowsInto>
+          <join code="and"/>
+          <split code="and"/>
+        </task>
+        <task id="t13">
+          <name>Authorize Payout &amp; Notice</name>
+          <flowsInto><nextElementRef id="p18"/></flowsInto>
+          <flowsInto><nextElementRef id="p19"/></flowsInto>
+          <join code="and"/>
+          <split code="and"/>
+        </task>
+        <condition id="p18">
+          <name>Payment Prepared</name>
+          <flowsInto><nextElementRef id="t14"/></flowsInto>
+        </condition>
+        <condition id="p19">
+          <name>Letter Prepared</name>
+          <flowsInto><nextElementRef id="t15"/></flowsInto>
+        </condition>
+
+        <task id="t14">
+          <name>Execute Bank Transfer</name>
+          <flowsInto><nextElementRef id="p20"/></flowsInto>
+          <join code="and"/>
+          <split code="and"/>
+        </task>
+        <task id="t15">
+          <name>Send Settlement Letter</name>
+          <flowsInto><nextElementRef id="p21"/></flowsInto>
+          <join code="and"/>
+          <split code="and"/>
+        </task>
+        <condition id="p20">
+          <name/>
+          <flowsInto><nextElementRef id="t16"/></flowsInto>
+        </condition>
+        <condition id="p21">
+          <name/>
+          <flowsInto><nextElementRef id="t16"/></flowsInto>
+        </condition>
+
+        <task id="t16">
+          <name>Confirm Payout &amp; Letter</name>
+          <flowsInto><nextElementRef id="p22"/></flowsInto>
+          <join code="and"/>
+          <split code="and"/>
+        </task>
+        <condition id="p22">
+          <name/>
+          <flowsInto><nextElementRef id="t8"/></flowsInto>
+        </condition>
+
+        <outputCondition id="p17">
+          <name>Case Closed</name>
+        </outputCondition>
+      </processControlElements>
+    </decomposition>
+  </specification>
+</specificationSet>

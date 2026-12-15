@@ -1,0 +1,13 @@
+Metadata-Version: 2.4
+Name: woped-llm-conversion
+Version: 0.1.0
+Summary: PoC: LLM-gestützte Konvertierung von WoPeD-Workflownetzen nach BPMN 2.0 und YAWL
+Requires-Python: >=3.11
+Requires-Dist: pydantic>=2
+Requires-Dist: pyyaml>=6
+Requires-Dist: python-dotenv>=1
+Requires-Dist: anthropic>=2.17
+Requires-Dist: openai>=2
+Requires-Dist: lxml>=5
+Provides-Extra: dev
+Requires-Dist: pytest>=8; extra == "dev"
