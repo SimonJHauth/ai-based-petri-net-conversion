@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<definitions xmlns="http://www.omg.org/spec/BPMN/20100524/MODEL" id="insurance-claim-definitions" targetNamespace="http://woped.org/llm-conversion">
+  <process id="insurance-claim-process" isExecutable="false">
+    <startEvent id="startEvent"/>
+    <task id="task1" name="Route Intake Channel"/>
+    <exclusiveGateway id="gateway1" gatewayDirection="Diverging"/>
+    <exclusiveGateway id="gateway2" gatewayDirection="Converging"/>
+    <task id="task2" name="Register &amp; Dispatch Checks"/>
+    <parallelGateway id="gateway3" gatewayDirection="Diverging"/>
+    <task id="task3" name="Assess Damage Report"/>
+    <task id="task4" name="Verify Policy Coverage"/>
+    <parallelGateway id="gateway4" gatewayDirection="Converging"/>
+    <task id="task5" name="Evaluate Claim Decision"/>
+    <exclusiveGateway id="gateway5" gatewayDirection="Diverging"/>
+    <task id="task6" name="Send Rejection Notice"/>
+    <task id="task7" name="Start Settlement Prep"/>
+    <parallelGateway id="gateway6" gatewayDirection="Diverging"/>
+    <task id="task9" name="Calculate Settlement Amount"/>
+    <task id="task10" name="Clear Anti-Fraud Check"/>
+    <parallelGateway id="gateway7" gatewayDirection="Converging"/>
+    <task id="task13" name="Authorize Payout &amp; Notice"/>
+    <parallelGateway id="gateway8" gatewayDirection="Diverging"/>
+    <task id="task14" name="Execute Bank Transfer"/>
+    <task id="task15" name="Send Settlement Letter"/>
+    <parallelGateway id="gateway9" gatewayDirection="Converging"/>
+    <task id="task16" name="Confirm Payout &amp; Letter"/>
+    <exclusiveGateway id="gateway10" gatewayDirection="Converging"/>
+    <task id="task8" name="Select Archiving Mode"/>
+    <exclusiveGateway id="gateway11" gatewayDirection="Diverging"/>
+    <task id="task11" name="Archive Standard Case"/>
+    <task id="task12" name="Archive With Audit Log"/>
+    <exclusiveGateway id="gateway12" gatewayDirection="Converging"/>
+    <endEvent id="endEvent"/>
+
+    <sequenceFlow id="flow1" sourceRef="startEvent" targetRef="task1"/>
+    <sequenceFlow id="flow2" sourceRef="task1" targetRef="gateway1"/>
+    <sequenceFlow id="flow3" sourceRef="gateway1" targetRef="gateway2"/>
+    <sequenceFlow id="flow4" sourceRef="gateway1" targetRef="gateway2"/>
+    <sequenceFlow id="flow5" sourceRef="gateway2" targetRef="task2"/>
+    <sequenceFlow id="flow6" sourceRef="task2" targetRef="gateway3"/>
+    <sequenceFlow id="flow7" sourceRef="gateway3" targetRef="task3"/>
+    <sequenceFlow id="flow8" sourceRef="gateway3" targetRef="task4"/>
+    <sequenceFlow id="flow9" sourceRef="task3" targetRef="gateway4"/>
+    <sequenceFlow id="flow10" sourceRef="task4" targetRef="gateway4"/>
+    <sequenceFlow id="flow11" sourceRef="gateway4" targetRef="task5"/>
+    <sequenceFlow id="flow12" sourceRef="task5" targetRef="gateway5"/>
+    <sequenceFlow id="flow13" sourceRef="gateway5" targetRef="task6"/>
+    <sequenceFlow id="flow14" sourceRef="gateway5" targetRef="task7"/>
+    <sequenceFlow id="flow15" sourceRef="task6" targetRef="gateway10"/>
+    <sequenceFlow id="flow16" sourceRef="task7" targetRef="gateway6"/>
+    <sequenceFlow id="flow17" sourceRef="gateway6" targetRef="task9"/>
+    <sequenceFlow id="flow18" sourceRef="gateway6" targetRef="task10"/>
+    <sequenceFlow id="flow19" sourceRef="task9" targetRef="gateway7"/>
+    <sequenceFlow id="flow20" sourceRef="task10" targetRef="gateway7"/>
+    <sequenceFlow id="flow21" sourceRef="gateway7" targetRef="task13"/>
+    <sequenceFlow id="flow22" sourceRef="task13" targetRef="gateway8"/>
+    <sequenceFlow id="flow23" sourceRef="gateway8" targetRef="task14"/>
+    <sequenceFlow id="flow24" sourceRef="gateway8" targetRef="task15"/>
+    <sequenceFlow id="flow25" sourceRef="task14" targetRef="gateway9"/>
+    <sequenceFlow id="flow26" sourceRef="task15" targetRef="gateway9"/>
+    <sequenceFlow id="flow27" sourceRef="gateway9" targetRef="task16"/>
+    <sequenceFlow id="flow28" sourceRef="task16" targetRef="gateway10"/>
+    <sequenceFlow id="flow29" sourceRef="gateway10" targetRef="task8"/>
+    <sequenceFlow id="flow30" sourceRef="task8" targetRef="gateway11"/>
+    <sequenceFlow id="flow31" sourceRef="gateway11" targetRef="task11"/>
+    <sequenceFlow id="flow32" sourceRef="gateway11" targetRef="task12"/>
+    <sequenceFlow id="flow33" sourceRef="task11" targetRef="gateway12"/>
+    <sequenceFlow id="flow34" sourceRef="task12" targetRef="gateway12"/>
+    <sequenceFlow id="flow35" sourceRef="gateway12" targetRef="endEvent"/>
+  </process>
+</definitions>

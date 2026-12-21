@@ -1,0 +1,284 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<definitions xmlns="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" id="Definitions" targetNamespace="http://woped.org/llm-conversion">
+  <process id="loan-application" isExecutable="false">
+    <startEvent id="Start">
+      <outgoing>Flow1</outgoing>
+    </startEvent>
+    <endEvent id="End">
+      <incoming>Flow23</incoming>
+    </endEvent>
+    <task id="Register" name="register">
+      <incoming>Flow1</incoming>
+      <outgoing>Flow2</outgoing>
+    </task>
+    <task id="Clone" name="clone">
+      <incoming>Flow2</incoming>
+      <outgoing>Flow3</outgoing>
+    </task>
+    <task id="CheckFunds" name="check funds">
+      <incoming>Flow4</incoming>
+      <outgoing>Flow5</outgoing>
+    </task>
+    <task id="CheckForm" name="check form">
+      <incoming>Flow7</incoming>
+      <outgoing>Flow8</outgoing>
+    </task>
+    <task id="CheckHistory" name="check history">
+      <incoming>Flow13</incoming>
+      <outgoing>Flow14</outgoing>
+    </task>
+    <task id="Merge" name="merge">
+      <incoming>Flow15</incoming>
+      <outgoing>Flow16</outgoing>
+    </task>
+    <task id="InformCustomer" name="inform customer">
+      <incoming>Flow9</incoming>
+      <outgoing>Flow10</outgoing>
+    </task>
+    <task id="Decide" name="decide">
+      <incoming>Flow16</incoming>
+      <outgoing>Flow17</outgoing>
+    </task>
+    <task id="WaitForReply" name="wait for reply">
+      <incoming>Flow10</incoming>
+      <outgoing>Flow11</outgoing>
+    </task>
+    <task id="SendApproval" name="send approval">
+      <incoming>Flow18</incoming>
+      <outgoing>Flow20</outgoing>
+    </task>
+    <task id="SendRejection" name="send rejection">
+      <incoming>Flow19</incoming>
+      <outgoing>Flow21</outgoing>
+    </task>
+    <task id="Archive" name="archive">
+      <incoming>Flow22</incoming>
+      <outgoing>Flow23</outgoing>
+    </task>
+    <parallelGateway id="AndSplit" gatewayDirection="Diverging">
+      <incoming>Flow3</incoming>
+      <outgoing>Flow4</outgoing>
+      <outgoing>Flow6</outgoing>
+      <outgoing>Flow13</outgoing>
+    </parallelGateway>
+    <parallelGateway id="AndJoin" gatewayDirection="Converging">
+      <incoming>Flow5</incoming>
+      <incoming>Flow12</incoming>
+      <incoming>Flow14</incoming>
+      <outgoing>Flow15</outgoing>
+    </parallelGateway>
+    <exclusiveGateway id="FormMerge" gatewayDirection="Converging">
+      <incoming>Flow6</incoming>
+      <incoming>Flow11</incoming>
+      <outgoing>Flow7</outgoing>
+    </exclusiveGateway>
+    <exclusiveGateway id="FormSplit" gatewayDirection="Diverging">
+      <incoming>Flow8</incoming>
+      <outgoing>Flow9</outgoing>
+      <outgoing>Flow12</outgoing>
+    </exclusiveGateway>
+    <exclusiveGateway id="DecisionSplit" gatewayDirection="Diverging">
+      <incoming>Flow17</incoming>
+      <outgoing>Flow18</outgoing>
+      <outgoing>Flow19</outgoing>
+    </exclusiveGateway>
+    <exclusiveGateway id="ArchiveMerge" gatewayDirection="Converging">
+      <incoming>Flow20</incoming>
+      <incoming>Flow21</incoming>
+      <outgoing>Flow22</outgoing>
+    </exclusiveGateway>
+    <sequenceFlow id="Flow1" sourceRef="Start" targetRef="Register" />
+    <sequenceFlow id="Flow2" sourceRef="Register" targetRef="Clone" />
+    <sequenceFlow id="Flow3" sourceRef="Clone" targetRef="AndSplit" />
+    <sequenceFlow id="Flow4" sourceRef="AndSplit" targetRef="CheckFunds" />
+    <sequenceFlow id="Flow5" sourceRef="CheckFunds" targetRef="AndJoin" />
+    <sequenceFlow id="Flow6" sourceRef="AndSplit" targetRef="FormMerge" />
+    <sequenceFlow id="Flow7" sourceRef="FormMerge" targetRef="CheckForm" />
+    <sequenceFlow id="Flow8" sourceRef="CheckForm" targetRef="FormSplit" />
+    <sequenceFlow id="Flow9" sourceRef="FormSplit" targetRef="InformCustomer" />
+    <sequenceFlow id="Flow10" sourceRef="InformCustomer" targetRef="WaitForReply" />
+    <sequenceFlow id="Flow11" sourceRef="WaitForReply" targetRef="FormMerge" />
+    <sequenceFlow id="Flow12" sourceRef="FormSplit" targetRef="AndJoin" />
+    <sequenceFlow id="Flow13" sourceRef="AndSplit" targetRef="CheckHistory" />
+    <sequenceFlow id="Flow14" sourceRef="CheckHistory" targetRef="AndJoin" />
+    <sequenceFlow id="Flow15" sourceRef="AndJoin" targetRef="Merge" />
+    <sequenceFlow id="Flow16" sourceRef="Merge" targetRef="Decide" />
+    <sequenceFlow id="Flow17" sourceRef="Decide" targetRef="DecisionSplit" />
+    <sequenceFlow id="Flow18" sourceRef="DecisionSplit" targetRef="SendApproval" />
+    <sequenceFlow id="Flow19" sourceRef="DecisionSplit" targetRef="SendRejection" />
+    <sequenceFlow id="Flow20" sourceRef="SendApproval" targetRef="ArchiveMerge" />
+    <sequenceFlow id="Flow21" sourceRef="SendRejection" targetRef="ArchiveMerge" />
+    <sequenceFlow id="Flow22" sourceRef="ArchiveMerge" targetRef="Archive" />
+    <sequenceFlow id="Flow23" sourceRef="Archive" targetRef="End" />
+  </process>
+  <bpmndi:BPMNDiagram id="BPMNDiagram_loan-application">
+    <bpmndi:BPMNPlane id="BPMNPlane_loan-application" bpmnElement="loan-application">
+      <bpmndi:BPMNShape id="Start_di" bpmnElement="Start">
+        <dc:Bounds x="57" y="52" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Register_di" bpmnElement="Register">
+        <dc:Bounds x="175" y="30" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Clone_di" bpmnElement="Clone">
+        <dc:Bounds x="325" y="30" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="AndSplit_di" bpmnElement="AndSplit">
+        <dc:Bounds x="500" y="45" width="50" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="CheckFunds_di" bpmnElement="CheckFunds">
+        <dc:Bounds x="625" y="30" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="AndJoin_di" bpmnElement="AndJoin">
+        <dc:Bounds x="1100" y="45" width="50" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Merge_di" bpmnElement="Merge">
+        <dc:Bounds x="1225" y="30" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Decide_di" bpmnElement="Decide">
+        <dc:Bounds x="1375" y="30" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DecisionSplit_di" bpmnElement="DecisionSplit" isMarkerVisible="true">
+        <dc:Bounds x="1550" y="45" width="50" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="SendApproval_di" bpmnElement="SendApproval">
+        <dc:Bounds x="1675" y="30" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="ArchiveMerge_di" bpmnElement="ArchiveMerge" isMarkerVisible="true">
+        <dc:Bounds x="1850" y="45" width="50" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Archive_di" bpmnElement="Archive">
+        <dc:Bounds x="1975" y="30" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="End_di" bpmnElement="End">
+        <dc:Bounds x="2157" y="52" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="FormMerge_di" bpmnElement="FormMerge" isMarkerVisible="true">
+        <dc:Bounds x="650" y="185" width="50" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="CheckForm_di" bpmnElement="CheckForm">
+        <dc:Bounds x="775" y="170" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="FormSplit_di" bpmnElement="FormSplit" isMarkerVisible="true">
+        <dc:Bounds x="950" y="185" width="50" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="InformCustomer_di" bpmnElement="InformCustomer">
+        <dc:Bounds x="1075" y="170" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="WaitForReply_di" bpmnElement="WaitForReply">
+        <dc:Bounds x="1225" y="170" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="SendRejection_di" bpmnElement="SendRejection">
+        <dc:Bounds x="1675" y="170" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="CheckHistory_di" bpmnElement="CheckHistory">
+        <dc:Bounds x="625" y="310" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="Flow1_di" bpmnElement="Flow1">
+        <di:waypoint x="93" y="70" />
+        <di:waypoint x="175" y="70" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow2_di" bpmnElement="Flow2">
+        <di:waypoint x="275" y="70" />
+        <di:waypoint x="325" y="70" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow3_di" bpmnElement="Flow3">
+        <di:waypoint x="425" y="70" />
+        <di:waypoint x="500" y="70" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow4_di" bpmnElement="Flow4">
+        <di:waypoint x="550" y="70" />
+        <di:waypoint x="625" y="70" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow6_di" bpmnElement="Flow6">
+        <di:waypoint x="525" y="95" />
+        <di:waypoint x="525" y="210" />
+        <di:waypoint x="650" y="210" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow13_di" bpmnElement="Flow13">
+        <di:waypoint x="525" y="95" />
+        <di:waypoint x="525" y="350" />
+        <di:waypoint x="625" y="350" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow5_di" bpmnElement="Flow5">
+        <di:waypoint x="725" y="70" />
+        <di:waypoint x="1100" y="70" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow15_di" bpmnElement="Flow15">
+        <di:waypoint x="1150" y="70" />
+        <di:waypoint x="1225" y="70" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow16_di" bpmnElement="Flow16">
+        <di:waypoint x="1325" y="70" />
+        <di:waypoint x="1375" y="70" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow17_di" bpmnElement="Flow17">
+        <di:waypoint x="1475" y="70" />
+        <di:waypoint x="1550" y="70" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow18_di" bpmnElement="Flow18">
+        <di:waypoint x="1600" y="70" />
+        <di:waypoint x="1675" y="70" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow19_di" bpmnElement="Flow19">
+        <di:waypoint x="1575" y="95" />
+        <di:waypoint x="1575" y="210" />
+        <di:waypoint x="1675" y="210" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow20_di" bpmnElement="Flow20">
+        <di:waypoint x="1775" y="70" />
+        <di:waypoint x="1850" y="70" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow22_di" bpmnElement="Flow22">
+        <di:waypoint x="1900" y="70" />
+        <di:waypoint x="1975" y="70" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow23_di" bpmnElement="Flow23">
+        <di:waypoint x="2075" y="70" />
+        <di:waypoint x="2157" y="70" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow7_di" bpmnElement="Flow7">
+        <di:waypoint x="700" y="210" />
+        <di:waypoint x="775" y="210" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow8_di" bpmnElement="Flow8">
+        <di:waypoint x="875" y="210" />
+        <di:waypoint x="950" y="210" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow9_di" bpmnElement="Flow9">
+        <di:waypoint x="1000" y="210" />
+        <di:waypoint x="1075" y="210" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow12_di" bpmnElement="Flow12">
+        <di:waypoint x="1000" y="210" />
+        <di:waypoint x="1050" y="210" />
+        <di:waypoint x="1050" y="140" />
+        <di:waypoint x="1050" y="140" />
+        <di:waypoint x="1050" y="70" />
+        <di:waypoint x="1100" y="70" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow10_di" bpmnElement="Flow10">
+        <di:waypoint x="1175" y="210" />
+        <di:waypoint x="1225" y="210" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow11_di" bpmnElement="Flow11">
+        <di:waypoint x="1275" y="250" />
+        <di:waypoint x="1275" y="280" />
+        <di:waypoint x="675" y="280" />
+        <di:waypoint x="675" y="235" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow21_di" bpmnElement="Flow21">
+        <di:waypoint x="1775" y="210" />
+        <di:waypoint x="1875" y="210" />
+        <di:waypoint x="1875" y="95" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow14_di" bpmnElement="Flow14">
+        <di:waypoint x="725" y="350" />
+        <di:waypoint x="750" y="350" />
+        <di:waypoint x="750" y="140" />
+        <di:waypoint x="1050" y="140" />
+        <di:waypoint x="1050" y="70" />
+        <di:waypoint x="1100" y="70" />
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</definitions>

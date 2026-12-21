@@ -1,0 +1,114 @@
+<definitions xmlns="http://www.omg.org/spec/BPMN/20100524/MODEL" id="Definitions_TravelBooking" targetNamespace="http://woped.org/llm-conversion">
+  <process id="Process_TravelBooking" isExecutable="false">
+    <startEvent id="Start_p1" />
+    <endEvent id="End_p15" />
+    <task id="Task_t1" name="Receive Customer Flight and Hotel Request" />
+    <task id="Task_t2" name="Split Search" />
+    <task id="Task_t3" name="Search Flights" />
+    <task id="Task_t4" name="Search Hotel Rooms" />
+    <task id="Task_t5" name="Evaluate Flights" />
+    <task id="Task_t6" name="Evaluate Hotel Rooms" />
+    <task id="Task_t7" name="Join Search" />
+    <task id="Task_t8" name="Package Alternatives" />
+    <task id="Task_t9" name="Present Alternatives to Customer" />
+    <task id="Task_t10" name="24 Hours Timeout" />
+    <task id="Task_t11" name="Receive Cancel Request" />
+    <task id="Task_t12" name="Customer Makes Selection" />
+    <task id="Task_t13" name="Notify Customer to Start Again" />
+    <task id="Task_t14" name="Update Customer Record (Cancelled)" />
+    <task id="Task_t15" name="Request Credit Card Info" />
+    <task id="Task_t16" name="CC 24 Hours Timeout" />
+    <task id="Task_t17" name="Credit Card Info Received" />
+    <task id="Task_t18" name="Split Booking" />
+    <task id="Task_t19" name="Book Flight" />
+    <task id="Task_t20" name="Book Hotel" />
+    <task id="Task_t21" name="Join Booking" />
+    <task id="Task_t22" name="Booking Succeeded" />
+    <task id="Task_t23" name="Booking Error" />
+    <task id="Task_t24" name="Charge Credit Card" />
+    <task id="Task_t25" name="Cancel Flight (Booking Error)" />
+    <task id="Task_t26" name="Payment Succeeded" />
+    <task id="Task_t27" name="Credit Card Error" />
+    <task id="Task_t28" name="Cancel Hotel (Booking Error)" />
+    <task id="Task_t29" name="Cancel Flight (Payment Error)" />
+    <task id="Task_t30" name="Retry Booking (Limit Not Exceeded)" />
+    <task id="Task_t31" name="Notify Customer Failed Booking" />
+    <task id="Task_t32" name="Cancel Hotel (Payment Error)" />
+    <task id="Task_t33" name="Retry CC (Limit Not Exceeded)" />
+    <task id="Task_t34" name="Notify Customer Invalid Credit Card" />
+    <parallelGateway id="Gateway_SearchSplit" gatewayDirection="Diverging" />
+    <parallelGateway id="Gateway_SearchJoin" gatewayDirection="Converging" />
+    <exclusiveGateway id="Gateway_WaitChoice" gatewayDirection="Diverging" />
+    <exclusiveGateway id="Gateway_TimeoutMerge" gatewayDirection="Converging" />
+    <exclusiveGateway id="Gateway_CancelMerge" gatewayDirection="Converging" />
+    <exclusiveGateway id="Gateway_ReadyCCMerge" gatewayDirection="Converging" />
+    <exclusiveGateway id="Gateway_CCChoice" gatewayDirection="Diverging" />
+    <exclusiveGateway id="Gateway_ReadyBookMerge" gatewayDirection="Converging" />
+    <parallelGateway id="Gateway_BookingSplit" gatewayDirection="Diverging" />
+    <parallelGateway id="Gateway_BookingJoin" gatewayDirection="Converging" />
+    <exclusiveGateway id="Gateway_BookingResultChoice" gatewayDirection="Diverging" />
+    <exclusiveGateway id="Gateway_PaymentResultChoice" gatewayDirection="Diverging" />
+    <exclusiveGateway id="Gateway_RetryBookingChoice" gatewayDirection="Diverging" />
+    <exclusiveGateway id="Gateway_RetryPaymentChoice" gatewayDirection="Diverging" />
+    <exclusiveGateway id="Gateway_EndMerge" gatewayDirection="Converging" />
+    <sequenceFlow id="Flow_01" sourceRef="Start_p1" targetRef="Task_t1" />
+    <sequenceFlow id="Flow_02" sourceRef="Task_t1" targetRef="Task_t2" />
+    <sequenceFlow id="Flow_03" sourceRef="Task_t2" targetRef="Gateway_SearchSplit" />
+    <sequenceFlow id="Flow_04" sourceRef="Gateway_SearchSplit" targetRef="Task_t3" />
+    <sequenceFlow id="Flow_05" sourceRef="Gateway_SearchSplit" targetRef="Task_t4" />
+    <sequenceFlow id="Flow_06" sourceRef="Task_t3" targetRef="Task_t5" />
+    <sequenceFlow id="Flow_07" sourceRef="Task_t4" targetRef="Task_t6" />
+    <sequenceFlow id="Flow_08" sourceRef="Task_t5" targetRef="Gateway_SearchJoin" />
+    <sequenceFlow id="Flow_09" sourceRef="Task_t6" targetRef="Gateway_SearchJoin" />
+    <sequenceFlow id="Flow_10" sourceRef="Gateway_SearchJoin" targetRef="Task_t7" />
+    <sequenceFlow id="Flow_11" sourceRef="Task_t7" targetRef="Task_t8" />
+    <sequenceFlow id="Flow_12" sourceRef="Task_t8" targetRef="Task_t9" />
+    <sequenceFlow id="Flow_13" sourceRef="Task_t9" targetRef="Gateway_WaitChoice" />
+    <sequenceFlow id="Flow_14" sourceRef="Gateway_WaitChoice" targetRef="Task_t10" />
+    <sequenceFlow id="Flow_15" sourceRef="Gateway_WaitChoice" targetRef="Task_t11" />
+    <sequenceFlow id="Flow_16" sourceRef="Gateway_WaitChoice" targetRef="Task_t12" />
+    <sequenceFlow id="Flow_17" sourceRef="Task_t10" targetRef="Gateway_TimeoutMerge" />
+    <sequenceFlow id="Flow_18" sourceRef="Task_t11" targetRef="Gateway_CancelMerge" />
+    <sequenceFlow id="Flow_19" sourceRef="Task_t12" targetRef="Gateway_ReadyCCMerge" />
+    <sequenceFlow id="Flow_20" sourceRef="Gateway_TimeoutMerge" targetRef="Task_t13" />
+    <sequenceFlow id="Flow_21" sourceRef="Task_t13" targetRef="Gateway_CancelMerge" />
+    <sequenceFlow id="Flow_22" sourceRef="Gateway_CancelMerge" targetRef="Task_t14" />
+    <sequenceFlow id="Flow_23" sourceRef="Task_t14" targetRef="Gateway_EndMerge" />
+    <sequenceFlow id="Flow_24" sourceRef="Gateway_ReadyCCMerge" targetRef="Task_t15" />
+    <sequenceFlow id="Flow_25" sourceRef="Task_t15" targetRef="Gateway_CCChoice" />
+    <sequenceFlow id="Flow_26" sourceRef="Gateway_CCChoice" targetRef="Task_t16" />
+    <sequenceFlow id="Flow_27" sourceRef="Gateway_CCChoice" targetRef="Task_t17" />
+    <sequenceFlow id="Flow_28" sourceRef="Task_t16" targetRef="Gateway_TimeoutMerge" />
+    <sequenceFlow id="Flow_29" sourceRef="Task_t17" targetRef="Gateway_ReadyBookMerge" />
+    <sequenceFlow id="Flow_30" sourceRef="Gateway_ReadyBookMerge" targetRef="Task_t18" />
+    <sequenceFlow id="Flow_31" sourceRef="Task_t18" targetRef="Gateway_BookingSplit" />
+    <sequenceFlow id="Flow_32" sourceRef="Gateway_BookingSplit" targetRef="Task_t19" />
+    <sequenceFlow id="Flow_33" sourceRef="Gateway_BookingSplit" targetRef="Task_t20" />
+    <sequenceFlow id="Flow_34" sourceRef="Task_t19" targetRef="Gateway_BookingJoin" />
+    <sequenceFlow id="Flow_35" sourceRef="Task_t20" targetRef="Gateway_BookingJoin" />
+    <sequenceFlow id="Flow_36" sourceRef="Gateway_BookingJoin" targetRef="Task_t21" />
+    <sequenceFlow id="Flow_37" sourceRef="Task_t21" targetRef="Gateway_BookingResultChoice" />
+    <sequenceFlow id="Flow_38" sourceRef="Gateway_BookingResultChoice" targetRef="Task_t22" />
+    <sequenceFlow id="Flow_39" sourceRef="Gateway_BookingResultChoice" targetRef="Task_t23" />
+    <sequenceFlow id="Flow_40" sourceRef="Task_t22" targetRef="Task_t24" />
+    <sequenceFlow id="Flow_41" sourceRef="Task_t23" targetRef="Task_t25" />
+    <sequenceFlow id="Flow_42" sourceRef="Task_t24" targetRef="Gateway_PaymentResultChoice" />
+    <sequenceFlow id="Flow_43" sourceRef="Gateway_PaymentResultChoice" targetRef="Task_t26" />
+    <sequenceFlow id="Flow_44" sourceRef="Gateway_PaymentResultChoice" targetRef="Task_t27" />
+    <sequenceFlow id="Flow_45" sourceRef="Task_t25" targetRef="Task_t28" />
+    <sequenceFlow id="Flow_46" sourceRef="Task_t28" targetRef="Gateway_RetryBookingChoice" />
+    <sequenceFlow id="Flow_47" sourceRef="Task_t26" targetRef="Gateway_EndMerge" />
+    <sequenceFlow id="Flow_48" sourceRef="Task_t27" targetRef="Task_t29" />
+    <sequenceFlow id="Flow_49" sourceRef="Task_t29" targetRef="Task_t32" />
+    <sequenceFlow id="Flow_50" sourceRef="Task_t32" targetRef="Gateway_RetryPaymentChoice" />
+    <sequenceFlow id="Flow_51" sourceRef="Gateway_RetryBookingChoice" targetRef="Task_t30" />
+    <sequenceFlow id="Flow_52" sourceRef="Gateway_RetryBookingChoice" targetRef="Task_t31" />
+    <sequenceFlow id="Flow_53" sourceRef="Task_t30" targetRef="Gateway_ReadyBookMerge" />
+    <sequenceFlow id="Flow_54" sourceRef="Task_t31" targetRef="Gateway_EndMerge" />
+    <sequenceFlow id="Flow_55" sourceRef="Gateway_RetryPaymentChoice" targetRef="Task_t33" />
+    <sequenceFlow id="Flow_56" sourceRef="Gateway_RetryPaymentChoice" targetRef="Task_t34" />
+    <sequenceFlow id="Flow_57" sourceRef="Task_t33" targetRef="Gateway_ReadyCCMerge" />
+    <sequenceFlow id="Flow_58" sourceRef="Task_t34" targetRef="Gateway_EndMerge" />
+    <sequenceFlow id="Flow_59" sourceRef="Gateway_EndMerge" targetRef="End_p15" />
+  </process>
+</definitions>

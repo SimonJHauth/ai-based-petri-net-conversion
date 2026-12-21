@@ -1,0 +1,222 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<definitions xmlns="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" id="Definitions" targetNamespace="http://woped.org/llm-conversion">
+  <process id="capacity-planning" isExecutable="false">
+    <startEvent id="Start">
+      <outgoing>Flow1</outgoing>
+    </startEvent>
+    <endEvent id="End">
+      <incoming>Flow18</incoming>
+    </endEvent>
+    <task id="Register" name="register">
+      <incoming>Flow1</incoming>
+      <outgoing>Flow2</outgoing>
+    </task>
+    <task id="ContactClient" name="contact client">
+      <incoming>Flow3</incoming>
+      <outgoing>Flow5</outgoing>
+    </task>
+    <task id="ContactDepartment" name="contact department">
+      <incoming>Flow4</incoming>
+      <outgoing>Flow6</outgoing>
+    </task>
+    <task id="Collect" name="collect">
+      <incoming>Flow7</incoming>
+      <outgoing>Flow8</outgoing>
+    </task>
+    <task id="Check" name="check">
+      <incoming>Flow10</incoming>
+      <outgoing>Flow11</outgoing>
+    </task>
+    <task id="SendLetter" name="send letter">
+      <incoming>Flow12</incoming>
+      <outgoing>Flow15</outgoing>
+    </task>
+    <task id="Pay" name="pay">
+      <incoming>Flow13</incoming>
+      <outgoing>Flow16</outgoing>
+    </task>
+    <task id="Redo" name="redo">
+      <incoming>Flow14</incoming>
+      <outgoing>Flow9</outgoing>
+    </task>
+    <task id="File" name="file">
+      <incoming>Flow17</incoming>
+      <outgoing>Flow18</outgoing>
+    </task>
+    <parallelGateway id="AndSplit" gatewayDirection="Diverging">
+      <incoming>Flow2</incoming>
+      <outgoing>Flow3</outgoing>
+      <outgoing>Flow4</outgoing>
+    </parallelGateway>
+    <parallelGateway id="AndJoin" gatewayDirection="Converging">
+      <incoming>Flow5</incoming>
+      <incoming>Flow6</incoming>
+      <outgoing>Flow7</outgoing>
+    </parallelGateway>
+    <exclusiveGateway id="CheckInputMerge" gatewayDirection="Converging">
+      <incoming>Flow8</incoming>
+      <incoming>Flow9</incoming>
+      <outgoing>Flow10</outgoing>
+    </exclusiveGateway>
+    <exclusiveGateway id="CheckSplit" gatewayDirection="Diverging">
+      <incoming>Flow11</incoming>
+      <outgoing>Flow12</outgoing>
+      <outgoing>Flow13</outgoing>
+      <outgoing>Flow14</outgoing>
+    </exclusiveGateway>
+    <exclusiveGateway id="ResultMerge" gatewayDirection="Converging">
+      <incoming>Flow15</incoming>
+      <incoming>Flow16</incoming>
+      <outgoing>Flow17</outgoing>
+    </exclusiveGateway>
+    <sequenceFlow id="Flow1" sourceRef="Start" targetRef="Register" />
+    <sequenceFlow id="Flow2" sourceRef="Register" targetRef="AndSplit" />
+    <sequenceFlow id="Flow3" sourceRef="AndSplit" targetRef="ContactClient" />
+    <sequenceFlow id="Flow4" sourceRef="AndSplit" targetRef="ContactDepartment" />
+    <sequenceFlow id="Flow5" sourceRef="ContactClient" targetRef="AndJoin" />
+    <sequenceFlow id="Flow6" sourceRef="ContactDepartment" targetRef="AndJoin" />
+    <sequenceFlow id="Flow7" sourceRef="AndJoin" targetRef="Collect" />
+    <sequenceFlow id="Flow8" sourceRef="Collect" targetRef="CheckInputMerge" />
+    <sequenceFlow id="Flow9" sourceRef="Redo" targetRef="CheckInputMerge" />
+    <sequenceFlow id="Flow10" sourceRef="CheckInputMerge" targetRef="Check" />
+    <sequenceFlow id="Flow11" sourceRef="Check" targetRef="CheckSplit" />
+    <sequenceFlow id="Flow12" sourceRef="CheckSplit" targetRef="SendLetter" />
+    <sequenceFlow id="Flow13" sourceRef="CheckSplit" targetRef="Pay" />
+    <sequenceFlow id="Flow14" sourceRef="CheckSplit" targetRef="Redo" />
+    <sequenceFlow id="Flow15" sourceRef="SendLetter" targetRef="ResultMerge" />
+    <sequenceFlow id="Flow16" sourceRef="Pay" targetRef="ResultMerge" />
+    <sequenceFlow id="Flow17" sourceRef="ResultMerge" targetRef="File" />
+    <sequenceFlow id="Flow18" sourceRef="File" targetRef="End" />
+  </process>
+  <bpmndi:BPMNDiagram id="BPMNDiagram_capacity-planning">
+    <bpmndi:BPMNPlane id="BPMNPlane_capacity-planning" bpmnElement="capacity-planning">
+      <bpmndi:BPMNShape id="Start_di" bpmnElement="Start">
+        <dc:Bounds x="57" y="52" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Register_di" bpmnElement="Register">
+        <dc:Bounds x="175" y="30" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="AndSplit_di" bpmnElement="AndSplit">
+        <dc:Bounds x="350" y="45" width="50" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="ContactClient_di" bpmnElement="ContactClient">
+        <dc:Bounds x="475" y="30" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="AndJoin_di" bpmnElement="AndJoin">
+        <dc:Bounds x="650" y="45" width="50" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Collect_di" bpmnElement="Collect">
+        <dc:Bounds x="775" y="30" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="CheckInputMerge_di" bpmnElement="CheckInputMerge" isMarkerVisible="true">
+        <dc:Bounds x="950" y="45" width="50" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Check_di" bpmnElement="Check">
+        <dc:Bounds x="1075" y="30" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="CheckSplit_di" bpmnElement="CheckSplit" isMarkerVisible="true">
+        <dc:Bounds x="1250" y="45" width="50" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="SendLetter_di" bpmnElement="SendLetter">
+        <dc:Bounds x="1375" y="30" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="ResultMerge_di" bpmnElement="ResultMerge" isMarkerVisible="true">
+        <dc:Bounds x="1550" y="45" width="50" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="File_di" bpmnElement="File">
+        <dc:Bounds x="1675" y="30" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="End_di" bpmnElement="End">
+        <dc:Bounds x="1857" y="52" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="ContactDepartment_di" bpmnElement="ContactDepartment">
+        <dc:Bounds x="475" y="170" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Pay_di" bpmnElement="Pay">
+        <dc:Bounds x="1375" y="170" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Redo_di" bpmnElement="Redo">
+        <dc:Bounds x="1375" y="310" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="Flow1_di" bpmnElement="Flow1">
+        <di:waypoint x="93" y="70" />
+        <di:waypoint x="175" y="70" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow2_di" bpmnElement="Flow2">
+        <di:waypoint x="275" y="70" />
+        <di:waypoint x="350" y="70" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow3_di" bpmnElement="Flow3">
+        <di:waypoint x="400" y="70" />
+        <di:waypoint x="475" y="70" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow4_di" bpmnElement="Flow4">
+        <di:waypoint x="375" y="95" />
+        <di:waypoint x="375" y="210" />
+        <di:waypoint x="475" y="210" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow5_di" bpmnElement="Flow5">
+        <di:waypoint x="575" y="70" />
+        <di:waypoint x="650" y="70" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow7_di" bpmnElement="Flow7">
+        <di:waypoint x="700" y="70" />
+        <di:waypoint x="775" y="70" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow8_di" bpmnElement="Flow8">
+        <di:waypoint x="875" y="70" />
+        <di:waypoint x="950" y="70" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow10_di" bpmnElement="Flow10">
+        <di:waypoint x="1000" y="70" />
+        <di:waypoint x="1075" y="70" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow11_di" bpmnElement="Flow11">
+        <di:waypoint x="1175" y="70" />
+        <di:waypoint x="1250" y="70" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow12_di" bpmnElement="Flow12">
+        <di:waypoint x="1300" y="70" />
+        <di:waypoint x="1375" y="70" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow13_di" bpmnElement="Flow13">
+        <di:waypoint x="1275" y="95" />
+        <di:waypoint x="1275" y="210" />
+        <di:waypoint x="1375" y="210" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow14_di" bpmnElement="Flow14">
+        <di:waypoint x="1275" y="95" />
+        <di:waypoint x="1275" y="350" />
+        <di:waypoint x="1375" y="350" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow15_di" bpmnElement="Flow15">
+        <di:waypoint x="1475" y="70" />
+        <di:waypoint x="1550" y="70" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow17_di" bpmnElement="Flow17">
+        <di:waypoint x="1600" y="70" />
+        <di:waypoint x="1675" y="70" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow18_di" bpmnElement="Flow18">
+        <di:waypoint x="1775" y="70" />
+        <di:waypoint x="1857" y="70" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow6_di" bpmnElement="Flow6">
+        <di:waypoint x="575" y="210" />
+        <di:waypoint x="675" y="210" />
+        <di:waypoint x="675" y="95" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow16_di" bpmnElement="Flow16">
+        <di:waypoint x="1475" y="210" />
+        <di:waypoint x="1575" y="210" />
+        <di:waypoint x="1575" y="95" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow9_di" bpmnElement="Flow9">
+        <di:waypoint x="1425" y="390" />
+        <di:waypoint x="1425" y="420" />
+        <di:waypoint x="975" y="420" />
+        <di:waypoint x="975" y="95" />
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</definitions>

@@ -1,0 +1,179 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<definitions xmlns="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" id="Definitions_OnboardingAccess" targetNamespace="http://woped.org/llm-conversion">
+  <process id="Process_OnboardingAccess" isExecutable="false">
+    <startEvent id="StartEvent_ContractSigned">
+      <outgoing>Flow_1</outgoing>
+    </startEvent>
+    <endEvent id="EndEvent_OnboardingCompleted">
+      <incoming>Flow_14</incoming>
+    </endEvent>
+    <task id="Task_InitiateParallelOnboarding" name="Initiate Parallel Onboarding">
+      <incoming>Flow_1</incoming>
+      <outgoing>Flow_2</outgoing>
+    </task>
+    <task id="Task_CreatePersonnelFile" name="Create Personnel File">
+      <incoming>Flow_3</incoming>
+      <outgoing>Flow_5</outgoing>
+    </task>
+    <task id="Task_ProvisionIAMLaptop" name="Provision IAM and Laptop">
+      <incoming>Flow_4</incoming>
+      <outgoing>Flow_11</outgoing>
+    </task>
+    <task id="Task_ReceiveSignedTaxForm" name="Receive Signed Tax Form">
+      <incoming>Flow_6</incoming>
+      <outgoing>Flow_8</outgoing>
+    </task>
+    <task id="Task_EscalateMissingDocuments" name="Escalate Missing Documents">
+      <incoming>Flow_7</incoming>
+      <outgoing>Flow_9</outgoing>
+    </task>
+    <task id="Task_ApproveSecurityClearance" name="Approve Security Clearance">
+      <incoming>Flow_12</incoming>
+      <outgoing>Flow_13</outgoing>
+    </task>
+    <task id="Task_ConfirmDay1Handover" name="Confirm Day-1 Handover">
+      <incoming>Flow_13</incoming>
+      <outgoing>Flow_14</outgoing>
+    </task>
+    <parallelGateway id="Gateway_OnboardingSplit" gatewayDirection="Diverging">
+      <incoming>Flow_2</incoming>
+      <outgoing>Flow_3</outgoing>
+      <outgoing>Flow_4</outgoing>
+    </parallelGateway>
+    <exclusiveGateway id="Gateway_DocumentChoice" gatewayDirection="Diverging">
+      <incoming>Flow_5</incoming>
+      <outgoing>Flow_6</outgoing>
+      <outgoing>Flow_7</outgoing>
+    </exclusiveGateway>
+    <exclusiveGateway id="Gateway_DocumentMerge" gatewayDirection="Converging">
+      <incoming>Flow_8</incoming>
+      <incoming>Flow_9</incoming>
+      <outgoing>Flow_10</outgoing>
+    </exclusiveGateway>
+    <parallelGateway id="Gateway_OnboardingJoin" gatewayDirection="Converging">
+      <incoming>Flow_10</incoming>
+      <incoming>Flow_11</incoming>
+      <outgoing>Flow_12</outgoing>
+    </parallelGateway>
+    <sequenceFlow id="Flow_1" sourceRef="StartEvent_ContractSigned" targetRef="Task_InitiateParallelOnboarding" />
+    <sequenceFlow id="Flow_2" sourceRef="Task_InitiateParallelOnboarding" targetRef="Gateway_OnboardingSplit" />
+    <sequenceFlow id="Flow_3" sourceRef="Gateway_OnboardingSplit" targetRef="Task_CreatePersonnelFile" />
+    <sequenceFlow id="Flow_4" sourceRef="Gateway_OnboardingSplit" targetRef="Task_ProvisionIAMLaptop" />
+    <sequenceFlow id="Flow_5" sourceRef="Task_CreatePersonnelFile" targetRef="Gateway_DocumentChoice" />
+    <sequenceFlow id="Flow_6" sourceRef="Gateway_DocumentChoice" targetRef="Task_ReceiveSignedTaxForm" />
+    <sequenceFlow id="Flow_7" sourceRef="Gateway_DocumentChoice" targetRef="Task_EscalateMissingDocuments" />
+    <sequenceFlow id="Flow_8" sourceRef="Task_ReceiveSignedTaxForm" targetRef="Gateway_DocumentMerge" />
+    <sequenceFlow id="Flow_9" sourceRef="Task_EscalateMissingDocuments" targetRef="Gateway_DocumentMerge" />
+    <sequenceFlow id="Flow_10" sourceRef="Gateway_DocumentMerge" targetRef="Gateway_OnboardingJoin" />
+    <sequenceFlow id="Flow_11" sourceRef="Task_ProvisionIAMLaptop" targetRef="Gateway_OnboardingJoin" />
+    <sequenceFlow id="Flow_12" sourceRef="Gateway_OnboardingJoin" targetRef="Task_ApproveSecurityClearance" />
+    <sequenceFlow id="Flow_13" sourceRef="Task_ApproveSecurityClearance" targetRef="Task_ConfirmDay1Handover" />
+    <sequenceFlow id="Flow_14" sourceRef="Task_ConfirmDay1Handover" targetRef="EndEvent_OnboardingCompleted" />
+  </process>
+  <bpmndi:BPMNDiagram id="BPMNDiagram_Process_OnboardingAccess">
+    <bpmndi:BPMNPlane id="BPMNPlane_Process_OnboardingAccess" bpmnElement="Process_OnboardingAccess">
+      <bpmndi:BPMNShape id="StartEvent_ContractSigned_di" bpmnElement="StartEvent_ContractSigned">
+        <dc:Bounds x="57" y="52" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_InitiateParallelOnboarding_di" bpmnElement="Task_InitiateParallelOnboarding">
+        <dc:Bounds x="175" y="30" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Gateway_OnboardingSplit_di" bpmnElement="Gateway_OnboardingSplit">
+        <dc:Bounds x="350" y="45" width="50" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_CreatePersonnelFile_di" bpmnElement="Task_CreatePersonnelFile">
+        <dc:Bounds x="475" y="30" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Gateway_DocumentChoice_di" bpmnElement="Gateway_DocumentChoice" isMarkerVisible="true">
+        <dc:Bounds x="650" y="45" width="50" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_ReceiveSignedTaxForm_di" bpmnElement="Task_ReceiveSignedTaxForm">
+        <dc:Bounds x="775" y="30" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Gateway_DocumentMerge_di" bpmnElement="Gateway_DocumentMerge" isMarkerVisible="true">
+        <dc:Bounds x="950" y="45" width="50" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Gateway_OnboardingJoin_di" bpmnElement="Gateway_OnboardingJoin">
+        <dc:Bounds x="1100" y="45" width="50" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_ApproveSecurityClearance_di" bpmnElement="Task_ApproveSecurityClearance">
+        <dc:Bounds x="1225" y="30" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_ConfirmDay1Handover_di" bpmnElement="Task_ConfirmDay1Handover">
+        <dc:Bounds x="1375" y="30" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="EndEvent_OnboardingCompleted_di" bpmnElement="EndEvent_OnboardingCompleted">
+        <dc:Bounds x="1557" y="52" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_ProvisionIAMLaptop_di" bpmnElement="Task_ProvisionIAMLaptop">
+        <dc:Bounds x="475" y="170" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_EscalateMissingDocuments_di" bpmnElement="Task_EscalateMissingDocuments">
+        <dc:Bounds x="775" y="170" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="Flow_1_di" bpmnElement="Flow_1">
+        <di:waypoint x="93" y="70" />
+        <di:waypoint x="175" y="70" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_2_di" bpmnElement="Flow_2">
+        <di:waypoint x="275" y="70" />
+        <di:waypoint x="350" y="70" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_3_di" bpmnElement="Flow_3">
+        <di:waypoint x="400" y="70" />
+        <di:waypoint x="475" y="70" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_4_di" bpmnElement="Flow_4">
+        <di:waypoint x="375" y="95" />
+        <di:waypoint x="375" y="210" />
+        <di:waypoint x="475" y="210" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_5_di" bpmnElement="Flow_5">
+        <di:waypoint x="575" y="70" />
+        <di:waypoint x="650" y="70" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_6_di" bpmnElement="Flow_6">
+        <di:waypoint x="700" y="70" />
+        <di:waypoint x="775" y="70" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_7_di" bpmnElement="Flow_7">
+        <di:waypoint x="675" y="95" />
+        <di:waypoint x="675" y="210" />
+        <di:waypoint x="775" y="210" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_8_di" bpmnElement="Flow_8">
+        <di:waypoint x="875" y="70" />
+        <di:waypoint x="950" y="70" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_10_di" bpmnElement="Flow_10">
+        <di:waypoint x="1000" y="70" />
+        <di:waypoint x="1100" y="70" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_12_di" bpmnElement="Flow_12">
+        <di:waypoint x="1150" y="70" />
+        <di:waypoint x="1225" y="70" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_13_di" bpmnElement="Flow_13">
+        <di:waypoint x="1325" y="70" />
+        <di:waypoint x="1375" y="70" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_14_di" bpmnElement="Flow_14">
+        <di:waypoint x="1475" y="70" />
+        <di:waypoint x="1557" y="70" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_11_di" bpmnElement="Flow_11">
+        <di:waypoint x="575" y="210" />
+        <di:waypoint x="600" y="210" />
+        <di:waypoint x="600" y="140" />
+        <di:waypoint x="1050" y="140" />
+        <di:waypoint x="1050" y="70" />
+        <di:waypoint x="1100" y="70" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_9_di" bpmnElement="Flow_9">
+        <di:waypoint x="875" y="210" />
+        <di:waypoint x="975" y="210" />
+        <di:waypoint x="975" y="95" />
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</definitions>

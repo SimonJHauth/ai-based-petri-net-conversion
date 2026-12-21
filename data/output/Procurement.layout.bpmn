@@ -1,0 +1,259 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<definitions xmlns="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" id="DefinitionsProcurement" targetNamespace="http://woped.org/llm-conversion">
+  <process id="procurement" isExecutable="false">
+    <startEvent id="Start">
+      <outgoing>F1</outgoing>
+    </startEvent>
+    <endEvent id="End">
+      <incoming>F21</incoming>
+    </endEvent>
+    <task id="T1" name="Validate Purchase Requisition">
+      <incoming>F1</incoming>
+      <outgoing>F2</outgoing>
+    </task>
+    <task id="T2" name="Merge Requisition Flow">
+      <incoming>F4</incoming>
+      <outgoing>F5</outgoing>
+    </task>
+    <task id="T3" name="Approve Cost Center Budget">
+      <incoming>F6</incoming>
+      <outgoing>F8</outgoing>
+    </task>
+    <task id="T4" name="Perform Vendor Compliance Check">
+      <incoming>F7</incoming>
+      <outgoing>F9</outgoing>
+    </task>
+    <task id="T5" name="Evaluate Approval Gate">
+      <incoming>F10</incoming>
+      <outgoing>F11</outgoing>
+    </task>
+    <task id="T6" name="T4">
+      <incoming>F12</incoming>
+      <outgoing>F3</outgoing>
+    </task>
+    <task id="T7" name="Review Liability Clauses">
+      <incoming>F13</incoming>
+      <outgoing>F14</outgoing>
+    </task>
+    <task id="T8" name="Approve Final Contract Text">
+      <incoming>F14</incoming>
+      <outgoing>F15</outgoing>
+    </task>
+    <task id="T9" name="Receive Countersigned Contract">
+      <incoming>F18</incoming>
+      <outgoing>F20</outgoing>
+    </task>
+    <task id="T10" name="Send Vendor SLA Reminder">
+      <incoming>F19</incoming>
+      <outgoing>F16</outgoing>
+    </task>
+    <task id="T11" name="Issue Purchase Order in ERP">
+      <incoming>F20</incoming>
+      <outgoing>F21</outgoing>
+    </task>
+    <exclusiveGateway id="GP2Merge">
+      <incoming>F2</incoming>
+      <incoming>F3</incoming>
+      <outgoing>F4</outgoing>
+    </exclusiveGateway>
+    <parallelGateway id="GAndSplit">
+      <incoming>F5</incoming>
+      <outgoing>F6</outgoing>
+      <outgoing>F7</outgoing>
+    </parallelGateway>
+    <parallelGateway id="GAndJoin">
+      <incoming>F8</incoming>
+      <incoming>F9</incoming>
+      <outgoing>F10</outgoing>
+    </parallelGateway>
+    <exclusiveGateway id="GApprovalSplit">
+      <incoming>F11</incoming>
+      <outgoing>F12</outgoing>
+      <outgoing>F13</outgoing>
+    </exclusiveGateway>
+    <exclusiveGateway id="GP10Merge">
+      <incoming>F15</incoming>
+      <incoming>F16</incoming>
+      <outgoing>F17</outgoing>
+    </exclusiveGateway>
+    <exclusiveGateway id="GP10Split">
+      <incoming>F17</incoming>
+      <outgoing>F18</outgoing>
+      <outgoing>F19</outgoing>
+    </exclusiveGateway>
+    <sequenceFlow id="F1" sourceRef="Start" targetRef="T1" />
+    <sequenceFlow id="F2" sourceRef="T1" targetRef="GP2Merge" />
+    <sequenceFlow id="F3" sourceRef="T6" targetRef="GP2Merge" />
+    <sequenceFlow id="F4" sourceRef="GP2Merge" targetRef="T2" />
+    <sequenceFlow id="F5" sourceRef="T2" targetRef="GAndSplit" />
+    <sequenceFlow id="F6" sourceRef="GAndSplit" targetRef="T3" />
+    <sequenceFlow id="F7" sourceRef="GAndSplit" targetRef="T4" />
+    <sequenceFlow id="F8" sourceRef="T3" targetRef="GAndJoin" />
+    <sequenceFlow id="F9" sourceRef="T4" targetRef="GAndJoin" />
+    <sequenceFlow id="F10" sourceRef="GAndJoin" targetRef="T5" />
+    <sequenceFlow id="F11" sourceRef="T5" targetRef="GApprovalSplit" />
+    <sequenceFlow id="F12" sourceRef="GApprovalSplit" targetRef="T6" />
+    <sequenceFlow id="F13" sourceRef="GApprovalSplit" targetRef="T7" />
+    <sequenceFlow id="F14" sourceRef="T7" targetRef="T8" />
+    <sequenceFlow id="F15" sourceRef="T8" targetRef="GP10Merge" />
+    <sequenceFlow id="F16" sourceRef="T10" targetRef="GP10Merge" />
+    <sequenceFlow id="F17" sourceRef="GP10Merge" targetRef="GP10Split" />
+    <sequenceFlow id="F18" sourceRef="GP10Split" targetRef="T9" />
+    <sequenceFlow id="F19" sourceRef="GP10Split" targetRef="T10" />
+    <sequenceFlow id="F20" sourceRef="T9" targetRef="T11" />
+    <sequenceFlow id="F21" sourceRef="T11" targetRef="End" />
+  </process>
+  <bpmndi:BPMNDiagram id="BPMNDiagram_procurement">
+    <bpmndi:BPMNPlane id="BPMNPlane_procurement" bpmnElement="procurement">
+      <bpmndi:BPMNShape id="Start_di" bpmnElement="Start">
+        <dc:Bounds x="57" y="52" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="T1_di" bpmnElement="T1">
+        <dc:Bounds x="175" y="30" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="GP2Merge_di" bpmnElement="GP2Merge" isMarkerVisible="true">
+        <dc:Bounds x="350" y="45" width="50" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="T2_di" bpmnElement="T2">
+        <dc:Bounds x="475" y="30" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="GAndSplit_di" bpmnElement="GAndSplit">
+        <dc:Bounds x="650" y="45" width="50" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="T3_di" bpmnElement="T3">
+        <dc:Bounds x="775" y="30" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="GAndJoin_di" bpmnElement="GAndJoin">
+        <dc:Bounds x="950" y="45" width="50" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="T5_di" bpmnElement="T5">
+        <dc:Bounds x="1075" y="30" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="GApprovalSplit_di" bpmnElement="GApprovalSplit" isMarkerVisible="true">
+        <dc:Bounds x="1250" y="45" width="50" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="T6_di" bpmnElement="T6">
+        <dc:Bounds x="1375" y="30" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="T4_di" bpmnElement="T4">
+        <dc:Bounds x="775" y="170" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="T7_di" bpmnElement="T7">
+        <dc:Bounds x="1375" y="170" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="T8_di" bpmnElement="T8">
+        <dc:Bounds x="1525" y="170" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="GP10Merge_di" bpmnElement="GP10Merge" isMarkerVisible="true">
+        <dc:Bounds x="1700" y="185" width="50" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="GP10Split_di" bpmnElement="GP10Split" isMarkerVisible="true">
+        <dc:Bounds x="1850" y="185" width="50" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="T9_di" bpmnElement="T9">
+        <dc:Bounds x="1975" y="170" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="T11_di" bpmnElement="T11">
+        <dc:Bounds x="2125" y="170" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="End_di" bpmnElement="End">
+        <dc:Bounds x="2307" y="192" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="T10_di" bpmnElement="T10">
+        <dc:Bounds x="1975" y="310" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="F1_di" bpmnElement="F1">
+        <di:waypoint x="93" y="70" />
+        <di:waypoint x="175" y="70" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F2_di" bpmnElement="F2">
+        <di:waypoint x="275" y="70" />
+        <di:waypoint x="350" y="70" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F4_di" bpmnElement="F4">
+        <di:waypoint x="400" y="70" />
+        <di:waypoint x="475" y="70" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F5_di" bpmnElement="F5">
+        <di:waypoint x="575" y="70" />
+        <di:waypoint x="650" y="70" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F6_di" bpmnElement="F6">
+        <di:waypoint x="700" y="70" />
+        <di:waypoint x="775" y="70" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F7_di" bpmnElement="F7">
+        <di:waypoint x="675" y="95" />
+        <di:waypoint x="675" y="210" />
+        <di:waypoint x="775" y="210" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F8_di" bpmnElement="F8">
+        <di:waypoint x="875" y="70" />
+        <di:waypoint x="950" y="70" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F10_di" bpmnElement="F10">
+        <di:waypoint x="1000" y="70" />
+        <di:waypoint x="1075" y="70" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F11_di" bpmnElement="F11">
+        <di:waypoint x="1175" y="70" />
+        <di:waypoint x="1250" y="70" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F12_di" bpmnElement="F12">
+        <di:waypoint x="1300" y="70" />
+        <di:waypoint x="1375" y="70" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F13_di" bpmnElement="F13">
+        <di:waypoint x="1275" y="95" />
+        <di:waypoint x="1275" y="210" />
+        <di:waypoint x="1375" y="210" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F3_di" bpmnElement="F3">
+        <di:waypoint x="1425" y="110" />
+        <di:waypoint x="1425" y="140" />
+        <di:waypoint x="375" y="140" />
+        <di:waypoint x="375" y="95" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F9_di" bpmnElement="F9">
+        <di:waypoint x="875" y="210" />
+        <di:waypoint x="975" y="210" />
+        <di:waypoint x="975" y="95" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F14_di" bpmnElement="F14">
+        <di:waypoint x="1475" y="210" />
+        <di:waypoint x="1525" y="210" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F15_di" bpmnElement="F15">
+        <di:waypoint x="1625" y="210" />
+        <di:waypoint x="1700" y="210" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F17_di" bpmnElement="F17">
+        <di:waypoint x="1750" y="210" />
+        <di:waypoint x="1850" y="210" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F18_di" bpmnElement="F18">
+        <di:waypoint x="1900" y="210" />
+        <di:waypoint x="1975" y="210" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F19_di" bpmnElement="F19">
+        <di:waypoint x="1875" y="235" />
+        <di:waypoint x="1875" y="350" />
+        <di:waypoint x="1975" y="350" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F20_di" bpmnElement="F20">
+        <di:waypoint x="2075" y="210" />
+        <di:waypoint x="2125" y="210" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F21_di" bpmnElement="F21">
+        <di:waypoint x="2225" y="210" />
+        <di:waypoint x="2307" y="210" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F16_di" bpmnElement="F16">
+        <di:waypoint x="2025" y="390" />
+        <di:waypoint x="2025" y="420" />
+        <di:waypoint x="1725" y="420" />
+        <di:waypoint x="1725" y="235" />
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</definitions>

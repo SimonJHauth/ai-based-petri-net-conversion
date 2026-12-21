@@ -1,0 +1,52 @@
+<definitions xmlns="http://www.omg.org/spec/BPMN/20100524/MODEL" id="Definitions" targetNamespace="http://woped.org/llm-conversion">
+  <process id="Process" isExecutable="false">
+    <startEvent id="Start"/>
+    <endEvent id="End"/>
+    <task id="T1" name="Split Shipping &amp; Packaging"/>
+    <task id="T2" name="Decide if normal post or special shipment"/>
+    <task id="T3" name="Package goods"/>
+    <task id="T4" name="Mode of delivery"/>
+    <task id="T5" name="Join Shipping &amp; Packaging"/>
+    <task id="T6" name="Request quotes from carriers"/>
+    <task id="T7" name="Check if extra insurance is necessary"/>
+    <task id="T8" name="Add paperwork and move package to pick area"/>
+    <task id="T9" name="Assign a carrier &amp; prepare paperwork"/>
+    <task id="T10" name="Extra insurance required"/>
+    <task id="T11" name="No extra insurance"/>
+    <task id="T12" name="Join Delivery Mode"/>
+    <task id="T13" name="Take out extra insurance"/>
+    <task id="T14" name="Join Insurance Choice"/>
+    <task id="T15" name="Fill in a Post label"/>
+    <parallelGateway id="G1" gatewayDirection="Diverging"/>
+    <exclusiveGateway id="G2" gatewayDirection="Diverging"/>
+    <parallelGateway id="G3" gatewayDirection="Converging"/>
+    <exclusiveGateway id="G4" gatewayDirection="Converging"/>
+    <exclusiveGateway id="G5" gatewayDirection="Diverging"/>
+    <exclusiveGateway id="G6" gatewayDirection="Converging"/>
+    <sequenceFlow id="F1" sourceRef="Start" targetRef="T1"/>
+    <sequenceFlow id="F2" sourceRef="T1" targetRef="G1"/>
+    <sequenceFlow id="F3" sourceRef="G1" targetRef="T2"/>
+    <sequenceFlow id="F4" sourceRef="G1" targetRef="T3"/>
+    <sequenceFlow id="F5" sourceRef="T2" targetRef="T4"/>
+    <sequenceFlow id="F6" sourceRef="T4" targetRef="G2"/>
+    <sequenceFlow id="F7" sourceRef="G2" targetRef="T6"/>
+    <sequenceFlow id="F8" sourceRef="G2" targetRef="T7"/>
+    <sequenceFlow id="F9" sourceRef="T6" targetRef="T9"/>
+    <sequenceFlow id="F10" sourceRef="T9" targetRef="G4"/>
+    <sequenceFlow id="F11" sourceRef="G4" targetRef="T12"/>
+    <sequenceFlow id="F12" sourceRef="T12" targetRef="G3"/>
+    <sequenceFlow id="F13" sourceRef="T3" targetRef="G3"/>
+    <sequenceFlow id="F14" sourceRef="G3" targetRef="T5"/>
+    <sequenceFlow id="F15" sourceRef="T5" targetRef="T8"/>
+    <sequenceFlow id="F16" sourceRef="T8" targetRef="End"/>
+    <sequenceFlow id="F17" sourceRef="T7" targetRef="G5"/>
+    <sequenceFlow id="F18" sourceRef="G5" targetRef="T10"/>
+    <sequenceFlow id="F19" sourceRef="G5" targetRef="T11"/>
+    <sequenceFlow id="F20" sourceRef="T10" targetRef="T13"/>
+    <sequenceFlow id="F21" sourceRef="T13" targetRef="G6"/>
+    <sequenceFlow id="F22" sourceRef="T11" targetRef="G6"/>
+    <sequenceFlow id="F23" sourceRef="G6" targetRef="T14"/>
+    <sequenceFlow id="F24" sourceRef="T14" targetRef="T15"/>
+    <sequenceFlow id="F25" sourceRef="T15" targetRef="G4"/>
+  </process>
+</definitions>

@@ -1,0 +1,31 @@
+<definitions xmlns="http://www.omg.org/spec/BPMN/20100524/MODEL" id="Definitions_OnboardingAccess" targetNamespace="http://woped.org/llm-conversion">
+  <process id="Process_OnboardingAccess" isExecutable="false">
+    <startEvent id="StartEvent_ContractSigned"/>
+    <endEvent id="EndEvent_OnboardingCompleted"/>
+    <task id="Task_InitiateParallelOnboarding" name="Initiate Parallel Onboarding"/>
+    <task id="Task_CreatePersonnelFile" name="Create Personnel File"/>
+    <task id="Task_ProvisionIAMLaptop" name="Provision IAM and Laptop"/>
+    <task id="Task_ReceiveSignedTaxForm" name="Receive Signed Tax Form"/>
+    <task id="Task_EscalateMissingDocuments" name="Escalate Missing Documents"/>
+    <task id="Task_ApproveSecurityClearance" name="Approve Security Clearance"/>
+    <task id="Task_ConfirmDay1Handover" name="Confirm Day-1 Handover"/>
+    <parallelGateway id="Gateway_OnboardingSplit" gatewayDirection="Diverging"/>
+    <exclusiveGateway id="Gateway_DocumentChoice" gatewayDirection="Diverging"/>
+    <exclusiveGateway id="Gateway_DocumentMerge" gatewayDirection="Converging"/>
+    <parallelGateway id="Gateway_OnboardingJoin" gatewayDirection="Converging"/>
+    <sequenceFlow id="Flow_1" sourceRef="StartEvent_ContractSigned" targetRef="Task_InitiateParallelOnboarding"/>
+    <sequenceFlow id="Flow_2" sourceRef="Task_InitiateParallelOnboarding" targetRef="Gateway_OnboardingSplit"/>
+    <sequenceFlow id="Flow_3" sourceRef="Gateway_OnboardingSplit" targetRef="Task_CreatePersonnelFile"/>
+    <sequenceFlow id="Flow_4" sourceRef="Gateway_OnboardingSplit" targetRef="Task_ProvisionIAMLaptop"/>
+    <sequenceFlow id="Flow_5" sourceRef="Task_CreatePersonnelFile" targetRef="Gateway_DocumentChoice"/>
+    <sequenceFlow id="Flow_6" sourceRef="Gateway_DocumentChoice" targetRef="Task_ReceiveSignedTaxForm"/>
+    <sequenceFlow id="Flow_7" sourceRef="Gateway_DocumentChoice" targetRef="Task_EscalateMissingDocuments"/>
+    <sequenceFlow id="Flow_8" sourceRef="Task_ReceiveSignedTaxForm" targetRef="Gateway_DocumentMerge"/>
+    <sequenceFlow id="Flow_9" sourceRef="Task_EscalateMissingDocuments" targetRef="Gateway_DocumentMerge"/>
+    <sequenceFlow id="Flow_10" sourceRef="Gateway_DocumentMerge" targetRef="Gateway_OnboardingJoin"/>
+    <sequenceFlow id="Flow_11" sourceRef="Task_ProvisionIAMLaptop" targetRef="Gateway_OnboardingJoin"/>
+    <sequenceFlow id="Flow_12" sourceRef="Gateway_OnboardingJoin" targetRef="Task_ApproveSecurityClearance"/>
+    <sequenceFlow id="Flow_13" sourceRef="Task_ApproveSecurityClearance" targetRef="Task_ConfirmDay1Handover"/>
+    <sequenceFlow id="Flow_14" sourceRef="Task_ConfirmDay1Handover" targetRef="EndEvent_OnboardingCompleted"/>
+  </process>
+</definitions>

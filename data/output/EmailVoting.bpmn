@@ -1,0 +1,161 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<definitions xmlns="http://www.omg.org/spec/BPMN/20100524/MODEL" id="Definitions_EmailVoting" targetNamespace="http://woped.org/llm-conversion">
+  <process id="Process_EmailVoting" isExecutable="false">
+    <startEvent id="StartEvent_EmailVoting"/>
+    <endEvent id="EndEvent_EmailVoting"/>
+    <task id="Task1" name="Friday Timer Trigger"/>
+    <task id="Task2" name="Review Issue List"/>
+    <task id="Task3" name="Issues not ready"/>
+    <task id="Task4" name="Issues Ready"/>
+    <task id="Task5" name="Announce Issues for Discussion"/>
+    <task id="Task6" name="Split Discussion"/>
+    <task id="Task7" name="Check Calendar (Disc)"/>
+    <task id="Task8" name="Moderate E-mail Discussion"/>
+    <task id="Task9" name="Delay 6 Days"/>
+    <task id="Task10" name="Join Discussion"/>
+    <task id="Task11" name="Wait until Thursday 9 am (Disc)"/>
+    <task id="Task12" name="7 Days Timer"/>
+    <task id="Task13" name="E-mail Discussion Warning"/>
+    <task id="Task14" name="Evaluate Discussion Progress"/>
+    <task id="Task15" name="Moderate Conference Call"/>
+    <task id="Task16" name="Announce Issues for Vote"/>
+    <task id="Task17" name="Split Collect Votes"/>
+    <task id="Task18" name="Check Calendar (Voting)"/>
+    <task id="Task19" name="Moderate E-mail Discussion (Voting)"/>
+    <task id="Task20" name="Delay 13 Days"/>
+    <task id="Task21" name="T6"/>
+    <task id="Task22" name="Wait until Monday 9 am"/>
+    <task id="Task23" name="Wait until Thursday 9 am (Voting)"/>
+    <task id="Task24" name="14 Days Timer"/>
+    <task id="Task25" name="E-mail Vote Warning"/>
+    <task id="Task26" name="Receive Vote"/>
+    <task id="Task27" name="Moderate Conference Call (Voting)"/>
+    <task id="Task28" name="Join Collect Votes"/>
+    <task id="Task29" name="Delay 1 Day"/>
+    <task id="Task30" name="Increment Tally"/>
+    <task id="Task31" name="Prepare Results"/>
+    <task id="Task32" name="Post Status on Web Site"/>
+    <task id="Task33" name="Split Publish Results"/>
+    <task id="Task34" name="Wait for Next Vote"/>
+    <task id="Task35" name="Complete Vote Collection"/>
+    <task id="Task36" name="Post Results on Web Site"/>
+    <task id="Task37" name="E-mail Results of Vote"/>
+    <task id="Task38" name="Join Publish Results"/>
+    <task id="Task39" name="Enough Votes Yes"/>
+    <task id="Task40" name="Enough Votes No"/>
+    <task id="Task41" name="All Issues Have Majority"/>
+    <task id="Task42" name="Issues Without Majority?"/>
+    <task id="Task43" name="Re-announce Vote with Warning"/>
+    <task id="Task44" name="Reduce Voting Members"/>
+    <task id="Task45" name="Reduce to Two Solutions"/>
+    <task id="Task46" name="Second Time Failed"/>
+    <task id="Task47" name="E-mail Voters to Change Votes"/>
+    <exclusiveGateway id="Gateway_P3_Split"/>
+    <exclusiveGateway id="Gateway_P4_Merge"/>
+    <exclusiveGateway id="Gateway_P5_Merge"/>
+    <exclusiveGateway id="Gateway_P10_Merge"/>
+    <exclusiveGateway id="Gateway_P18_Merge"/>
+    <exclusiveGateway id="Gateway_P19_Merge"/>
+    <exclusiveGateway id="Gateway_P20_Merge"/>
+    <exclusiveGateway id="Gateway_P28_Merge"/>
+    <exclusiveGateway id="Gateway_P38_Split"/>
+    <exclusiveGateway id="Gateway_P44_Split"/>
+    <exclusiveGateway id="Gateway_P45_Merge"/>
+    <exclusiveGateway id="Gateway_P45_Split"/>
+    <exclusiveGateway id="Gateway_P46_Split"/>
+    <exclusiveGateway id="Gateway_P47_Split"/>
+    <parallelGateway id="Gateway_T6_Split"/>
+    <exclusiveGateway id="Gateway_T7_Split"/>
+    <parallelGateway id="Gateway_T10_Join"/>
+    <parallelGateway id="Gateway_T17_Split"/>
+    <exclusiveGateway id="Gateway_T18_Split"/>
+    <parallelGateway id="Gateway_T28_Join"/>
+    <parallelGateway id="Gateway_T33_Split"/>
+    <parallelGateway id="Gateway_T38_Join"/>
+
+    <sequenceFlow id="Flow001" sourceRef="StartEvent_EmailVoting" targetRef="Task1"/>
+    <sequenceFlow id="Flow002" sourceRef="Task1" targetRef="Task2"/>
+    <sequenceFlow id="Flow003" sourceRef="Task2" targetRef="Gateway_P3_Split"/>
+    <sequenceFlow id="Flow004" sourceRef="Gateway_P3_Split" targetRef="Task3"/>
+    <sequenceFlow id="Flow005" sourceRef="Gateway_P3_Split" targetRef="Task4"/>
+    <sequenceFlow id="Flow006" sourceRef="Task3" targetRef="Gateway_P4_Merge"/>
+    <sequenceFlow id="Flow007" sourceRef="Task4" targetRef="Gateway_P5_Merge"/>
+    <sequenceFlow id="Flow008" sourceRef="Gateway_P5_Merge" targetRef="Task5"/>
+    <sequenceFlow id="Flow009" sourceRef="Task5" targetRef="Task6"/>
+    <sequenceFlow id="Flow010" sourceRef="Task6" targetRef="Gateway_T6_Split"/>
+    <sequenceFlow id="Flow011" sourceRef="Gateway_T6_Split" targetRef="Task7"/>
+    <sequenceFlow id="Flow012" sourceRef="Gateway_T6_Split" targetRef="Task8"/>
+    <sequenceFlow id="Flow013" sourceRef="Gateway_T6_Split" targetRef="Task9"/>
+    <sequenceFlow id="Flow014" sourceRef="Task7" targetRef="Gateway_T7_Split"/>
+    <sequenceFlow id="Flow015" sourceRef="Gateway_T7_Split" targetRef="Gateway_P10_Merge"/>
+    <sequenceFlow id="Flow016" sourceRef="Gateway_T7_Split" targetRef="Task11"/>
+    <sequenceFlow id="Flow017" sourceRef="Task8" targetRef="Task12"/>
+    <sequenceFlow id="Flow018" sourceRef="Task9" targetRef="Task13"/>
+    <sequenceFlow id="Flow019" sourceRef="Gateway_P10_Merge" targetRef="Gateway_T10_Join"/>
+    <sequenceFlow id="Flow020" sourceRef="Task11" targetRef="Task15"/>
+    <sequenceFlow id="Flow021" sourceRef="Task12" targetRef="Gateway_T10_Join"/>
+    <sequenceFlow id="Flow022" sourceRef="Task13" targetRef="Gateway_T10_Join"/>
+    <sequenceFlow id="Flow023" sourceRef="Gateway_T10_Join" targetRef="Task10"/>
+    <sequenceFlow id="Flow024" sourceRef="Task10" targetRef="Task14"/>
+    <sequenceFlow id="Flow025" sourceRef="Task14" targetRef="Gateway_P18_Merge"/>
+    <sequenceFlow id="Flow026" sourceRef="Task15" targetRef="Gateway_P10_Merge"/>
+    <sequenceFlow id="Flow027" sourceRef="Gateway_P18_Merge" targetRef="Task16"/>
+    <sequenceFlow id="Flow028" sourceRef="Task16" targetRef="Gateway_P19_Merge"/>
+    <sequenceFlow id="Flow029" sourceRef="Gateway_P19_Merge" targetRef="Task17"/>
+    <sequenceFlow id="Flow030" sourceRef="Task17" targetRef="Gateway_T17_Split"/>
+    <sequenceFlow id="Flow031" sourceRef="Gateway_T17_Split" targetRef="Gateway_P20_Merge"/>
+    <sequenceFlow id="Flow032" sourceRef="Gateway_T17_Split" targetRef="Task19"/>
+    <sequenceFlow id="Flow033" sourceRef="Gateway_T17_Split" targetRef="Task20"/>
+    <sequenceFlow id="Flow034" sourceRef="Gateway_T17_Split" targetRef="Task21"/>
+    <sequenceFlow id="Flow035" sourceRef="Gateway_P20_Merge" targetRef="Task18"/>
+    <sequenceFlow id="Flow036" sourceRef="Task18" targetRef="Gateway_T18_Split"/>
+    <sequenceFlow id="Flow037" sourceRef="Gateway_T18_Split" targetRef="Task22"/>
+    <sequenceFlow id="Flow038" sourceRef="Gateway_T18_Split" targetRef="Task23"/>
+    <sequenceFlow id="Flow039" sourceRef="Task19" targetRef="Task24"/>
+    <sequenceFlow id="Flow040" sourceRef="Task20" targetRef="Task25"/>
+    <sequenceFlow id="Flow041" sourceRef="Task21" targetRef="Gateway_P28_Merge"/>
+    <sequenceFlow id="Flow042" sourceRef="Task22" targetRef="Gateway_P20_Merge"/>
+    <sequenceFlow id="Flow043" sourceRef="Task23" targetRef="Task27"/>
+    <sequenceFlow id="Flow044" sourceRef="Task24" targetRef="Gateway_T28_Join"/>
+    <sequenceFlow id="Flow045" sourceRef="Task25" targetRef="Task29"/>
+    <sequenceFlow id="Flow046" sourceRef="Gateway_P28_Merge" targetRef="Task26"/>
+    <sequenceFlow id="Flow047" sourceRef="Task26" targetRef="Task30"/>
+    <sequenceFlow id="Flow048" sourceRef="Task27" targetRef="Gateway_T28_Join"/>
+    <sequenceFlow id="Flow049" sourceRef="Gateway_T28_Join" targetRef="Task28"/>
+    <sequenceFlow id="Flow050" sourceRef="Task28" targetRef="Task31"/>
+    <sequenceFlow id="Flow051" sourceRef="Task29" targetRef="Gateway_T28_Join"/>
+    <sequenceFlow id="Flow052" sourceRef="Task30" targetRef="Task32"/>
+    <sequenceFlow id="Flow053" sourceRef="Task31" targetRef="Task33"/>
+    <sequenceFlow id="Flow054" sourceRef="Task32" targetRef="Gateway_P38_Split"/>
+    <sequenceFlow id="Flow055" sourceRef="Task33" targetRef="Gateway_T33_Split"/>
+    <sequenceFlow id="Flow056" sourceRef="Gateway_T33_Split" targetRef="Task36"/>
+    <sequenceFlow id="Flow057" sourceRef="Gateway_T33_Split" targetRef="Task37"/>
+    <sequenceFlow id="Flow058" sourceRef="Gateway_P38_Split" targetRef="Task34"/>
+    <sequenceFlow id="Flow059" sourceRef="Gateway_P38_Split" targetRef="Task35"/>
+    <sequenceFlow id="Flow060" sourceRef="Task34" targetRef="Gateway_P28_Merge"/>
+    <sequenceFlow id="Flow061" sourceRef="Task35" targetRef="Gateway_T28_Join"/>
+    <sequenceFlow id="Flow062" sourceRef="Task36" targetRef="Gateway_T38_Join"/>
+    <sequenceFlow id="Flow063" sourceRef="Task37" targetRef="Gateway_T38_Join"/>
+    <sequenceFlow id="Flow064" sourceRef="Gateway_T38_Join" targetRef="Task38"/>
+    <sequenceFlow id="Flow065" sourceRef="Task38" targetRef="Gateway_P44_Split"/>
+    <sequenceFlow id="Flow066" sourceRef="Gateway_P44_Split" targetRef="Task39"/>
+    <sequenceFlow id="Flow067" sourceRef="Gateway_P44_Split" targetRef="Task40"/>
+    <sequenceFlow id="Flow068" sourceRef="Task39" targetRef="Gateway_P45_Merge"/>
+    <sequenceFlow id="Flow069" sourceRef="Task40" targetRef="Gateway_P46_Split"/>
+    <sequenceFlow id="Flow070" sourceRef="Gateway_P46_Split" targetRef="Task43"/>
+    <sequenceFlow id="Flow071" sourceRef="Gateway_P46_Split" targetRef="Task44"/>
+    <sequenceFlow id="Flow072" sourceRef="Gateway_P45_Merge" targetRef="Gateway_P45_Split"/>
+    <sequenceFlow id="Flow073" sourceRef="Gateway_P45_Split" targetRef="Task41"/>
+    <sequenceFlow id="Flow074" sourceRef="Gateway_P45_Split" targetRef="Task42"/>
+    <sequenceFlow id="Flow075" sourceRef="Task41" targetRef="Gateway_P4_Merge"/>
+    <sequenceFlow id="Flow076" sourceRef="Task42" targetRef="Gateway_P47_Split"/>
+    <sequenceFlow id="Flow077" sourceRef="Task43" targetRef="Gateway_P19_Merge"/>
+    <sequenceFlow id="Flow078" sourceRef="Task44" targetRef="Gateway_P45_Merge"/>
+    <sequenceFlow id="Flow079" sourceRef="Gateway_P47_Split" targetRef="Task45"/>
+    <sequenceFlow id="Flow080" sourceRef="Gateway_P47_Split" targetRef="Task46"/>
+    <sequenceFlow id="Flow081" sourceRef="Task45" targetRef="Task47"/>
+    <sequenceFlow id="Flow082" sourceRef="Task46" targetRef="Gateway_P5_Merge"/>
+    <sequenceFlow id="Flow083" sourceRef="Task47" targetRef="Gateway_P18_Merge"/>
+    <sequenceFlow id="Flow084" sourceRef="Gateway_P4_Merge" targetRef="EndEvent_EmailVoting"/>
+  </process>
+</definitions>

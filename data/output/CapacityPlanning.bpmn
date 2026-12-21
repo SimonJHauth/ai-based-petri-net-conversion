@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<definitions xmlns="http://www.omg.org/spec/BPMN/20100524/MODEL" id="Definitions" targetNamespace="http://woped.org/llm-conversion">
+  <process id="capacity-planning" isExecutable="false">
+    <startEvent id="Start"/>
+    <endEvent id="End"/>
+    <task id="Register" name="register"/>
+    <task id="ContactClient" name="contact client"/>
+    <task id="ContactDepartment" name="contact department"/>
+    <task id="Collect" name="collect"/>
+    <task id="Check" name="check"/>
+    <task id="SendLetter" name="send letter"/>
+    <task id="Pay" name="pay"/>
+    <task id="Redo" name="redo"/>
+    <task id="File" name="file"/>
+    <parallelGateway id="AndSplit" gatewayDirection="Diverging"/>
+    <parallelGateway id="AndJoin" gatewayDirection="Converging"/>
+    <exclusiveGateway id="CheckInputMerge" gatewayDirection="Converging"/>
+    <exclusiveGateway id="CheckSplit" gatewayDirection="Diverging"/>
+    <exclusiveGateway id="ResultMerge" gatewayDirection="Converging"/>
+    <sequenceFlow id="Flow1" sourceRef="Start" targetRef="Register"/>
+    <sequenceFlow id="Flow2" sourceRef="Register" targetRef="AndSplit"/>
+    <sequenceFlow id="Flow3" sourceRef="AndSplit" targetRef="ContactClient"/>
+    <sequenceFlow id="Flow4" sourceRef="AndSplit" targetRef="ContactDepartment"/>
+    <sequenceFlow id="Flow5" sourceRef="ContactClient" targetRef="AndJoin"/>
+    <sequenceFlow id="Flow6" sourceRef="ContactDepartment" targetRef="AndJoin"/>
+    <sequenceFlow id="Flow7" sourceRef="AndJoin" targetRef="Collect"/>
+    <sequenceFlow id="Flow8" sourceRef="Collect" targetRef="CheckInputMerge"/>
+    <sequenceFlow id="Flow9" sourceRef="Redo" targetRef="CheckInputMerge"/>
+    <sequenceFlow id="Flow10" sourceRef="CheckInputMerge" targetRef="Check"/>
+    <sequenceFlow id="Flow11" sourceRef="Check" targetRef="CheckSplit"/>
+    <sequenceFlow id="Flow12" sourceRef="CheckSplit" targetRef="SendLetter"/>
+    <sequenceFlow id="Flow13" sourceRef="CheckSplit" targetRef="Pay"/>
+    <sequenceFlow id="Flow14" sourceRef="CheckSplit" targetRef="Redo"/>
+    <sequenceFlow id="Flow15" sourceRef="SendLetter" targetRef="ResultMerge"/>
+    <sequenceFlow id="Flow16" sourceRef="Pay" targetRef="ResultMerge"/>
+    <sequenceFlow id="Flow17" sourceRef="ResultMerge" targetRef="File"/>
+    <sequenceFlow id="Flow18" sourceRef="File" targetRef="End"/>
+  </process>
+</definitions>

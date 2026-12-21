@@ -1,0 +1,53 @@
+<definitions xmlns="http://www.omg.org/spec/BPMN/20100524/MODEL" id="DefinitionsCustomerReturnHandling" targetNamespace="http://woped.org/llm-conversion">
+  <process id="ProcessCustomerReturnHandling" isExecutable="false">
+    <startEvent id="StartEvent"/>
+    <task id="TaskT1" name="Validate Return Window"/>
+    <task id="TaskT2" name="Op1"/>
+    <parallelGateway id="ParallelSplit"/>
+    <task id="TaskT3" name="Generate Shipping Label"/>
+    <task id="TaskT4" name="Pre-Register Warehouse Intake"/>
+    <parallelGateway id="ParallelJoin"/>
+    <task id="TaskT5" name="Op2"/>
+    <exclusiveGateway id="WaitChoice"/>
+    <task id="TaskT6" name="Receive Returned Parcel"/>
+    <task id="TaskT7" name="Return Window Expired"/>
+    <task id="TaskT8" name="Inspect Item Condition"/>
+    <exclusiveGateway id="InspectionMerge"/>
+    <task id="TaskT10" name="Op3"/>
+    <exclusiveGateway id="InspectionChoice"/>
+    <task id="TaskT11" name="Perform Second Quality Check"/>
+    <task id="TaskT12" name="Op4"/>
+    <exclusiveGateway id="OutcomeChoice"/>
+    <task id="TaskT13" name="Issue Refund"/>
+    <task id="TaskT14" name="Reject Return &amp; Ship Back"/>
+    <exclusiveGateway id="CaseMerge"/>
+    <task id="TaskT9" name="Archive Return Case"/>
+    <endEvent id="EndEvent"/>
+    <sequenceFlow id="Flow1" sourceRef="StartEvent" targetRef="TaskT1"/>
+    <sequenceFlow id="Flow2" sourceRef="TaskT1" targetRef="TaskT2"/>
+    <sequenceFlow id="Flow3" sourceRef="TaskT2" targetRef="ParallelSplit"/>
+    <sequenceFlow id="Flow4" sourceRef="ParallelSplit" targetRef="TaskT3"/>
+    <sequenceFlow id="Flow5" sourceRef="TaskT3" targetRef="ParallelJoin"/>
+    <sequenceFlow id="Flow6" sourceRef="ParallelSplit" targetRef="TaskT4"/>
+    <sequenceFlow id="Flow7" sourceRef="TaskT4" targetRef="ParallelJoin"/>
+    <sequenceFlow id="Flow8" sourceRef="ParallelJoin" targetRef="TaskT5"/>
+    <sequenceFlow id="Flow9" sourceRef="TaskT5" targetRef="WaitChoice"/>
+    <sequenceFlow id="Flow10" sourceRef="WaitChoice" targetRef="TaskT6"/>
+    <sequenceFlow id="Flow11" sourceRef="TaskT6" targetRef="TaskT8"/>
+    <sequenceFlow id="Flow12" sourceRef="WaitChoice" targetRef="TaskT7"/>
+    <sequenceFlow id="Flow13" sourceRef="TaskT7" targetRef="CaseMerge"/>
+    <sequenceFlow id="Flow14" sourceRef="TaskT8" targetRef="InspectionMerge"/>
+    <sequenceFlow id="Flow15" sourceRef="InspectionMerge" targetRef="TaskT10"/>
+    <sequenceFlow id="Flow16" sourceRef="TaskT10" targetRef="InspectionChoice"/>
+    <sequenceFlow id="Flow17" sourceRef="InspectionChoice" targetRef="TaskT11"/>
+    <sequenceFlow id="Flow18" sourceRef="TaskT11" targetRef="InspectionMerge"/>
+    <sequenceFlow id="Flow19" sourceRef="InspectionChoice" targetRef="TaskT12"/>
+    <sequenceFlow id="Flow20" sourceRef="TaskT12" targetRef="OutcomeChoice"/>
+    <sequenceFlow id="Flow21" sourceRef="OutcomeChoice" targetRef="TaskT13"/>
+    <sequenceFlow id="Flow22" sourceRef="TaskT13" targetRef="CaseMerge"/>
+    <sequenceFlow id="Flow23" sourceRef="OutcomeChoice" targetRef="TaskT14"/>
+    <sequenceFlow id="Flow24" sourceRef="TaskT14" targetRef="CaseMerge"/>
+    <sequenceFlow id="Flow25" sourceRef="CaseMerge" targetRef="TaskT9"/>
+    <sequenceFlow id="Flow26" sourceRef="TaskT9" targetRef="EndEvent"/>
+  </process>
+</definitions>

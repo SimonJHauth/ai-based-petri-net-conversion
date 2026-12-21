@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<definitions xmlns="http://www.omg.org/spec/BPMN/20100524/MODEL" id="Definitions" targetNamespace="http://woped.org/llm-conversion">
+  <process id="loan-application" isExecutable="false">
+    <startEvent id="Start"/>
+    <endEvent id="End"/>
+    <task id="Register" name="register"/>
+    <task id="Clone" name="clone"/>
+    <task id="CheckFunds" name="check funds"/>
+    <task id="CheckForm" name="check form"/>
+    <task id="CheckHistory" name="check history"/>
+    <task id="Merge" name="merge"/>
+    <task id="InformCustomer" name="inform customer"/>
+    <task id="Decide" name="decide"/>
+    <task id="WaitForReply" name="wait for reply"/>
+    <task id="SendApproval" name="send approval"/>
+    <task id="SendRejection" name="send rejection"/>
+    <task id="Archive" name="archive"/>
+    <parallelGateway id="AndSplit" gatewayDirection="Diverging"/>
+    <parallelGateway id="AndJoin" gatewayDirection="Converging"/>
+    <exclusiveGateway id="FormMerge" gatewayDirection="Converging"/>
+    <exclusiveGateway id="FormSplit" gatewayDirection="Diverging"/>
+    <exclusiveGateway id="DecisionSplit" gatewayDirection="Diverging"/>
+    <exclusiveGateway id="ArchiveMerge" gatewayDirection="Converging"/>
+    <sequenceFlow id="Flow1" sourceRef="Start" targetRef="Register"/>
+    <sequenceFlow id="Flow2" sourceRef="Register" targetRef="Clone"/>
+    <sequenceFlow id="Flow3" sourceRef="Clone" targetRef="AndSplit"/>
+    <sequenceFlow id="Flow4" sourceRef="AndSplit" targetRef="CheckFunds"/>
+    <sequenceFlow id="Flow5" sourceRef="CheckFunds" targetRef="AndJoin"/>
+    <sequenceFlow id="Flow6" sourceRef="AndSplit" targetRef="FormMerge"/>
+    <sequenceFlow id="Flow7" sourceRef="FormMerge" targetRef="CheckForm"/>
+    <sequenceFlow id="Flow8" sourceRef="CheckForm" targetRef="FormSplit"/>
+    <sequenceFlow id="Flow9" sourceRef="FormSplit" targetRef="InformCustomer"/>
+    <sequenceFlow id="Flow10" sourceRef="InformCustomer" targetRef="WaitForReply"/>
+    <sequenceFlow id="Flow11" sourceRef="WaitForReply" targetRef="FormMerge"/>
+    <sequenceFlow id="Flow12" sourceRef="FormSplit" targetRef="AndJoin"/>
+    <sequenceFlow id="Flow13" sourceRef="AndSplit" targetRef="CheckHistory"/>
+    <sequenceFlow id="Flow14" sourceRef="CheckHistory" targetRef="AndJoin"/>
+    <sequenceFlow id="Flow15" sourceRef="AndJoin" targetRef="Merge"/>
+    <sequenceFlow id="Flow16" sourceRef="Merge" targetRef="Decide"/>
+    <sequenceFlow id="Flow17" sourceRef="Decide" targetRef="DecisionSplit"/>
+    <sequenceFlow id="Flow18" sourceRef="DecisionSplit" targetRef="SendApproval"/>
+    <sequenceFlow id="Flow19" sourceRef="DecisionSplit" targetRef="SendRejection"/>
+    <sequenceFlow id="Flow20" sourceRef="SendApproval" targetRef="ArchiveMerge"/>
+    <sequenceFlow id="Flow21" sourceRef="SendRejection" targetRef="ArchiveMerge"/>
+    <sequenceFlow id="Flow22" sourceRef="ArchiveMerge" targetRef="Archive"/>
+    <sequenceFlow id="Flow23" sourceRef="Archive" targetRef="End"/>
+  </process>
+</definitions>

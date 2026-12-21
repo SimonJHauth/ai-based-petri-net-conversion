@@ -1,0 +1,132 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<definitions xmlns="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" id="Definitions_ITIncidentTriage" targetNamespace="http://woped.org/llm-conversion">
+  <process id="IT-incident-triage" isExecutable="false">
+    <startEvent id="StartEvent_TicketReceived">
+      <outgoing>Flow_1</outgoing>
+    </startEvent>
+    <task id="Task_LogIncident" name="Log Incident">
+      <incoming>Flow_1</incoming>
+      <outgoing>Flow_2</outgoing>
+    </task>
+    <exclusiveGateway id="Gateway_DiagnosisMerge" gatewayDirection="Converging">
+      <incoming>Flow_2</incoming>
+      <incoming>Flow_3</incoming>
+      <outgoing>Flow_4</outgoing>
+    </exclusiveGateway>
+    <task id="Task_RunDiagnostics" name="Run System Diagnostics">
+      <incoming>Flow_4</incoming>
+      <outgoing>Flow_5</outgoing>
+    </task>
+    <exclusiveGateway id="Gateway_DiagnosisChoice" gatewayDirection="Diverging">
+      <incoming>Flow_5</incoming>
+      <outgoing>Flow_6</outgoing>
+      <outgoing>Flow_9</outgoing>
+    </exclusiveGateway>
+    <task id="Task_T4" name="T4">
+      <incoming>Flow_6</incoming>
+      <outgoing>Flow_7</outgoing>
+    </task>
+    <task id="Task_ApplyFix" name="Apply Fix and Close">
+      <incoming>Flow_7</incoming>
+      <outgoing>Flow_8</outgoing>
+    </task>
+    <endEvent id="EndEvent_TicketClosed">
+      <incoming>Flow_8</incoming>
+    </endEvent>
+    <task id="Task_T3" name="T3">
+      <incoming>Flow_9</incoming>
+      <outgoing>Flow_10</outgoing>
+    </task>
+    <task id="Task_MergeDiagnosisAttempt" name="Merge Diagnosis Attempt">
+      <incoming>Flow_10</incoming>
+      <outgoing>Flow_3</outgoing>
+    </task>
+    <sequenceFlow id="Flow_1" sourceRef="StartEvent_TicketReceived" targetRef="Task_LogIncident" />
+    <sequenceFlow id="Flow_2" sourceRef="Task_LogIncident" targetRef="Gateway_DiagnosisMerge" />
+    <sequenceFlow id="Flow_3" sourceRef="Task_MergeDiagnosisAttempt" targetRef="Gateway_DiagnosisMerge" />
+    <sequenceFlow id="Flow_4" sourceRef="Gateway_DiagnosisMerge" targetRef="Task_RunDiagnostics" />
+    <sequenceFlow id="Flow_5" sourceRef="Task_RunDiagnostics" targetRef="Gateway_DiagnosisChoice" />
+    <sequenceFlow id="Flow_6" sourceRef="Gateway_DiagnosisChoice" targetRef="Task_T4" />
+    <sequenceFlow id="Flow_7" sourceRef="Task_T4" targetRef="Task_ApplyFix" />
+    <sequenceFlow id="Flow_8" sourceRef="Task_ApplyFix" targetRef="EndEvent_TicketClosed" />
+    <sequenceFlow id="Flow_9" sourceRef="Gateway_DiagnosisChoice" targetRef="Task_T3" />
+    <sequenceFlow id="Flow_10" sourceRef="Task_T3" targetRef="Task_MergeDiagnosisAttempt" />
+  </process>
+  <bpmndi:BPMNDiagram id="BPMNDiagram_IT-incident-triage">
+    <bpmndi:BPMNPlane id="BPMNPlane_IT-incident-triage" bpmnElement="IT-incident-triage">
+      <bpmndi:BPMNShape id="StartEvent_TicketReceived_di" bpmnElement="StartEvent_TicketReceived">
+        <dc:Bounds x="57" y="52" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_LogIncident_di" bpmnElement="Task_LogIncident">
+        <dc:Bounds x="175" y="30" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Gateway_DiagnosisMerge_di" bpmnElement="Gateway_DiagnosisMerge" isMarkerVisible="true">
+        <dc:Bounds x="350" y="45" width="50" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_RunDiagnostics_di" bpmnElement="Task_RunDiagnostics">
+        <dc:Bounds x="475" y="30" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Gateway_DiagnosisChoice_di" bpmnElement="Gateway_DiagnosisChoice" isMarkerVisible="true">
+        <dc:Bounds x="650" y="45" width="50" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_T4_di" bpmnElement="Task_T4">
+        <dc:Bounds x="775" y="30" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_ApplyFix_di" bpmnElement="Task_ApplyFix">
+        <dc:Bounds x="925" y="30" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="EndEvent_TicketClosed_di" bpmnElement="EndEvent_TicketClosed">
+        <dc:Bounds x="1107" y="52" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_T3_di" bpmnElement="Task_T3">
+        <dc:Bounds x="775" y="170" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_MergeDiagnosisAttempt_di" bpmnElement="Task_MergeDiagnosisAttempt">
+        <dc:Bounds x="925" y="170" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="Flow_1_di" bpmnElement="Flow_1">
+        <di:waypoint x="93" y="70" />
+        <di:waypoint x="175" y="70" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_2_di" bpmnElement="Flow_2">
+        <di:waypoint x="275" y="70" />
+        <di:waypoint x="350" y="70" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_4_di" bpmnElement="Flow_4">
+        <di:waypoint x="400" y="70" />
+        <di:waypoint x="475" y="70" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_5_di" bpmnElement="Flow_5">
+        <di:waypoint x="575" y="70" />
+        <di:waypoint x="650" y="70" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_6_di" bpmnElement="Flow_6">
+        <di:waypoint x="700" y="70" />
+        <di:waypoint x="775" y="70" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_9_di" bpmnElement="Flow_9">
+        <di:waypoint x="675" y="95" />
+        <di:waypoint x="675" y="210" />
+        <di:waypoint x="775" y="210" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_7_di" bpmnElement="Flow_7">
+        <di:waypoint x="875" y="70" />
+        <di:waypoint x="925" y="70" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_8_di" bpmnElement="Flow_8">
+        <di:waypoint x="1025" y="70" />
+        <di:waypoint x="1107" y="70" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_10_di" bpmnElement="Flow_10">
+        <di:waypoint x="875" y="210" />
+        <di:waypoint x="925" y="210" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_3_di" bpmnElement="Flow_3">
+        <di:waypoint x="975" y="250" />
+        <di:waypoint x="975" y="280" />
+        <di:waypoint x="375" y="280" />
+        <di:waypoint x="375" y="95" />
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</definitions>

@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<definitions xmlns="http://www.omg.org/spec/BPMN/20100524/MODEL" id="DefinitionsProcurement" targetNamespace="http://woped.org/llm-conversion">
+  <process id="procurement" isExecutable="false">
+    <startEvent id="Start"/>
+    <endEvent id="End"/>
+    <task id="T1" name="Validate Purchase Requisition"/>
+    <task id="T2" name="Merge Requisition Flow"/>
+    <task id="T3" name="Approve Cost Center Budget"/>
+    <task id="T4" name="Perform Vendor Compliance Check"/>
+    <task id="T5" name="Evaluate Approval Gate"/>
+    <task id="T6" name="T4"/>
+    <task id="T7" name="Review Liability Clauses"/>
+    <task id="T8" name="Approve Final Contract Text"/>
+    <task id="T9" name="Receive Countersigned Contract"/>
+    <task id="T10" name="Send Vendor SLA Reminder"/>
+    <task id="T11" name="Issue Purchase Order in ERP"/>
+    <exclusiveGateway id="GP2Merge"/>
+    <parallelGateway id="GAndSplit"/>
+    <parallelGateway id="GAndJoin"/>
+    <exclusiveGateway id="GApprovalSplit"/>
+    <exclusiveGateway id="GP10Merge"/>
+    <exclusiveGateway id="GP10Split"/>
+    <sequenceFlow id="F1" sourceRef="Start" targetRef="T1"/>
+    <sequenceFlow id="F2" sourceRef="T1" targetRef="GP2Merge"/>
+    <sequenceFlow id="F3" sourceRef="T6" targetRef="GP2Merge"/>
+    <sequenceFlow id="F4" sourceRef="GP2Merge" targetRef="T2"/>
+    <sequenceFlow id="F5" sourceRef="T2" targetRef="GAndSplit"/>
+    <sequenceFlow id="F6" sourceRef="GAndSplit" targetRef="T3"/>
+    <sequenceFlow id="F7" sourceRef="GAndSplit" targetRef="T4"/>
+    <sequenceFlow id="F8" sourceRef="T3" targetRef="GAndJoin"/>
+    <sequenceFlow id="F9" sourceRef="T4" targetRef="GAndJoin"/>
+    <sequenceFlow id="F10" sourceRef="GAndJoin" targetRef="T5"/>
+    <sequenceFlow id="F11" sourceRef="T5" targetRef="GApprovalSplit"/>
+    <sequenceFlow id="F12" sourceRef="GApprovalSplit" targetRef="T6"/>
+    <sequenceFlow id="F13" sourceRef="GApprovalSplit" targetRef="T7"/>
+    <sequenceFlow id="F14" sourceRef="T7" targetRef="T8"/>
+    <sequenceFlow id="F15" sourceRef="T8" targetRef="GP10Merge"/>
+    <sequenceFlow id="F16" sourceRef="T10" targetRef="GP10Merge"/>
+    <sequenceFlow id="F17" sourceRef="GP10Merge" targetRef="GP10Split"/>
+    <sequenceFlow id="F18" sourceRef="GP10Split" targetRef="T9"/>
+    <sequenceFlow id="F19" sourceRef="GP10Split" targetRef="T10"/>
+    <sequenceFlow id="F20" sourceRef="T9" targetRef="T11"/>
+    <sequenceFlow id="F21" sourceRef="T11" targetRef="End"/>
+  </process>
+</definitions>

@@ -1,0 +1,27 @@
+{
+  "target": "bpmn",
+  "syntactic_valid_first": true,
+  "syntactic_valid_final": true,
+  "valid_first": true,
+  "valid_final": true,
+  "refinement_iterations": 0,
+  "tokens_input": 1505,
+  "tokens_output": 3525,
+  "duration_s": 22.37,
+  "llm_error": null,
+  "rounds": [
+    {
+      "index": 0,
+      "well_formed": true,
+      "schema_valid": true,
+      "structure_valid": true,
+      "only_xml": true,
+      "errors": [],
+      "tokens_input": 1505,
+      "tokens_output": 3525,
+      "duration_s": 22.365011791000143,
+      "model": "gpt-6-luna",
+      "stop_reason": "stop"
+    }
+  ]
+}
